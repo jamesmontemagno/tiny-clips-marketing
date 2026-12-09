@@ -1,6 +1,6 @@
 ---
 name: hype-video
-description: Produce the Tiny Clips hype video for a new release — ask about the campaign angle, energy, motion, music, and visual theme, then update the "What's new" tiles, render the 45-second 1080p MP4, and draft a social post. Use when asked to hype, promote, announce, or make a video or tweet about new Tiny Clips features or a release.
+description: Produce the Tiny Clips hype video for a new release — ask about the campaign angle, energy, motion, music, and visual theme, then update the release scenes, render the 1080p MP4, and draft a social post. Use when asked to hype, promote, announce, or make a video or tweet about new Tiny Clips features or a release.
 argument-hint: "[what to hype] (e.g., 'the 1.9 release', 'scrolling capture and OCR', 'latest Windows features')"
 user-invocable: true
 ---
@@ -51,6 +51,8 @@ Ask in this order:
    - `Cinematic` → `cinematic`: sustained, orchestral-feeling pads and half-time drums.
    - `Funk` → `funk`: syncopated bass, clipped chords, and a looser groove.
    - `Lo-fi` → `lofi`: softened drums, warm keys, and subtle vinyl texture.
+   - `Organic chill` → `organic`: the original 96 BPM plucked-string, rounded-bass score.
+   - `Beatless ambient` → `ambient`: slowly swelling harmony and soft stereo reflections, without drums or plucks.
    - `Silent` → `silent`: no soundtrack.
 5. **Visual theme** — “Which color palette should lead the look?”
    - `Neon (Recommended)` → `neon`: the original blue-violet palette.
@@ -58,7 +60,7 @@ Ask in this order:
    - `Ice` → `ice`: cool cyan, blue, and violet.
 
 After the brief is clear, update the matching values in `marketing/hype-video/src/creative.js`.
-Keep the existing 16:9, 1920×1080, 45-second format unless the user asks to change it.
+Keep the existing 16:9, 1920×1080 format and configured duration unless the user asks to change them.
 
 ### 2. Choose what to hype
 
@@ -71,47 +73,37 @@ If a Tiny Clips app checkout is available locally, use its changelog files; othe
 current contents from those links. Use the newest released `Added` and `Changed` sections, not
 `Unreleased`, unless the user asks to tease unreleased work.
 
-Pick 3 to 6 features. Six fills the grid best.
+Use the user's feature scope. The current 2.4 cut has two feature chapters, not a tile grid.
+For an open brief, choose a small number of visually demonstrable additions.
 
 - Take them from the **Added** and **Changed** sections. Bug fixes are not hype.
-- Prefer features that shipped on both platforms. When every tile is cross-platform, set
+- Prefer features that shipped on both platforms. When every chapter is cross-platform, set
   `platforms` to `macOS + Windows`. If one platform only, say so in `platforms`, or name the
-  platform in that tile's blurb.
+  platform in that chapter's copy.
 - Leave out anything under **Unreleased** unless the user asks to tease it.
-- Lead with the most visual feature; the first tile is on screen longest.
+- Lead with the most visual feature.
 
 If the user named the features, use those and skip the selection. If it is unclear which platform
 or release they mean, ask.
 
 ### 3. Edit `src/content.js`
 
-Replace the tiles. The file's header comment lists every field; the short version:
+Update release/platform/URL copy and the `scenes` array:
 
 | Field | Rule |
 | --- | --- |
-| `title` | Must fit one line, about 22 characters. Name the feature the way the app does. |
-| `blurb` | One sentence, two lines at most, about 44 characters. Say what the user gets. |
-| `accent` | `blue`, `violet`, `pink`, `orange`, `green`, `cyan`, or `red`. Vary them across tiles. |
-| `visual` | One of the types below. |
+| `id` | Match `data-scene` in `src/index.html`. |
+| `bar`, `bars` | Positive-duration scenes cover the shared grid without gaps/overlaps. |
+| `title` | Short benefit-led chapter line; fit beside the subtitle. |
+| `subtitle` | Concise context; actual controls retain product terminology. |
 
-| Visual | Use it for | Example |
-| --- | --- | --- |
-| `compare` | Something got smaller, faster, or shorter | `{ type: 'compare', from: 'PNG', to: 'WebP', ratio: 0.42 }` |
-| `toggle` | A new option or mode next to the old one | `{ type: 'toggle', from: 'H.264', to: 'H.265', caption: 'HEVC' }` |
-| `emoji` | Stickers, reactions, anything playful | `{ type: 'emoji', emoji: ['😎', '🎉', '👀'] }` |
-| `slider` | An adjustable amount | `{ type: 'slider', from: 100, to: 50, unit: '%', size: [1920, 1080] }` |
-| `keys` | A new keyboard shortcut (up to 5 keys) | `{ type: 'keys', keys: ['⌃', '⌥', '⌘', '1'] }` |
-| `stat` | One number or word that sells it | `{ type: 'stat', value: '60 fps', caption: 'GPU pipeline' }` |
-| `list` | Menus, recents, history | `{ type: 'list' }` |
-| `panel` | Library, inspector, details views | `{ type: 'panel', tags: ['demo', 'bug', 'ui'] }` |
-
-Also update `whatsNew.heading` and `whatsNew.pill` if the video is for a named release (for
-example pill `New in 1.9`), and `breakdown.title`, the big line that introduces the section.
+Match scene timing in HTML and content. The old tile implementation is preserved in
+`marketing/studio-launch`, not consumed by the current player. New demonstrations belong in
+the current player and scene markup; do not insert hidden dummy tiles to satisfy old checks.
 
 Copy rules:
 
-- Only claim what the changelog says. Use a number (`ratio`, a `stat` value, a percentage) only
-  when the changelog or a measurement backs it; `compare` bars are read as a real size difference.
+- Only claim what the changelog says. Performance numbers need changelog or measured evidence.
 - Shortcuts must match the current defaults in `README.md` and `windows/README.md`.
 - Plain words, no exclamation marks; the motion carries the energy.
 
@@ -120,16 +112,17 @@ Copy rules:
 ```bash
 cd marketing/hype-video
 npm install        # first time only
+npm run audio
+npm run check
 npm run review
 ```
 
-`review` writes contact sheets to `out/review/sheet-*.png`: one frame per scene and one as each
-tile lands. Open them and look at every tile. The command fails with a list of problems when a
-title wraps, a blurb runs past two lines, a visual is clipped by its tile, the heading collides
-with the platform label, or a visual type or accent is unknown. Fix `content.js` and run it again
-until it passes and the sheets look right.
+`review` writes contact sheets to `out/review/sheet-*.png`, including intermediate action states.
+Inspect every chapter. The command rejects timeline/content mismatches, clipped inspector
+panels, unsafe bounds, and heading/subtitle collisions. `check` verifies actual feature state
+changes, scene boundaries, pixel-deterministic seeking, and reproducible original audio.
 
-`npm run preview` regenerates the selected soundtrack, then opens the composition in a browser
+`npm run preview` regenerates the selected soundtrack, then prints the local composition URL
 with a scrubber for checking motion and timing. For `silent`, it removes any old WAV and previews
 without audio.
 
@@ -139,7 +132,7 @@ without audio.
 npm run render     # out/tiny-clips-hype.mp4, about three minutes
 ```
 
-Confirm the result: 45.0 s, 1920×1080, 60 fps, H.264 video; expect AAC audio for music-enabled
+Confirm the configured duration (60 s for this cut), 1920×1080, 60 fps, H.264 video; expect AAC audio for music-enabled
 profiles and no audio stream for `silent`.
 
 ```bash
@@ -160,27 +153,26 @@ Write the post in the reply; do not publish it anywhere.
 - One or two emoji at most, and no more than two hashtags.
 - Offer one alternative with a different angle (for example, feature list versus one-line pitch).
 
-### 7. Commit
+### 7. Source control
 
-Commit source changes only, normally `marketing/hype-video/src/content.js`. Include
-`marketing/hype-video/src/creative.js` only when the user asked to change the reusable defaults.
+Only commit when asked. Commit source changes only, including the creative brief when approved.
 Never commit `marketing/hype-video/out/` or `node_modules/`; both are ignored. Do not push or open
 a pull request unless asked.
 
-## Changing more than the tiles
+## Changing the composition
 
 - **Core feature scenes, intro, outro**: `marketing/hype-video/src/index.html`. Each scene is a
-  `<section class="scene" data-bar="…" data-bars="…">` on a 128 BPM grid (one bar is 1.875 s).
-  Keep scene boundaries on bars so the cuts stay on the beat.
-- **A new tile visual**: add a builder to `VISUALS` in `src/player.js`, its styles next to the
-  other `.v-*` rules in `src/styles.css`, and a line in the `content.js` header and in the table
-  above.
-- **App screenshots**: the video reads `docs/windows-art/editor.png`, `docs/windows-art/tray.png`,
-  `docs/windows-art/video-editor.png`, and `docs/tinyclips.png`. Replace those files to refresh
-  them. Do not use screenshots that show personal data.
+  `<section class="scene" data-bar="…" data-bars="…">` on the grid in `creative.timeline`
+  (currently 96 BPM, 24 bars, 2.5 seconds per bar). Keep scene boundaries on the edit grid.
+- **Animated mockups**: `src/player.js` owns time-indexed DOM/SVG geometry. Verify actual app
+  anatomy and control names. Use synthetic content and identify illustrative product animation.
+  Every frame must work when sought directly or backward; no real-time recording is required.
 - **Music**: `scripts/audio.mjs`; style and hype profiles are selected in `src/creative.js`.
   `silent` removes a stale generated WAV and the renderer will not mux one. If the tempo or length
-  changes, change `BPM` and `BARS` in both `audio.mjs` and `player.js`.
+  changes, update `creative.timeline`. The current `scripts/ambient-audio.mjs` score follows
+  the configured duration without an audible beat. The original organic composition is in
+  `scripts/organic-audio.mjs` and deliberately rejects a grid other than 96 BPM / 18 bars;
+  recompose it when changing duration. It does not reuse legacy arrangements or effects.
 - **Other cuts**: `npm run draft` for a fast 30 fps pass, `node scripts/render.mjs --no-audio` for
   picture only, `--from` and `--to` (seconds) for a section.
 

@@ -5,6 +5,7 @@
   "description": "Code-rendered hype video for Tiny Clips (HTML/CSS motion graphics + synthesized soundtrack).",
   "type": "module",
   "scripts": {
+    "check": "node scripts/check.mjs",
     "audio": "node scripts/audio.mjs",
     "preview": "node scripts/audio.mjs && node scripts/serve.mjs",
     "review": "node scripts/render.mjs --review",

@@ -14,9 +14,8 @@ import { once } from 'node:events';
 import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import puppeteer from 'puppeteer-core';
+import { launchBrowser } from './browser.mjs';
 import { compositionPath, projectDir, startServer } from './static-server.mjs';
-import { prepareStudioFrames } from './studio-media.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -37,25 +36,6 @@ const outDir = join(projectDir, 'out');
 const outFile = opt('out', join(outDir, draft ? 'tiny-clips-hype-draft.mp4' : 'tiny-clips-hype.mp4'));
 const audioFile = join(outDir, 'hype-beat.wav');
 
-function findBrowser() {
-  const candidates = [
-    process.env.BROWSER_PATH,
-    ...(process.env.LOCALAPPDATA ? [join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe')] : []),
-    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/microsoft-edge',
-  ].filter(Boolean);
-  const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error('No Chromium-based browser found. Set BROWSER_PATH to Edge or Chrome.');
-  return found;
-}
-
 function run(cmd, cmdArgs) {
   return new Promise((done, fail) => {
     const child = spawn(cmd, cmdArgs, { stdio: ['ignore', 'inherit', 'inherit'] });
@@ -75,39 +55,26 @@ class ContentError extends Error {
   }
 }
 
-const launch = () => puppeteer.launch({
-  executablePath: findBrowser(),
-  headless: true,
-  args: [
-    '--hide-scrollbars',
-    '--force-color-profile=srgb',
-    '--disable-background-timer-throttling',
-    '--disable-renderer-backgrounding',
-    '--disable-backgrounding-occluded-windows',
-    '--font-render-hinting=none',
-  ],
-});
-
 // One browser per worker: screenshots within a single browser are serialized.
 async function openComposition(url) {
-  const browser = await launch();
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage();
+    const pageErrors = [];
     await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
-    page.on('pageerror', (err) => console.error('[page error]', err.message));
+    page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('console', (msg) => { if (msg.type() === 'error') console.error('[page]', msg.text()); });
     await page.goto(url, { waitUntil: 'networkidle0' });
     await page.waitForFunction('window.__ready === true', { timeout: 30000 });
     const problems = await page.evaluate(() => window.__problems);
-    if (problems.length) throw new ContentError(problems);
+    if (problems.length || pageErrors.length) throw new ContentError([...problems, ...pageErrors]);
     const cdp = await page.createCDPSession();
     return {
       page,
-      seek: (t) => page.evaluate(async (time) => {
-        window.__seek(time);
-        const recording = document.getElementById('studio-recording');
-        if (recording) await recording.decode();
-      }, t),
+      seek: async (t) => {
+        await page.evaluate((time) => window.__seek(time), t);
+        if (pageErrors.length) throw new ContentError(pageErrors);
+      },
       capture: async () => {
         const { data } = await cdp.send('Page.captureScreenshot', frameFormat);
         return Buffer.from(data, 'base64');
@@ -120,7 +87,6 @@ async function openComposition(url) {
   }
 }
 
-await prepareStudioFrames();
 const { server, port } = await startServer();
 const url = `http://127.0.0.1:${port}${compositionPath}?render`;
 try {
@@ -171,6 +137,9 @@ try {
     const probe = await openComposition(url);
     const duration = await probe.page.evaluate(() => window.__duration);
     await probe.close();
+    if (!flag('no-audio') && musicStyle !== 'silent' && !existsSync(audioFile)) {
+      throw new Error('Soundtrack is missing. Run npm run audio before rendering.');
+    }
 
     const from = Number(opt('from', 0));
     const to = Math.min(Number(opt('to', duration)), duration);
@@ -223,7 +192,6 @@ try {
     const list = join(chunkDir, 'chunks.txt');
     writeFileSync(list, chunks.map((f) => `file '${f.replaceAll("'", "'\\''")}'`).join('\n'));
     const withAudio = !flag('no-audio') && musicStyle !== 'silent' && existsSync(audioFile);
-    if (!withAudio && !flag('no-audio') && musicStyle !== 'silent') console.warn('No soundtrack found (run "npm run audio"); rendering silent.');
     await run('ffmpeg', [
       '-hide_banner', '-loglevel', 'error', '-y',
       '-f', 'concat', '-safe', '0', '-i', list,

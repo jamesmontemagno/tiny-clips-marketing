@@ -1,9 +1,11 @@
-// Synthesizes the original soundtrack for the hype video: 128 BPM, 24 bars = 45.0 s, F minor.
-// Everything is generated from oscillators and noise here, so there is nothing to license.
+// Selects a locally composed score or silence.
+// All audio is locally generated; no samples or third-party music are used.
 import { readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { writeOrganicScore } from './organic-audio.mjs';
+import { writeAmbientScore } from './ambient-audio.mjs';
 
 const CONFIG_SANDBOX = { window: {} };
 runInNewContext(readFileSync(new URL('../src/creative.js', import.meta.url), 'utf8'), CONFIG_SANDBOX);
@@ -15,8 +17,8 @@ const HYPE_PROFILES = {
   upbeat: { drums: 1, hats: 1, fills: 1, music: 1 },
   'full-send': { drums: 1.12, hats: 1.25, fills: 1.4, music: 1.05 },
 };
-if (!['electronic', 'cinematic', 'funk', 'lofi', 'silent'].includes(MUSIC_STYLE)) {
-  throw new Error(`Unknown musicStyle "${MUSIC_STYLE}". Choose electronic, cinematic, funk, lofi, or silent.`);
+if (!['ambient', 'organic', 'electronic', 'cinematic', 'funk', 'lofi', 'silent'].includes(MUSIC_STYLE)) {
+  throw new Error(`Unknown musicStyle "${MUSIC_STYLE}". Choose ambient, organic, electronic, cinematic, funk, lofi, or silent.`);
 }
 if (!HYPE_PROFILES[HYPE_LEVEL]) {
   throw new Error(`Unknown hypeLevel "${HYPE_LEVEL}". Choose polished, upbeat, or full-send.`);
@@ -24,12 +26,20 @@ if (!HYPE_PROFILES[HYPE_LEVEL]) {
 const HYPE = HYPE_PROFILES[HYPE_LEVEL];
 const OUT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), '../out/hype-beat.wav');
 
+if (MUSIC_STYLE === 'ambient') {
+  writeAmbientScore(OUT_PATH, CREATIVE.timeline);
+  process.exit(0);
+} else if (MUSIC_STYLE === 'organic') {
+  writeOrganicScore(OUT_PATH, CREATIVE.timeline);
+  process.exit(0);
+}
+
 const SR = 44100;
-const BPM = 128;
+const BPM = CREATIVE.timeline?.bpm ?? 128;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
 const S16 = BEAT / 4;
-const BARS = 24;
+const BARS = CREATIVE.timeline?.bars ?? 24;
 const N = Math.round(BARS * BAR * SR);
 
 if (MUSIC_STYLE === 'silent') {
