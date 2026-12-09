@@ -1,9 +1,9 @@
-// Reusable creative brief. The hype-video skill asks the user to choose these for each new cut.
-// Studio 2.0 release cut: polished, subtle, lo-fi, and ice.
+// The edit grid sets the picture timing; the ambient score has no audible beat.
 window.HYPE_CREATIVE = {
   campaign: 'new-release',
   hypeLevel: 'polished',
   motionIntensity: 'subtle',
-  musicStyle: 'lofi',
-  visualTheme: 'ice',
+  musicStyle: 'ambient',
+  visualTheme: 'sunset',
+  timeline: { bpm: 96, bars: 24 },
 };
