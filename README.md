@@ -1,13 +1,15 @@
 # Tiny Clips Marketing
 
-This public repository contains the source, assets, and production skill for Tiny Clips launch videos.
+This public repository contains the source, assets, and production skills for Tiny Clips launch videos.
 It is standalone; the Tiny Clips app repository does not include it as a submodule.
 
 ## Projects
 
 - [`marketing/hype-video/`](./marketing/hype-video/) is the reusable release-video project.
 - [`marketing/studio-launch/`](./marketing/studio-launch/) is the self-contained Studio 2.0 campaign snapshot.
-- [`.github/skills/hype-video/`](./.github/skills/hype-video/) contains the reusable Hype Video skill.
+- [`marketing/studio-promo/`](./marketing/studio-promo/) rebuilds **Make this promo** from filmed Studio and VS Code excerpts. Its starter generates a new hook, poster, end card and four-shot Studio plan from a headline.
+
+Choose the [Studio Promo skill](./.github/skills/studio-promo/SKILL.md) to film an agent-assisted workflow, or the [Hype Video skill](./.github/skills/hype-video/SKILL.md) for a release roundup with animated feature tiles.
 
 Open a project folder and follow its README to install dependencies, review the cut, and render.
 Requires Node.js 22.12 or later, FFmpeg, and Google Chrome or Microsoft Edge.

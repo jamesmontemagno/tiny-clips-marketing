@@ -1,0 +1,25 @@
+node_modules/
+out/
+private/
+__pycache__/
+.venv/
+
+# Keep Library projects, full takes, and renders out of source history.
+*.tinyclips
+project.json
+events.json
+media-*.json
+poster.jpg
+*.zip
+*.mov
+*.mp4
+*.m4a
+*.wav
+!assets/opening.mp4
+!assets/contrast.mp4
+!assets/toss.mp4
+!assets/chat.mp4
+!assets/marked.mp4
+!assets/sequence.mp4
+!assets/replay.mp4
+!assets/foley.m4a

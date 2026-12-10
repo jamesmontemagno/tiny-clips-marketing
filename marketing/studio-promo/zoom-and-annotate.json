@@ -1,0 +1,41 @@
+{
+  "canvas": {
+    "size": { "width": 1920, "height": 1080 },
+    "aspect": "auto",
+    "padding": 0.027,
+    "background": { "style": "gradient", "preset": null, "primary": "#4447F4", "secondary": "#095BFF" }
+  },
+  "screen": {
+    "cornerRadius": 0.018,
+    "shadow": 0.35,
+    "crop": { "x": 0.229, "y": 0.085, "width": 0.706, "height": 0.748 }
+  },
+  "audio": { "muted": true },
+  "edits": {
+    "trimStart": 0.7,
+    "trimEnd": 10.9,
+    "cuts": [{ "start": 1.43, "end": 4.83 }],
+    "speed": [{ "start": 10.1, "end": 10.9, "rate": 1.6 }]
+  },
+  "zooms": [
+    {
+      "start": 5.67, "end": 10.81, "scale": 3.8, "origin": "manual",
+      "easeIn": 1.42, "easeOut": 0.83,
+      "focus": { "mode": "point", "x": 0.487, "y": 0.672 }
+    }
+  ],
+  "overlays": {
+    "annotations": [
+      {
+        "id": "site", "kind": "rectangle", "attach": "screen", "start": 5.07, "end": 10.83,
+        "x": 0.48281, "y": 0.6647, "width": 0.164, "height": 0.0676, "cornerRadius": 0.021,
+        "style": "yellow", "size": "medium", "scale": 1.22, "fill": "#FFDA56"
+      },
+      {
+        "id": "marker", "kind": "arrow", "attach": "screen", "start": 5.41, "end": 10.83,
+        "x": 0.547, "y": 0.698, "offsetX": 0.165, "offsetY": 0.177,
+        "style": "yellow", "size": "large", "scale": 1.16, "fill": "#FFDA56"
+      }
+    ]
+  }
+}

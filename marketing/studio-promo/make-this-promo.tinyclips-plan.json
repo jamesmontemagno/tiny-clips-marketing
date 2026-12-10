@@ -1,0 +1,38 @@
+{
+  "format": "tinyclips-plan-template",
+  "version": 1,
+  "name": "Make this promo",
+  "description": "A four-shot Tiny Clips Studio demo, from brief to finished video.",
+  "segments": [
+    {
+      "title": "The hook",
+      "notes": "Catch the moment James looks up.",
+      "script": "Make this promo.",
+      "layout": "screen",
+      "capture": { "mode": "ask" }
+    },
+    {
+      "title": "Blobby + Copilot",
+      "notes": "Record VS Code. Toss Blobby in the air.",
+      "script": "Ask Copilot to check color contrast.",
+      "layout": "screen",
+      "capture": { "mode": "window" },
+      "recording": { "microphone": false, "camera": false, "systemAudio": false }
+    },
+    {
+      "title": "Zoom + annotate",
+      "notes": "Record the brief. Mark the link.",
+      "script": "Put tinyclips.app in focus.",
+      "layout": "screen",
+      "capture": { "mode": "window" },
+      "recording": { "microphone": false, "camera": false, "systemAudio": false }
+    },
+    {
+      "title": "Get it now",
+      "notes": "Hold on the download link.",
+      "script": "Get it now. tinyclips.app on Mac & Windows.",
+      "layout": "screen",
+      "capture": { "mode": "ask" }
+    }
+  ]
+}

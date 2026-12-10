@@ -1,6 +1,6 @@
 ---
 name: hype-video
-description: Produce the Tiny Clips hype video for a new release — ask about the campaign angle, energy, motion, music, and visual theme, then update the "What's new" tiles, render the 45-second 1080p MP4, and draft a social post. Use when asked to hype, promote, announce, or make a video or tweet about new Tiny Clips features or a release.
+description: Produce the Tiny Clips hype video for a new release — ask about the campaign angle, energy, motion, music, and visual theme, then update the "What's new" tiles, render the 45-second 1080p MP4, and draft a social post. Use for release videos, new feature roundups, or announcement posts. For a filmed Studio workflow or the Make this promo campaign, use studio-promo instead.
 argument-hint: "[what to hype] (e.g., 'the 1.9 release', 'scrolling capture and OCR', 'latest Windows features')"
 user-invocable: true
 ---
@@ -9,11 +9,10 @@ user-invocable: true
 
 Re-cut the Tiny Clips hype video around a new set of features and draft the post that ships with it.
 
-The video is code, not footage. This repository holds the reusable release project in
-`marketing/hype-video/` and self-contained campaign snapshots such as `marketing/studio-launch/`.
-Each project is an HTML/CSS composition rendered frame by frame in headless Edge or Chrome, with a
-soundtrack synthesized in Node. For a new release, work in `marketing/hype-video/`; do not
-overwrite a campaign snapshot when starting another cut.
+For a release roundup, work in `marketing/hype-video/`. It renders an HTML/CSS composition
+frame by frame in headless Edge or Chrome with a soundtrack synthesized in Node. For real
+Studio plans, takes and agent-led edits, use [studio-promo](../studio-promo/SKILL.md).
+Do not overwrite a campaign snapshot when starting another cut.
 
 ## When to use
 
