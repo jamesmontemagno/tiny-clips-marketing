@@ -1,22 +1,33 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import puppeteer from 'puppeteer-core';
-import { encode, prepareFrames } from './media.mjs';
+import { encode, mixCustomMusic, prepareFrames } from './media.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const assets = join(root, 'assets');
 const read = (name) => readFileSync(join(root, name), 'utf8');
-const seconds = 45;
-const [task, arg, ...extra] = process.argv.slice(2);
-if (
-  !['review', 'still', 'starter', 'render', 'draft'].includes(task) ||
-  extra.length ||
-  (arg !== undefined &&
-    task !== 'still' &&
-    task !== 'starter' &&
-    !(arg === '--silent' && ['render', 'draft'].includes(task)))
-) {
-  throw new Error('Use review, still <times>, starter ["headline"], draft [--silent], or render [--silent].');
+const seconds = 52.5;
+const [task, arg, arg2, ...extra] = process.argv.slice(2);
+const usage =
+  'Use review, still <times>, starter ["headline"], draft [--silent|--foley-only|--music <file>], or render [--silent|--foley-only|--music <file>].';
+
+let audioMode = 'soundtrack';
+let customMusic = null;
+if (!['review', 'still', 'starter', 'render', 'draft'].includes(task) || extra.length) {
+  throw new Error(usage);
+}
+if (['render', 'draft'].includes(task)) {
+  if (arg === '--silent' && arg2 === undefined) audioMode = 'silent';
+  else if (arg === '--foley-only' && arg2 === undefined) audioMode = 'foley';
+  else if (arg === '--music' && arg2) {
+    audioMode = 'custom';
+    customMusic = resolve(arg2);
+    if (!existsSync(customMusic)) throw new Error(`Music file not found: ${customMusic}`);
+  } else if (arg !== undefined) {
+    throw new Error(usage);
+  }
+} else if (arg2 !== undefined || (arg !== undefined && task !== 'still' && task !== 'starter')) {
+  throw new Error(usage);
 }
 
 function stillTimes(text) {
@@ -119,26 +130,26 @@ async function review(page, dir) {
     0,
     1.25,
     3.85,
-    5.9,
-    7.2,
-    8.9,
-    10.75,
-    12.1,
-    13.25,
-    14.2,
-    17.75,
-    20.35,
-    21.75,
-    22.5,
-    24.35,
-    25.35,
-    26.85,
-    28.5,
-    30.55,
-    31.95,
-    33.75,
-    35.95,
-    38.45,
+    7.6,
+    10.4,
+    11.9,
+    13.4,
+    16.4,
+    18.25,
+    19.6,
+    20.75,
+    21.7,
+    25.25,
+    27.85,
+    29.25,
+    31.85,
+    32.85,
+    34.35,
+    36.0,
+    38.05,
+    39.45,
+    41.25,
+    45.95,
     seconds - 1 / 60,
   ];
   for (let i = 0; i < times.length; i += 12) {
@@ -182,10 +193,28 @@ async function produce(page, dir, { brief, plan }, times) {
     writeFileSync(join(dir, 'promo.tinyclips-plan.json'), JSON.stringify(plan, null, 2) + '\n');
     writeFileSync(join(dir, 'Brief.json'), JSON.stringify(brief, null, 2) + '\n');
   } else {
+    let audioPath = null;
+    let audioLabel = '';
+    if (audioMode === 'soundtrack') {
+      audioPath = join(assets, 'soundtrack.m4a');
+      audioLabel = 'stereo soundtrack + Foley';
+    } else if (audioMode === 'foley') {
+      audioPath = join(assets, 'foley.m4a');
+      audioLabel = 'stereo Foley';
+    } else if (audioMode === 'custom') {
+      audioPath = mixCustomMusic(
+        customMusic,
+        join(assets, 'foley.m4a'),
+        join(cache, 'custom-mix.m4a'),
+        seconds
+      );
+      audioLabel = 'custom music + Foley';
+    }
     await encode(render, 'film', join(dir, 'studio-promo.mp4'), {
       seconds,
       fps: task === 'draft' ? 30 : 60,
-      foley: arg === '--silent' ? null : join(assets, 'foley.m4a'),
+      audioPath,
+      audioLabel,
     });
   }
 }

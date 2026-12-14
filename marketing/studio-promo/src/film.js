@@ -1,4 +1,5 @@
 // Scene boundaries use trailer seconds. clip() seeks the original Studio shot, less trimmed frames.
+const SHIFT = 7.5; // 4 bars at 128 BPM for the launch + worked-example chapter.
 const marked = (t) => clip('marked', t, 8);
 const center = [W / 2, H / 2];
 const rect = (x, y, w, h) => [x - w / 2, y - h / 2, w, h];
@@ -73,6 +74,33 @@ function check(x, y, r) {
   stroke(ink, 0.16 * r);
 }
 
+function pill(
+  label,
+  cx,
+  cy,
+  size = 32,
+  bgColor = '#080D2578',
+  textColor = paper,
+  borderColor = '#B6C7FF88',
+  dotColor = gold
+) {
+  const tw = length(label, size, 'Bold', -0.02);
+  const padX = dotColor ? 36 : 28;
+  const dotW = dotColor ? 26 : 0;
+  const w = tw + padX * 2 + dotW;
+  const h = Math.round(size * 1.95);
+  const x = cx - w / 2;
+  const y = cy - h / 2;
+  fill(bgColor, x, y, w, h, h / 2);
+  if (borderColor) {
+    box(x, y, w, h, h / 2);
+    stroke(borderColor, 2.2);
+  }
+  if (dotColor) circle(x + padX + 5, cy, 6.5, dotColor);
+  text(label, x + padX + dotW, cy + size * 0.34, size, textColor, 'Bold', 'left', -0.02);
+  return w;
+}
+
 async function reveal(t) {
   bg('night');
   const u = slide(t, 2.25, 3.19),
@@ -81,10 +109,18 @@ async function reveal(t) {
   const studio = await clip('opening', Math.min(0.53 * (t - 2.25), 1.49));
   const icon = await png('icon');
   tunnel(960, 575, -0.27 * u - 0.019 * flow, 0.105);
-  lockup(icon, 960, 127, 113);
-  const k = mix(W / fromWidth, 0.78 - 0.016 * flow, u);
+  lockup(icon, 960, 86, 94);
+  const badge = pop(t, 3.05, 3.45);
+  if (badge > 0) {
+    g.save();
+    around(960, 166, badge);
+    fill(gold, 960 - 152, 166 - 22, 304, 44, 22);
+    text('NOW AVAILABLE', 960, 175, 24, ink, 'Mono', 'center', 0.1);
+    g.restore();
+  }
+  const k = mix(W / fromWidth, 0.742 - 0.014 * flow, u);
   const x = mix((-517 * W) / fromWidth, 960 - 960 * k, u);
-  const y = mix((-190 * W) / fromWidth, 618 - 510 * k, u);
+  const y = mix((-190 * W) / fromWidth, 636 - 510 * k, u);
   const win = [x, y, 1920 * k, 1020 * k];
   panel(studio, win, 31);
   if (t < 3.01) {
@@ -97,7 +133,139 @@ async function reveal(t) {
     await hook(t);
     g.restore();
   }
-  alpha(smooth(t, 2.93, 3.22), () => corners(960, 618, win[2] + 54, win[3] + 53, 52, '#D3D9FFB3', 3.5));
+  alpha(smooth(t, 2.93, 3.22), () => corners(960, 636, win[2] + 54, win[3] + 53, 52, '#D3D9FFB3', 3.5));
+}
+
+async function launch(t) {
+  const icon = await png('icon');
+  const morph = slide(t, 8.72, 9.28);
+
+  // Act 1: Studio is now available.
+  if (morph < 1) {
+    bg('day');
+    tunnel(960, 540, -0.045 * (t - 4.8) - 0.14 * morph, 0.25);
+    alpha(1 - morph, () => {
+      g.save();
+      g.translate(0, -140 * morph);
+      corners(960, 540, 1748, 916, 76, paper, 6);
+
+      const ey = lift(t, 5.05, 5.45);
+      alpha(ey, () => {
+        const label = 'TINY CLIPS STUDIO';
+        const tw = length(label, 30, 'Mono', 0.09);
+        const start = 960 - (tw + 66) / 2;
+        brand(icon, start + 24, 212 - 36 * (1 - ey), 48);
+        text(label, start + 64, 223 - 36 * (1 - ey), 30, '#E8EEFF', 'Mono', 'left', 0.09);
+      });
+
+      const l1 = lift(t, 5.1, 5.58);
+      const l2 = lift(t, 5.26, 5.78);
+      mask([120, 290, 1680, 180], 0, () => {
+        text('Studio is now', 960, 428 + 160 * (1 - l1), 134, '#FFFFFF', 'Heavy', 'center', -0.036);
+      });
+      mask([120, 435, 1680, 195], 0, () => {
+        accent('available.', 952, 582 + 180 * (1 - l2), 154, 'center');
+      });
+      const sp = pop(t, 5.62, 6.04);
+      if (sp > 0) {
+        const w2 = length('available.', 154, 'Italic', -0.021);
+        star(952 + w2 / 2 + 24, 488, 36 * sp, gold, -1.6 * (1 - sp));
+      }
+
+      const items = [
+        ['Product demos', 512, 6.2],
+        ['Walkthroughs', 952, 6.67],
+        ['Feature launches', 1404, 7.14],
+      ];
+      for (const [label, cx, at] of items) {
+        const u = pop(t, at, at + 0.36);
+        if (u <= 0) continue;
+        g.save();
+        around(cx, 738 + 44 * (1 - u), u);
+        pill(label, cx, 738 + 44 * (1 - u), 33);
+        g.restore();
+      }
+
+      const sub = lift(t, 7.35, 7.82);
+      alpha(sub, () =>
+        text(
+          'Plan, record, zoom, annotate & export — on Mac & Windows.',
+          960,
+          870 + 28 * (1 - sub),
+          33,
+          '#EDF1FF',
+          'Medium',
+          'center',
+          -0.016
+        )
+      );
+      g.restore();
+    });
+  }
+
+  // Act 2: Worked example bridge -> Record any app. Polish with an agent.
+  if (morph > 0) {
+    alpha(morph, () => {
+      bg('night');
+      tunnel(960, 540, -0.05 * (t - 8.7), 0.16);
+      corners(960, 540, 1748, 916, 76, '#B6C7FF9F', 4.5);
+
+      g.save();
+      g.translate(0, 110 * (1 - morph));
+
+      const ey = lift(t, 8.95, 9.35);
+      alpha(ey, () => {
+        const label = 'WORKED EXAMPLE';
+        const tw = length(label, 31, 'Mono', 0.08);
+        const start = 960 - (tw + 52) / 2;
+        star(start + 16, 214, 18, gold);
+        text(label, start + 48, 225, 31, gold, 'Mono', 'left', 0.08);
+      });
+
+      const a1 = lift(t, 9.0, 9.48);
+      const a2 = lift(t, 9.16, 9.66);
+      mask([120, 290, 1680, 180], 0, () => {
+        text('Record any app.', 960, 428 + 160 * (1 - a1), 130, '#FFFFFF', 'Heavy', 'center', -0.036);
+      });
+      mask([120, 440, 1680, 185], 0, () => {
+        duo('Polish with an', 'agent.', 960, 578 + 165 * (1 - a2), 130);
+      });
+
+      // 4-step workflow bar synced to the 128 BPM beats
+      const steps = [
+        ['01', 'Plan', 390, 10.0],
+        ['02', 'Record', 770, 10.47],
+        ['03', 'Edit', 1150, 10.94],
+        ['04', 'Export', 1530, 11.41],
+      ];
+      const barIn = lift(t, 9.7, 10.05);
+      alpha(barIn, () => {
+        line(390, 758, 1530, 758, '#879CFF55', 4);
+        const fillProgress = slide(t, 10.0, 11.55);
+        line(390, 758, mix(390, 1530, fillProgress), 758, gold, 4.5);
+        for (const [idx, [num, name, cx, at]] of steps.entries()) {
+          const lit = smooth(t, at - 0.08, at + 0.14);
+          const handoff = idx === 0 ? smooth(t, 11.68, 11.98) : 0;
+          const active = Math.max(lit * (idx === 0 ? 1 : 0.72), handoff);
+          const bw = 278,
+            bh = 78;
+          const bx = cx - bw / 2,
+            by = 758 - bh / 2;
+          if (idx === 0) ripple(cx, 758, t - 11.82, gold, 165);
+          fill(handoff > 0.5 ? gold : '#121942', bx, by, bw, bh, 39);
+          box(bx, by, bw, bh, 39);
+          stroke(active > 0.3 ? gold : '#879CFF66', handoff > 0.5 ? 4 : 2.5);
+          const nw = length(num, 26, 'Mono', 0.04);
+          const lw = length(name, 34, 'Bold', -0.02);
+          const startX = cx - (nw + 18 + lw) / 2;
+          text(num, startX, 769, 26, handoff > 0.5 ? ink : gold, 'Mono', 'left', 0.04);
+          text(name, startX + nw + 18, 770, 34, handoff > 0.5 ? ink : paper, 'Bold', 'left', -0.02);
+        }
+      });
+
+      g.restore();
+    });
+  }
 }
 
 async function planning(t) {
@@ -183,13 +351,30 @@ async function planning(t) {
   }
 }
 
+function exampleTag(t) {
+  const u = lift(t, 11.42, 11.78),
+    w0 = length('EXAMPLE', 36, 'Mono', 0.06),
+    w1 = length('VS Code', 44, 'Bold'),
+    x = 960 - (48 + w0 + 62 + w1) / 2;
+  alpha(u, () => {
+    g.save();
+    g.translate(x, -60 * (1 - u));
+    star(14, 71, 16, gold);
+    text('EXAMPLE', 44, 83, 36, gold, 'Mono', 'left', 0.06);
+    line(44 + w0 + 28, 51, 44 + w0 + 28, 91, '#879CFFAA', 2);
+    text('VS Code', 44 + w0 + 60, 85, 44, paper, 'Bold');
+    g.restore();
+  });
+}
+
 async function contrast(t) {
   const u = range(t, 11.38, 12.97),
     img = await clip('contrast', mix(0.16, 2.38, u), 4);
   bg('night');
-  const dst = sizeAt(mediaRect(img), ...center, 1752 + 28 * smooth(u, 0.3, 1));
+  const dst = sizeAt(mediaRect(img), 960, 571, 1630 + 26 * smooth(u, 0.3, 1));
   panel(img, dst, 28);
-  corners(...center, dst[2] + 58, dst[3] + 56, 64, paper, 4);
+  corners(960, 571, dst[2] + 54, dst[3] + 55, 64, paper, 4);
+  exampleTag(t);
 }
 
 // Track the blue pixels in the photographed pet. This loupe is an editorial insert, not a Studio control.
@@ -533,7 +718,10 @@ async function draft(t) {
     cx = vx + vw / 2,
     cy = vy + vh / 2;
   const title = lift(t, 36.17, 36.83) * (1 - smooth(t, 39.02, 39.42));
-  alpha(title, () => duo('Ready to', 'publish.', 960, 214 - 132 * (1 - title), 122));
+  alpha(title, () => {
+    text('BUILT IN TINY CLIPS STUDIO', 960, 122 - 70 * (1 - title), 29, gold, 'Mono', 'center', 0.09);
+    duo('Ready to', 'publish.', 960, 228 - 115 * (1 - title), 116);
+  });
   if (dock > 0 && gone < 0.99) {
     const open = lift(t, 36.25, 36.99);
     const dx = 1093 + 518 * (1 - open) + 975 * gone,
@@ -648,50 +836,57 @@ async function slice(t) {
 async function film(t) {
   if (t < 2.25) return hook(t);
   if (t < 4.8) return reveal(t);
-  if (t < 5.45) return push(reveal, planning, t, 4.8, 5.45, true);
-  if (t < 11.13) return planning(t);
-  if (t < 11.58) return iris(planning, contrast, t, 11.13, 11.58, 1330, 575);
-  if (t < 12.78) return contrast(t);
-  if (t < 13.2) return push(contrast, toss, t, 12.78, 13.2, true);
-  if (t < 15.42) return toss(t);
-  if (t < 21.0) return chat(t);
-  if (t < 21.48) return push(chat, takes, t, 21, 21.48, false);
-  if (t < 24.64) return takes(t);
-  if (t < 24.97) return push(takes, cutaway, t, 24.64, 24.97, false);
-  if (t < 25.94) return cutaway(t);
-  if (t < 26.42) return slice(t);
-  if (t < 27.25) return annotation(t);
-  if (t < 27.73) return iris(annotation, magnify, t, 27.25, 27.73, 548, 540);
-  if (t < 31.05) return magnify(t);
-  if (t < 33.25) return sequence(t);
-  if (t < 34.9) return ship(t);
-  if (t < 35.29) {
-    const look = smooth(t, 34.9, 35.09);
-    return iris(ship, draft, t, 34.9, 35.29, mix(1164, 984, look), mix(849, 498, look));
+  if (t < 5.45) return push(reveal, launch, t, 4.8, 5.45, true);
+  if (t < 12.3) return launch(t);
+  if (t < 12.95) return push(launch, (u) => planning(u - SHIFT), t, 12.3, 12.95, true);
+  const s = t - SHIFT;
+  if (s < 11.13) return planning(s);
+  if (s < 11.58) return iris(planning, contrast, s, 11.13, 11.58, 1330, 575);
+  if (s < 12.78) return contrast(s);
+  if (s < 13.2) return push(contrast, toss, s, 12.78, 13.2, true);
+  if (s < 15.42) return toss(s);
+  if (s < 21.0) return chat(s);
+  if (s < 21.48) return push(chat, takes, s, 21, 21.48, false);
+  if (s < 24.64) return takes(s);
+  if (s < 24.97) return push(takes, cutaway, s, 24.64, 24.97, false);
+  if (s < 25.94) return cutaway(s);
+  if (s < 26.42) return slice(s);
+  if (s < 27.25) return annotation(s);
+  if (s < 27.73) return iris(annotation, magnify, s, 27.25, 27.73, 548, 540);
+  if (s < 31.05) return magnify(s);
+  if (s < 33.25) return sequence(s);
+  if (s < 34.9) return ship(s);
+  if (s < 35.29) {
+    const look = smooth(s, 34.9, 35.09);
+    return iris(ship, draft, s, 34.9, 35.29, mix(1164, 984, look), mix(849, 498, look));
   }
-  if (t < 39.64) return draft(t);
-  return endCard(t - 40);
+  if (s < 39.64) return draft(s);
+  return endCard(s - 40);
 }
 const rushes = [
   [0.17, 0.94],
   [2.4, 3.07],
   [4.89, 5.38],
-  [6.63, 7.02],
-  [9.6, 9.96],
-  [11.21, 11.55],
-  [12.83, 13.18],
-  [15.02, 15.4],
-  [18.27, 18.55],
-  [21.08, 21.41],
-  [22.7, 23.01],
-  [23.6, 23.92],
-  [24.64, 24.93],
-  [26.02, 26.39],
-  [27.31, 27.69],
-  [31.22, 31.8],
-  [32.69, 33.21],
-  [34.95, 35.25],
-  [36.02, 36.62],
-  [39.08, 39.63],
+  [8.78, 9.24],
+  ...[
+    [4.89, 5.38],
+    [6.63, 7.02],
+    [9.6, 9.96],
+    [11.21, 11.55],
+    [12.83, 13.18],
+    [15.02, 15.4],
+    [18.27, 18.55],
+    [21.08, 21.41],
+    [22.7, 23.01],
+    [23.6, 23.92],
+    [24.64, 24.93],
+    [26.02, 26.39],
+    [27.31, 27.69],
+    [31.22, 31.8],
+    [32.69, 33.21],
+    [34.95, 35.25],
+    [36.02, 36.62],
+    [39.08, 39.63],
+  ].map(([a, b]) => [a + SHIFT, b + SHIFT]),
 ];
 const filmBlur = (t) => rushes.some(([a, b]) => a <= t && t <= b);

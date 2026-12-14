@@ -2,9 +2,9 @@
 
 James looks up at **Make this promo.** Pull back and he's already in the Studio preview. A plan becomes a timeline; the export plays the opening shot again.
 
-![Frames from the promo: the Studio preview, an agent naming four shots, Blobby in flight and an arrow following the download link through a zoom](storyboard.webp)
+![Frames from the promo: Studio is now available, the live Studio preview, Blobby in flight and an arrow following the download link through a zoom](storyboard.webp)
 
-There are two edits. **Studio** produced the 30-second, 1080p30 demo inside the film, with real takes, cuts, speed changes, zooms and annotations. **This project** builds the 45-second, 1080p60 trailer around it. The titles, magnifier, transitions, command labels, sound effects and post draft are editorial graphics or sound, not Studio controls. Neither the app nor this renderer publishes a post.
+There are two edits. **Studio** produced the 30-second, 1080p30 demo inside the film, with real takes, cuts, speed changes, zooms and annotations. **This project** builds the 52.5-second (28-bar, 128 BPM), 1080p60 launch trailer around it. The launch titles, worked-example bridge, magnifier, transitions, command labels, electronic soundtrack, sound effects and post draft are editorial graphics or sound, not Studio controls. Neither the app nor this renderer publishes a post.
 
 ## Make the next one
 
@@ -29,12 +29,14 @@ To shoot, edit the generated brief and plan, import the plan as a **template** i
 ## Rebuild the reference cut
 
 ```sh
-npm test                               # Starter and footage checks
+npm test                               # Starter, footage and custom-music checks
 npm run review                         # Two time-labeled contact sheets
-npm run still -- "3.8,8.9,14.2,30.6"  # Full-size PNGs; times are trailer seconds
-npm run draft                          # 45 seconds, 30 fps + poster
-npm run render                         # 45 seconds, 60 fps + poster
-npm run render -- --silent             # No audio track
+npm run still -- "3.85,7.6,21.7,38.05" # Full-size PNGs; times are trailer seconds
+npm run draft                          # 52.5 seconds, 30 fps + poster (music + Foley)
+npm run render                         # 52.5 seconds, 60 fps + poster (music + Foley)
+npm run render -- --foley-only         # Action-synced Foley without music
+npm run render -- --silent             # Picture only
+npm run render -- --music path/to.mp3  # Mix your own track sidechain-ducked under Foley
 ```
 
 Each run prints a fresh, Git-ignored output directory. The movie is `studio-promo.mp4` (H.264, Rec.709, fast start). The renderer checks source geometry, frame counts and streams, fully decodes the result, and removes its temporary frames. It never edits the Library or needs a live Copilot session. After `npm ci`, assets and fonts load locally; no web server or Python is required. Set `BROWSER_PATH` to a Chromium executable or headless shell if browser discovery or launch fails.
@@ -43,12 +45,13 @@ Each run prints a fresh, Git-ignored output directory. The movie is `studio-prom
 
 | Trailer | Shot | How to get it |
 | --- | --- | --- |
-| 0–5 s | Glance → Studio preview | Isolate 16 consecutive presenter frames. Animate the words into the eye line, then match the last frame to a real playback of the hook in Studio. |
-| 5–11 s | Brief → plan → script | Customize **Feature announcement** while filming the plan pane. Hold the five fully painted states (template + four title updates), not the blank rows between updates. |
-| 11–21 s | VS Code, Blobby and Copilot | Record one window. James flicks the pet; the agent types and sends an approved read-only WCAG contrast request. Cut the wait and show Copilot analyzing, not a claim that the theme passes. |
-| 21–31 s | Two takes → cut → 3.8× zoom | Keep the uncut take. Edit its standalone draft and import the linked export back into that segment. Show the native yellow arrow and outline moving with the link. |
-| 31–40 s | Timeline → MP4 → post draft | Pull back into the recorded timeline. Match the actual export to the opening frame, then place it beside separately drafted copy. |
-| 40–45 s | Download card | Hold **Get it now / tinyclips.app / on Mac & Windows** through the last frame. Only Windows UI was filmed. |
+| 0–5 s | Glance → Studio preview | Isolate 16 consecutive presenter frames. Animate the words into the eye line, then match the last frame to a real playback of the hook in Studio under a **NOW AVAILABLE** badge. |
+| 5–12.5 s | Launch & worked-example bridge | Announce **Studio is now available.** with core use cases (*Product demos · Walkthroughs · Feature launches*), then frame the middle sequence with **Record any app. Polish with an agent.** and a four-step workflow bar (*Plan · Record · Edit · Export*). |
+| 12.5–18.8 s | Brief → plan → script | Customize **Feature announcement** while filming the plan pane. Hold the five fully painted states (template + four title updates), not the blank rows between updates. |
+| 18.8–28.5 s | VS Code, Blobby and Copilot | Record one window framed as **EXAMPLE · VS Code**. James flicks the pet; the agent types and sends an approved read-only WCAG contrast request. Cut the wait and show Copilot analyzing, not a claim that the theme passes. |
+| 28.5–38.5 s | Two takes → cut → 3.8× zoom | Keep the uncut take. Edit its standalone draft and import the linked export back into that segment. Show the native yellow arrow and outline moving with the link. |
+| 38.5–47.5 s | Timeline → MP4 → post draft | Pull back into the recorded timeline. Match the actual export to the opening frame, then place it beside separately drafted copy under **BUILT IN TINY CLIPS STUDIO · Ready to publish.** |
+| 47.5–52.5 s | Download card | Hold **Get it now / tinyclips.app / on Mac & Windows** through the last frame. Only Windows UI was filmed. |
 
 ### The native edit
 
@@ -66,7 +69,7 @@ Start a new campaign in a sibling folder rather than overwriting this reference.
 | Scenes, copy, transition timing and magnification | [film.js](src/film.js), starting at `film(t)`. The loupe tracks blue pixels in the cropped chat pane. Replace `toss` and `locate` for another subject; don't expect a new theme or window size to track. |
 | Footage and framing | [assets](assets/) and the dimensions/counts in [media.mjs](scripts/media.mjs). Clip seeks use 30 fps and subtract frames removed when making public excerpts. Re-measure the preview rectangles in `reveal` and `sequence`; update `marked` and the zoom readout together. Refilm the plan, editor and replay if the hook or script changes. |
 | Review points and encode | [render.mjs](scripts/render.mjs). Chromium draws by timestamp, not wall clock. Short transitions average five samples. The original footage is 30 fps; surrounding motion renders at 60 fps. |
-| Clicks, keystrokes, throws and whooshes | [foley.py](scripts/foley.py). The included [AAC track](assets/foley.m4a) is copied into the master. To retime it in a new campaign, edit `cues()`, run `python scripts/foley.py` with NumPy and SciPy, then encode `out/foley.wav` to a new stereo AAC file with `ffmpeg -n -i out/foley.wav -c:a aac -b:a 256k out/foley.m4a`. Review before replacing that campaign's track. |
+| Electronic soundtrack + Foley | [soundtrack.py](scripts/soundtrack.py) and [foley.py](scripts/foley.py). The included 128 BPM [soundtrack.m4a](assets/soundtrack.m4a) mixes sidechained electronic music with dynamically ducked Foley (and [foley.m4a](assets/foley.m4a) keeps the Foley-only stem). To retime cues in a new campaign, edit the scripts, run `python scripts/soundtrack.py` with NumPy and SciPy, and encode to stereo 48 kHz AAC (`ffmpeg -y -i out/soundtrack.wav -c:a aac -b:a 256k out/soundtrack.m4a`), or pass `-- --music your-track.mp3` at render time. |
 
 Two tricks worth reusing:
 
@@ -75,6 +78,6 @@ Two tricks worth reusing:
 
 ### What's safe to share
 
-The reference assets are the approved presenter cutouts, Tiny Clips mark, cropped Studio and VS Code excerpts, and original Foley. They're compressed for distribution, so a rebuild isn't byte-identical to the original master. Montserrat and Cascadia Mono come from Fontsource under the SIL Open Font License. Third-party names, UI and marks appear in the filmed demo; they aren't a library of standalone artwork.
+The reference assets are the approved presenter cutouts, Tiny Clips mark, cropped Studio and VS Code excerpts, original synthesized soundtrack, and Foley. They're compressed for distribution, so a rebuild isn't byte-identical to the original master. Montserrat and Cascadia Mono come from Fontsource under the SIL Open Font License. Third-party names, UI and marks appear in the filmed demo; they aren't a library of standalone artwork.
 
 Keep new raw recordings and portable `.tinyclips` projects outside Git or in the ignored `private/` folder. A Studio copy includes unused takes and cut ranges. **Crop and trim the files themselves**, strip audio and metadata, and inspect the whole excerpt before sharing. A canvas mask or a project's trim does not sanitize its source. This checkout includes neither the uncut project nor a public movie upload.

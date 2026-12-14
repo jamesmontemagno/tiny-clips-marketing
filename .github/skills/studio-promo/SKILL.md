@@ -11,9 +11,9 @@ Make the product demonstrate its own edit. Read the [campaign guide](../../../ma
 
 ## Pick a route
 
-- **Rebuild**: Run `npm ci --ignore-scripts`, `npm run review`, then `npm run render`. Use `-- --silent` on the render for picture only. No pairing, screen capture, model download or new chat is necessary.
+- **Rebuild**: Run `npm ci --ignore-scripts`, `npm run review`, then `npm run render` (includes the 128 BPM electronic soundtrack + ducked Foley). Use `-- --foley-only`, `-- --silent`, or `-- --music <file>` for alternate audio. No pairing, screen capture, model download or new chat is necessary.
 - **New film**: Confirm the feature, UI platform, runtime/aspect, hook, permitted presenter footage, target window, sound and whether the output is local or intended for sharing. Default to local review. Don't promise an unreleased feature or imply both platforms were filmed.
-- **Example**: “Show the fix. Record one window, highlight the changed result, end at tinyclips.app. No speech.” After `npm ci --ignore-scripts`, run `npm run starter -- "Show the fix."`. Use the printed folder's title clips and poster. Replace the middle shots in its `Brief.json` and `promo.tinyclips-plan.json` with a specific action and visible result. The existing 45-second movie still depicts the *original* campaign.
+- **Example**: “Show the fix. Record one window, highlight the changed result, end at tinyclips.app. No speech.” After `npm ci --ignore-scripts`, run `npm run starter -- "Show the fix."`. Use the printed folder's title clips and poster. Replace the middle shots in its `Brief.json` and `promo.tinyclips-plan.json` with a specific action and visible result. The existing 52.5-second movie still depicts the *original* campaign.
 
 ## Shoot a native demo
 
@@ -47,5 +47,5 @@ Use the Tiny Clips recording and Studio skills if installed. Check the [agent co
 ## Finish and hand off
 
 - For a trailer around the native demo, use a separate campaign copy. Replace baked-in titles, window excerpts, plan states and replay **together**. Match the same frame in the full-size export and editor preview. Re-time the [finishing scenes](../../../marketing/studio-promo/src/film.js) and Foley; keep editorial graphics distinct from native features.
-- Review small contact sheets, then the actual MP4 with sound on and muted. Check text fit, take changes, the tracked annotation throughout the zoom, the post marked **Draft**, and the CTA through the last frame. The reference master is 2,700 frames, with 300 frames on the CTA.
+- Review small contact sheets, then the actual MP4 with sound on and muted. Check text fit, take changes, the tracked annotation throughout the zoom, the post marked **Draft**, and the CTA through the last frame. The reference master is 3,150 frames (52.5 s at 60 fps), with 300 frames on the CTA.
 - Return the movie, poster, editable sources and separate post copy locally. Studio exports MP4; publishing is a separate, explicitly approved action. Never push footage just because it appears in a private draft. Obtain approval for public reuse, remove off-shot pixels, unused time, original audio and metadata **before staging**, and review every included asset. Keep full takes, `.tinyclips` projects, ZIPs, fonts, caches and masters out of the PR.
