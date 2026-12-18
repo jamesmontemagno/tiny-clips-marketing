@@ -17,6 +17,41 @@ npm run render     # out/tiny-clips-hype.mp4
 The `hype-video` skill (`../../.github/skills/hype-video/SKILL.md`) walks through the whole flow,
 including a short creative brief, choosing features from the changelogs, and drafting the post.
 
+### Tiny Clips 2.5 release promo
+
+The separate 15-second cut in `src/release-25.html` covers macOS and Windows. It opens on the
+2.5.0 / 2.5.1 release, then gives two bars each to narration without re-recording, Magnify, and
+more Shapes before the download card. The UI is illustrated, not recorded. `src/release-25.js`
+sets the eight-bar length and the upbeat electronic profile; the 45-second default is unchanged.
+
+```bash
+npm run release:review   # contact sheet in out/release-25/review/
+npm run release:preview  # local scrubber with electronic music
+npm run release:render   # out/release-25/tiny-clips-2.5-promo.mp4 (1080p60, H.264 + AAC)
+```
+
+#### How the fffuel art moves
+
+fffuel's tools animate in the browser but export stills, so this cut animates them itself:
+
+- **Background shader.** `scripts/shader-frames.mjs` opens fffuel's
+  [pppsychedelic](https://fffuel.co/pppsychedelic/) WebGL shader in headless Edge, drives it with a
+  virtual clock (`requestAnimationFrame`, `performance.now` and `Date.now` are stepped by hand) and
+  saves 900 JPEG frames to `out/release-25/shader/`. `player.js` shows the frame for the current
+  time, and an SVG `feColorMatrix` recolors the shader's RGB bands to neon blue, violet and cyan.
+  The first run needs network access; later runs reuse the frames until `SHADER` in that script
+  changes. Frames are not committed, because fffuel's license forbids redistributing raw image
+  packs.
+- **Vector art.** `assets/release-25-{coil,trail,burst}.svg` come from
+  [cccoil](https://fffuel.co/cccoil/), [rrrepeat](https://fffuel.co/rrrepeat/) and
+  [tttwinkle](https://fffuel.co/tttwinkle/). `scripts/fffuel-export.mjs` regenerates the starburst.
+  `src/release-25-art.js` inlines each SVG so CSS can animate the rings, hexagons and rays
+  independently.
+- **Rule for new classes.** `styles.css` treats any class containing `a-` as an animation. Keep
+  that substring out of new class names unless you mean it.
+
+Rendering the committed SVGs needs no network; only the first shader capture does.
+
 ## Render it
 
 Requires Node 22.12+, `ffmpeg` on your `PATH`, and Microsoft Edge or Google Chrome installed (set

@@ -184,6 +184,34 @@ a pull request unless asked.
 - **Other cuts**: `npm run draft` for a fast 30 fps pass, `node scripts/render.mjs --no-audio` for
   picture only, `--from` and `--to` (seconds) for a section.
 
+## Animated fffuel visuals
+
+Use this when the user wants the video "flashy", "way more animated", or built from fffuel art
+(the user-level `fffuel` skill only covers finding and exporting stills). fffuel's live previews
+move, but every export is a single image, so motion has to be added here. The 15-second Tiny Clips
+2.5 cut (`src/release-25.*`, `npm run release:review|preview|render`) is the working example.
+
+1. **Moving background.** Pick a WebGL shader tool (for example `pppsychedelic`, which gives hard
+   red, green, blue, magenta and yellow bands on black). `scripts/shader-frames.mjs` steps it on a
+   virtual clock in headless Edge and saves JPEG frames to `out/<cut>/shader/`; `player.js` plays
+   them through `<img data-frame-pattern data-fps data-frame-count>`. Recolor with an SVG
+   `feColorMatrix` to match the theme (neon: R→violet, G→cyan, B→blue). Change `SHADER` (slug,
+   speed, seconds) to vary the look. Captures need network once; frames stay in ignored `out/`
+   because the fffuel license forbids redistributing raw image packs.
+2. **Animated vector art.** Export SVGs (`scripts/fffuel-export.mjs` shows how, with puppeteer
+   driving the tool page; `cccoil`, `rrrepeat` and `tttwinkle` work well). Inline them
+   with `src/release-25-art.js` (`data-art`, `data-parts`) rather than using `<img>`: that lets CSS
+   animate each ring, hexagon or ray using its index (`--i`) and the part count (`--n`).
+3. **Choreograph.** Combine a per-scene camera push, wipe cuts on the bar line, kinetic type
+   (`data-split`), counters (`data-count`) and a beat-synced halo. Every motion must be a CSS
+   animation: the renderer seeks `document.getAnimations()`, so SMIL and JS timers do not work.
+4. **Check.** Run the review, then render `--still t1,t2,…` mid-motion. Keep full-screen flashes
+   short and soft, check text contrast over the shader, and confirm the file is 1080p60 with the
+   expected duration.
+
+Name pitfalls: `styles.css` matches `[class*="a-"]`, so do not put `a-` inside new class names;
+and do not name a `data-` attribute `data-count` on elements the counter code does not own.
+
 `marketing/hype-video/README.md` has the storyboard and the full command list.
 `marketing/studio-launch/README.md` documents the preserved Studio 2.0 campaign snapshot.
 

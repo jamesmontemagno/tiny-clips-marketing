@@ -8,7 +8,7 @@
   const BPM = 128;
   const BEAT = 60 / BPM;
   const BAR = BEAT * 4;
-  const BARS = 24;
+  const BARS = window.HYPE_CREATIVE?.bars ?? 24;
   const DURATION = BARS * BAR;
   const CREATIVE_DEFAULTS = {
     campaign: 'all-in-one',
@@ -195,7 +195,8 @@
     },
   };
 
-  {
+  const whatsNew = document.getElementById('whats-new');
+  if (whatsNew) {
     const content = window.HYPE_CONTENT ?? {};
     const news = content.whatsNew ?? {};
     const tiles = news.tiles ?? [];
@@ -329,7 +330,7 @@
   const DROPS = new Set([2, 17, 21]);
   for (const scene of document.querySelectorAll('.scene')) {
     const bar = parseFloat(scene.dataset.bar);
-    if (bar === 0) continue;
+    if (!flashes || bar === 0) continue;
     const flash = document.createElement('i');
     flash.style.setProperty('--start', `${bar * BAR}s`);
     flash.style.setProperty('--peak', (DROPS.has(bar) ? 0.55 : 0.14) * motion.flash);
@@ -387,6 +388,14 @@
   const recordingStart = recordingScene ? Number(recordingScene.dataset.bar) * BAR : 0;
   const recordingEnd = recordingScene ? recordingStart + Number(recordingScene.dataset.bars) * BAR : 0;
   let recordingFrame = 0;
+  // <img data-frame-pattern="…/frame-{n}.jpg" data-fps data-count> plays a pre-rendered frame sequence.
+  const frameStrips = [...document.querySelectorAll('img[data-frame-pattern]')].map((img) => ({
+    img,
+    pattern: img.dataset.framePattern,
+    fps: Number(img.dataset.fps),
+    count: Number(img.dataset.frameCount),
+    index: 0,
+  }));
   function seek(t) {
     const clamped = Math.max(0, Math.min(DURATION - 1e-4, t));
     const ms = clamped * 1000;
@@ -394,6 +403,13 @@
     for (const c of counters) {
       const p = Math.max(0, Math.min(1, (clamped - c.t0) / c.len));
       c.el.textContent = c.format(c.from + (c.to - c.from) * c.ease(p));
+    }
+    for (const strip of frameStrips) {
+      const index = Math.min(strip.count - 1, Math.floor(clamped * strip.fps));
+      if (index !== strip.index) {
+        strip.img.src = strip.pattern.replace('{n}', String(index).padStart(4, '0'));
+        strip.index = index;
+      }
     }
     const frame = Math.round(clamped * 60);
     grain.style.backgroundPosition = `${(frame * 89) % 256}px ${(frame * 151) % 256}px`;
@@ -408,6 +424,7 @@
   }
 
   async function init() {
+    if (window.__prepare) await window.__prepare;
     await document.fonts.ready;
     await Promise.all([...document.images].map(async (img) => {
       try {
@@ -461,6 +478,7 @@
       end = start + bars;
     }
     if (end !== BARS) problems.push(`Timeline must end at bar ${BARS}, found ${end}.`);
+    if (!whatsNew) return;
     seek(20.99 * BAR); // every tile has landed and settled
     document.querySelectorAll('#new-tiles .tile').forEach((tile, i) => {
       const title = tile.querySelector('h3');
@@ -485,9 +503,14 @@
   // One frame late in every scene, plus one as each "what's new" tile lands.
   function reviewTimes() {
     const times = [...document.querySelectorAll('.scene')].map((scene) => (parseFloat(scene.dataset.bar) + parseFloat(scene.dataset.bars) * 0.85) * BAR);
-    const newsStart = Number(document.getElementById('whats-new').dataset.bar) * BAR;
-    for (const tile of document.querySelectorAll('#new-tiles .tile')) times.push(newsStart + (parseFloat(tile.dataset.at) + 1.5) * BEAT);
-    for (const bar of [1.5, 3, 4.5, 6, 7.75, 8.5, 9.5, 10.5, 11.5, 12.75, 13.5, 14.5, 15.5, 16.5]) times.push(bar * BAR);
+    if (whatsNew) {
+      const newsStart = Number(whatsNew.dataset.bar) * BAR;
+      for (const tile of document.querySelectorAll('#new-tiles .tile')) times.push(newsStart + (parseFloat(tile.dataset.at) + 1.5) * BEAT);
+      for (const bar of [1.5, 3, 4.5, 6, 7.75, 8.5, 9.5, 10.5, 11.5, 12.75, 13.5, 14.5, 15.5, 16.5]) times.push(bar * BAR);
+    }
+    for (const scene of document.querySelectorAll('.scene[data-review]')) {
+      times.push(Number(scene.dataset.bar) * BAR + time(scene.dataset.review));
+    }
     times.push(DURATION - 0.05);
     return [...new Set(times.map((t) => Math.round(t * 100) / 100))].sort((a, b) => a - b);
   }
@@ -575,7 +598,7 @@
       hasAudio = true;
       startAudio();
     }, { once: true });
-    if (creative.musicStyle !== 'silent') audio.src = '../out/hype-beat.wav';
+    if (creative.musicStyle !== 'silent') audio.src = creative.audio ?? '../out/hype-beat.wav';
     button.addEventListener('click', () => toggle());
     range.addEventListener('input', () => jump(range.value * DURATION));
     addEventListener('keydown', (e) => {
