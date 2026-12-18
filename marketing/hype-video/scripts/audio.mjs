@@ -1,13 +1,10 @@
 // Synthesizes the original soundtrack for the hype video: 128 BPM, 24 bars = 45.0 s, F minor.
 // Everything is generated from oscillators and noise here, so there is nothing to license.
-import { readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { runInNewContext } from 'node:vm';
-import { fileURLToPath } from 'node:url';
+import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { audioFile as OUT_PATH, creative, release25 } from './cut.mjs';
 
-const CONFIG_SANDBOX = { window: {} };
-runInNewContext(readFileSync(new URL('../src/creative.js', import.meta.url), 'utf8'), CONFIG_SANDBOX);
-const CREATIVE = CONFIG_SANDBOX.window.HYPE_CREATIVE ?? {};
+const CREATIVE = creative ?? {};
 const MUSIC_STYLE = CREATIVE.musicStyle ?? 'electronic';
 const HYPE_LEVEL = CREATIVE.hypeLevel ?? 'upbeat';
 const HYPE_PROFILES = {
@@ -22,14 +19,13 @@ if (!HYPE_PROFILES[HYPE_LEVEL]) {
   throw new Error(`Unknown hypeLevel "${HYPE_LEVEL}". Choose polished, upbeat, or full-send.`);
 }
 const HYPE = HYPE_PROFILES[HYPE_LEVEL];
-const OUT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), '../out/hype-beat.wav');
 
 const SR = 44100;
 const BPM = 128;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
 const S16 = BEAT / 4;
-const BARS = 24;
+const BARS = CREATIVE.bars ?? 24;
 const N = Math.round(BARS * BAR * SR);
 
 if (MUSIC_STYLE === 'silent') {
@@ -286,11 +282,11 @@ const LEAD = [
 const STAB_STEPS = [0, 3, 6, 8, 11, 14];
 const ARP_ORDER = [0, 1, 2, 3, 2, 1, 3, 2, 0, 2, 1, 3, 2, 1, 3, 2];
 
-const isIntro = (b) => b < 2;
-const isBreak = (b) => b === 16;
-const isOutro = (b) => b >= 21;
-const isMain = (b) => !isIntro(b) && !isBreak(b) && b < 21;
-const SECTION_STARTS = [2, 6, 8, 11, 13, 17, 21];
+const isIntro = (b) => b < (release25 ? 1 : 2);
+const isBreak = (b) => !release25 && b === 16;
+const isOutro = (b) => b >= (release25 ? BARS - 1 : 21);
+const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
+const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
 
 for (let b = 0; b < BARS; b++) {

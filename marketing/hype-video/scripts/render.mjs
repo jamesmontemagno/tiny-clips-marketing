@@ -9,14 +9,14 @@
 //          --draft   quick look: 30 fps, JPEG frame capture, faster encode
 // Set BROWSER_PATH to use a specific Chromium-based browser.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { cpus } from 'node:os';
 import { join } from 'node:path';
-import { runInNewContext } from 'node:vm';
 import puppeteer from 'puppeteer-core';
-import { compositionPath, projectDir, startServer } from './static-server.mjs';
+import { startServer } from './static-server.mjs';
 import { prepareStudioFrames } from './studio-media.mjs';
+import { audioFile, creative, outDir, pagePath, release25 } from './cut.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -27,15 +27,12 @@ const opt = (name, fallback) => {
 
 const WIDTH = 1920;
 const HEIGHT = 1080;
-const configSandbox = { window: {} };
-runInNewContext(readFileSync(new URL('../src/creative.js', import.meta.url), 'utf8'), configSandbox);
-const musicStyle = configSandbox.window.HYPE_CREATIVE?.musicStyle ?? 'electronic';
+const musicStyle = creative?.musicStyle ?? 'electronic';
 const draft = flag('draft');
 const fps = Number(opt('fps', draft ? 30 : 60));
 const workers = Number(opt('workers', Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
-const outDir = join(projectDir, 'out');
-const outFile = opt('out', join(outDir, draft ? 'tiny-clips-hype-draft.mp4' : 'tiny-clips-hype.mp4'));
-const audioFile = join(outDir, 'hype-beat.wav');
+const outputName = release25 ? 'tiny-clips-2.5-promo' : 'tiny-clips-hype';
+const outFile = opt('out', join(outDir, `${outputName}${draft ? '-draft' : ''}.mp4`));
 
 function findBrowser() {
   const candidates = [
@@ -120,9 +117,9 @@ async function openComposition(url) {
   }
 }
 
-await prepareStudioFrames();
+if (!release25) await prepareStudioFrames();
 const { server, port } = await startServer();
-const url = `http://127.0.0.1:${port}${compositionPath}?render`;
+const url = `http://127.0.0.1:${port}${pagePath}?render`;
 try {
   mkdirSync(outDir, { recursive: true });
 

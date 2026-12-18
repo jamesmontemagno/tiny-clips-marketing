@@ -10,7 +10,10 @@
     "review": "node scripts/render.mjs --review",
     "still": "node scripts/render.mjs --still",
     "draft": "node scripts/audio.mjs && node scripts/render.mjs --draft",
-    "render": "node scripts/audio.mjs && node scripts/render.mjs"
+    "render": "node scripts/audio.mjs && node scripts/render.mjs",
+    "release:preview": "node scripts/audio.mjs --release-25 && node scripts/serve.mjs --release-25",
+    "release:review": "node scripts/render.mjs --release-25 --review",
+    "release:render": "node scripts/audio.mjs --release-25 && node scripts/render.mjs --release-25"
   },
   "devDependencies": {
     "puppeteer-core": "^25.14.0"

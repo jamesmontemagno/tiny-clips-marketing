@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <g fill="none">
+    <path d="M684 626.27 734 655.13V712.87L684 741.73 634 712.87V655.13Z" stroke="#4967ff" stroke-width="4" opacity=".1" transform="rotate(100 400 400)"/>
+    <path d="M660.33 592.98 718.67 626.65V694.01L660.33 727.69 602 694.01V626.65Z" stroke="#5767ff" stroke-width="5" opacity=".175" transform="rotate(91.67 400 400)"/>
+    <path d="M636.67 559.69 703.33 598.18V675.16L636.67 713.65 570 675.16V598.18Z" stroke="#6368ff" stroke-width="6" opacity=".25" transform="rotate(83.33 400 400)"/>
+    <path d="M613 526.40 688 569.70V656.30L613 699.60 538 656.30V569.70Z" stroke="#6e68ff" stroke-width="7" opacity=".325" transform="rotate(75 400 400)"/>
+    <path d="M589.33 493.11 672.67 541.22V637.45L589.33 685.56 506 637.45V541.22Z" stroke="#7768ff" stroke-width="8" opacity=".4" transform="rotate(66.67 400 400)"/>
+    <path d="M565.67 459.82 657.33 512.74V618.59L565.67 671.51 474 618.59V512.74Z" stroke="#8068ff" stroke-width="9" opacity=".475" transform="rotate(58.33 400 400)"/>
+    <path d="M542 426.53 642 484.27V599.73L542 657.47 442 599.73V484.27Z" stroke="#8969ff" stroke-width="10" opacity=".55" transform="rotate(50 400 400)"/>
+    <path d="M518.33 393.24 626.67 455.79V580.88L518.33 643.43 410 580.88V455.79Z" stroke="#9169ff" stroke-width="11" opacity=".625" transform="rotate(41.67 400 400)"/>
+    <path d="M494.67 359.95 611.33 427.31V562.02L494.67 629.38 378 562.02V427.31Z" stroke="#9869ff" stroke-width="12" opacity=".7" transform="rotate(33.33 400 400)"/>
+    <path d="M471 326.66 596 398.83V543.17L471 615.34 346 543.17V398.83Z" stroke="#9f69ff" stroke-width="13" opacity=".775" transform="rotate(25 400 400)"/>
+    <path d="M447.33 293.37 580.67 370.35V524.31L447.33 601.29 314 524.31V370.35Z" stroke="#a66aff" stroke-width="14" opacity=".85" transform="rotate(16.67 400 400)"/>
+    <path d="M423.67 260.08 565.33 341.88V505.46L423.67 587.25 282 505.46V341.88Z" stroke="#ad6aff" stroke-width="15" opacity=".925" transform="rotate(8.33 400 400)"/>
+    <path d="M400 226.80 550 313.40V486.60L400 573.20 250 486.60V313.40Z" stroke="#b36aff" stroke-width="16"/>
+  </g>
+</svg>

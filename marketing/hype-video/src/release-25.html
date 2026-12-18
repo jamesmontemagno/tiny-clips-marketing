@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Clips 2.5 — What's new</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="release-25.css">
+</head>
+<body>
+<svg class="promo-defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="promo-mark-color" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#5a3fe0"/><stop offset="1" stop-color="#3468f5"/>
+    </linearGradient>
+    <symbol id="promo-mark" viewBox="0 0 100 100">
+      <rect x="1" y="1" width="98" height="98" rx="24" fill="url(#promo-mark-color)"/>
+      <path d="M19.5 41V19.5H41M59 19.5H80.5V41M19.5 59V80.5H41M80.5 59V80.5H59"
+            fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 37.5V40M50 60V62.5M37.5 50H40M60 50H62.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+      <circle cx="50" cy="50" r="9.8" fill="#fff"/>
+    </symbol>
+    <linearGradient id="promo-land" x1="0" x2="1" y2="1">
+      <stop stop-color="#5557cf"/><stop offset="1" stop-color="#292150"/>
+    </linearGradient>
+    <g id="promo-landscape">
+      <rect width="800" height="412" fill="#141837"/>
+      <path d="M0 302 143 147 260 271 406 90 695 410H0Z" fill="url(#promo-land)"/>
+      <path d="M343 168 406 90 471 162 429 149 395 173 381 152Z" fill="#bbc3ff"/>
+      <path d="M0 327 210 310 371 363 602 286 800 296V412H0Z" fill="#29294e"/>
+      <path d="M503 298 589 238 672 279 699 359 592 383 521 362Z" fill="#262b52" stroke="#666dd0" stroke-width="2" stroke-dasharray="6 8"/>
+      <path d="M572 333 597 303 621 326 648 291" fill="none" stroke="#bcbcff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="648" cy="291" r="8" fill="#d2c3ff"/>
+    </g>
+    <clipPath id="promo-lens-clip"><circle cx="602" cy="298" r="102"/></clipPath>
+  </defs>
+</svg>
+
+<main id="stage" class="promo">
+  <div class="promo-grid" aria-hidden="true"></div>
+  <div class="promo-ambient" aria-hidden="true"></div>
+
+  <section class="scene promo-bookend promo-open" data-bar="0" data-bars="1">
+    <img class="promo-art promo-orbit" src="../assets/release-25-coil.svg" alt="">
+    <div class="promo-center">
+      <div class="promo-id a-up"><svg><use href="#promo-mark"/></svg> Tiny Clips</div>
+      <p class="promo-kicker a-up" data-at=".25">2.5.0 / 2.5.1</p>
+      <h1 class="a-up" data-at=".55">What's new.</h1>
+    </div>
+  </section>
+
+  <section class="scene promo-feature promo-voice" data-bar="1" data-bars="2" data-review="1.1s">
+    <img class="promo-art promo-orbit" src="../assets/release-25-coil.svg" alt="">
+    <header class="promo-copy">
+      <p class="promo-kicker a-up">01 / Studio audio</p>
+      <h2 class="a-up" data-at=".25">Narrate.<br><em>Don't re-record.</em></h2>
+      <p class="promo-blurb a-up" data-at=".8">Add your voice to a clip you've already recorded.</p>
+    </header>
+    <figure class="promo-card a-up" data-at=".25">
+      <div class="promo-card-head"><b>Studio</b><span>Timeline</span></div>
+      <div class="promo-timeline">
+        <div class="promo-ruler"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span></div>
+        <div class="promo-lane"><span>VIDEO</span><b class="promo-video">Original clip</b></div>
+        <div class="promo-lane"><span>VOICE</span>
+          <div class="promo-wave a-voice" data-at="1.55">
+            <svg viewBox="0 0 242 52" aria-hidden="true">
+              <path d="M5 22v8m10-15v22m10-27v32m10-22v12m10-17v22m10-30v38m10-44v50m10-38v26m10-20v14m10-27v40m10-43v46m10-32v18m10-12v6m10-16v26m10-32v38m10-43v48m10-34v20m10-25v30m10-37v44m10-29v14m10-13v12m10-20v28m10-21v14m10-12v10"
+                    fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <b>Narration</b>
+          </div>
+        </div>
+        <div class="promo-playhead"></div>
+      </div>
+      <figcaption class="promo-card-foot a-fade" data-at="2.15">New voice track. Same video.</figcaption>
+    </figure>
+    <footer class="promo-footer"><span>TINY CLIPS 2.5</span><span>01 / 03</span></footer>
+  </section>
+
+  <section class="scene promo-feature promo-magnify" data-bar="3" data-bars="2" data-review=".55s">
+    <img class="promo-art promo-orbit" src="../assets/release-25-coil.svg" alt="">
+    <header class="promo-copy">
+      <p class="promo-kicker a-up">02 / Screenshot editor + Studio</p>
+      <h2 class="a-up" data-at=".25">Magnify<br><em>the detail.</em></h2>
+      <p class="promo-blurb a-up" data-at=".8">Drop a lens where you want people to look.</p>
+    </header>
+    <figure class="promo-card a-up" data-at=".25">
+      <div class="promo-card-head"><b>Annotate</b><span>Magnify</span></div>
+      <svg class="promo-map" viewBox="0 0 800 412" aria-hidden="true">
+        <use href="#promo-landscape"/>
+        <g class="a-lens" data-at="1.35">
+          <g clip-path="url(#promo-lens-clip)">
+            <use href="#promo-landscape" transform="translate(-602 -298) scale(2)"/>
+          </g>
+          <circle cx="602" cy="298" r="102" fill="none" stroke="#c1d0ff" stroke-width="5"/>
+          <circle cx="602" cy="298" r="96" fill="none" stroke="#6b70ff" stroke-width="2"/>
+        </g>
+      </svg>
+      <figcaption class="promo-card-foot a-fade" data-at="2.1">Bigger detail. Same frame.</figcaption>
+    </figure>
+    <footer class="promo-footer"><span>TINY CLIPS 2.5</span><span>02 / 03</span></footer>
+  </section>
+
+  <section class="scene promo-feature promo-shapes" data-bar="5" data-bars="2" data-review="1.35s">
+    <img class="promo-art promo-trail" src="../assets/release-25-trail.svg" alt="">
+    <header class="promo-copy">
+      <p class="promo-kicker a-up">03 / Screenshot editor + Studio</p>
+      <h2 class="a-up" data-at=".25">More<br><em>shapes.</em></h2>
+      <p class="promo-blurb a-up" data-at=".8">Make your point with stars, hearts, checkmarks, and more.</p>
+    </header>
+    <figure class="promo-card a-up" data-at=".25">
+      <div class="promo-card-head"><b>Annotate</b><span>Shapes</span></div>
+      <div class="promo-board">
+        <div class="promo-shape promo-star a-shape" data-at="1.1">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="m50 6 13 27 30 4-22 22 5 31-26-15-26 15 5-31L7 37l30-4Z"/></svg>
+        </div>
+        <div class="promo-shape promo-heart a-shape" data-at="2">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 13 53C-8 31 19 1 43 23l7 7 7-7C81 1 108 31 87 53Z"/></svg>
+        </div>
+        <div class="promo-shape promo-check a-shape" data-at="2.8">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="m15 50 23 23 47-49"/></svg>
+        </div>
+      </div>
+      <figcaption class="promo-card-foot a-fade" data-at="3.1">On screenshots and video.</figcaption>
+    </figure>
+    <footer class="promo-footer"><span>TINY CLIPS 2.5</span><span>03 / 03</span></footer>
+  </section>
+
+  <section class="scene promo-bookend promo-close" data-bar="7" data-bars="1">
+    <img class="promo-art promo-trail" src="../assets/release-25-trail.svg" alt="">
+    <div class="promo-center">
+      <div class="promo-id a-up"><svg><use href="#promo-mark"/></svg> Tiny Clips</div>
+      <p class="promo-url a-up" data-at=".3">tinyclips.app</p>
+      <p class="promo-kicker a-up" data-at=".65">Free &amp; open source · macOS + Windows</p>
+    </div>
+  </section>
+  <div id="grain" aria-hidden="true"></div>
+</main>
+<script src="release-25.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -17,6 +17,23 @@ npm run render     # out/tiny-clips-hype.mp4
 The `hype-video` skill (`../../.github/skills/hype-video/SKILL.md`) walks through the whole flow,
 including a short creative brief, choosing features from the changelogs, and drafting the post.
 
+### Tiny Clips 2.5 release promo
+
+The separate 15-second cut in `src/release-25.html` covers macOS and Windows. It opens on the
+2.5.0 / 2.5.1 release, then gives two bars each to narration without re-recording, Magnify, and
+more Shapes before the download card. The UI is illustrated, not recorded. `src/release-25.js`
+sets the eight-bar length and the upbeat electronic profile; the 45-second default is unchanged.
+
+```bash
+npm run release:review   # contact sheet in out/release-25/review/
+npm run release:preview  # local scrubber with electronic music
+npm run release:render   # out/release-25/tiny-clips-2.5-promo.mp4 (1080p60, H.264 + AAC)
+```
+
+The local neon SVG accents in `assets/release-25-*.svg` use generated geometry from fffuel's
+[cccoil](https://fffuel.co/cccoil/) and [rrrepeat](https://fffuel.co/rrrepeat/) with
+`#4967ff` and `#b36aff` endpoints. Rendering does not contact fffuel or require Studio footage.
+
 ## Render it
 
 Requires Node 22.12+, `ffmpeg` on your `PATH`, and Microsoft Edge or Google Chrome installed (set
