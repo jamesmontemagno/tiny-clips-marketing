@@ -199,9 +199,9 @@ move, but every export is a single image, so motion has to be added here. The 15
    speed, seconds) to vary the look. Captures need network once; frames stay in ignored `out/`
    because the fffuel license forbids redistributing raw image packs.
 2. **Animated vector art.** Export SVGs (`scripts/fffuel-export.mjs` shows how, with puppeteer
-   driving the tool page; `cccoil`, `rrrepeat`, `tttwinkle` and `bbburst` work well). Inline them
+   driving the tool page; `cccoil`, `rrrepeat` and `tttwinkle` work well). Inline them
    with `src/release-25-art.js` (`data-art`, `data-parts`) rather than using `<img>`: that lets CSS
-   animate each ring, ray or confetti piece with its own `--i`, `--n` and `--r` variables.
+   animate each ring, hexagon or ray using its index (`--i`) and the part count (`--n`).
 3. **Choreograph.** Combine a per-scene camera push, wipe cuts on the bar line, kinetic type
    (`data-split`), counters (`data-count`) and a beat-synced halo. Every motion must be a CSS
    animation: the renderer seeks `document.getAnimations()`, so SMIL and JS timers do not work.

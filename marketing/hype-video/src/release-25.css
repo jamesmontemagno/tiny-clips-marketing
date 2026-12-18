@@ -67,20 +67,6 @@
 @keyframes promo-ray-in { from { scale: .04; opacity: 0; } }
 @keyframes promo-ray-twinkle { from { stroke-opacity: .2; } to { stroke-opacity: 1; } }
 
-.promo-confetti { left: calc(50% - 780px); top: calc(50% - 780px); width: 1560px; height: 1560px; }
-.promo-confetti-card { left: 607px; top: -240px; }
-.promo-confetti use {
-  transform-box: view-box; transform-origin: calc(var(--tx) * 1px) calc(var(--ty) * 1px);
-  opacity: 0;
-  animation: promo-confetti 1.75s cubic-bezier(.16, .9, .3, 1) calc(var(--start) + var(--when, 0s) + var(--r) * .1s) both;
-}
-@keyframes promo-confetti {
-  0% { translate: calc(var(--dx) * -1px) calc(var(--dy) * -1px); scale: .15; rotate: -240deg; opacity: 0; }
-  9% { opacity: calc(.6 + var(--r) * .4); }
-  40% { translate: 0 0; scale: 1.1; rotate: 0deg; opacity: calc(.6 + var(--r) * .4); }
-  100% { translate: calc((var(--r) - .5) * 110px) 320px; scale: .85; rotate: calc((var(--r) - .5) * 420deg); opacity: 0; }
-}
-
 /* ---- Transitions ---------------------------------------------------------------------------- */
 
 .promo-cut {

@@ -42,12 +42,11 @@ fffuel's tools animate in the browser but export stills, so this cut animates th
   The first run needs network access; later runs reuse the frames until `SHADER` in that script
   changes. Frames are not committed, because fffuel's license forbids redistributing raw image
   packs.
-- **Vector art.** `assets/release-25-{coil,trail,burst,confetti}.svg` come from
-  [cccoil](https://fffuel.co/cccoil/), [rrrepeat](https://fffuel.co/rrrepeat/),
-  [tttwinkle](https://fffuel.co/tttwinkle/) and [bbburst](https://fffuel.co/bbburst/).
-  `scripts/fffuel-export.mjs` regenerates burst and confetti. `src/release-25-art.js` inlines each
-  SVG and gives every ring, ray and confetti piece its own CSS variables, so the parts spin, pulse
-  and burst separately instead of the whole image turning as one.
+- **Vector art.** `assets/release-25-{coil,trail,burst}.svg` come from
+  [cccoil](https://fffuel.co/cccoil/), [rrrepeat](https://fffuel.co/rrrepeat/) and
+  [tttwinkle](https://fffuel.co/tttwinkle/). `scripts/fffuel-export.mjs` regenerates the starburst.
+  `src/release-25-art.js` inlines each SVG so CSS can animate the rings, hexagons and rays
+  independently.
 - **Rule for new classes.** `styles.css` treats any class containing `a-` as an animation. Keep
   that substring out of new class names unless you mean it.
 

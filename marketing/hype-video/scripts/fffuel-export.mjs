@@ -4,24 +4,16 @@ import puppeteer from 'puppeteer-core';
 import { findBrowser } from './browser.mjs';
 import { projectDir } from './static-server.mjs';
 
-// Regenerates the fffuel SVG accents used by the 2.5 release promo (needs network access).
+// Regenerates the fffuel starburst used by the 2.5 release promo (needs network access).
 //   node scripts/fffuel-export.mjs
 // Each job opens a fffuel generator, sets its controls, and saves the SVG it renders.
 // Coil and trail art (cccoil, rrrepeat) are checked in as release-25-coil.svg and release-25-trail.svg.
-const NEON = ['#4967ff', '#b36aff', '#8ff0ff', '#ff7ad9', '#ffffff'];
 const JOBS = [
   {
     file: 'release-25-burst.svg',
     slug: 'tttwinkle',
-    text: { fill: NEON[0] },
+    text: { fill: '#4967ff' },
     range: { frequency: 72, 'stroke-width': 4, 'min-length': 180, 'max-length': 1500 },
-  },
-  {
-    file: 'release-25-confetti.svg',
-    slug: 'bbburst',
-    text: { fill1: NEON[0], fill2: NEON[1], fill3: NEON[2], fill4: NEON[3], fill5: NEON[4] },
-    range: { 'number-of-items': 54, opacity: 1 },
-    click: ['center', 'no blur'],
   },
 ];
 
@@ -43,10 +35,6 @@ try {
       };
       for (const [label, value] of Object.entries(spec.text ?? {})) { const el = find(label); if (el) fire(el, value); }
       for (const [label, value] of Object.entries(spec.range ?? {})) { const el = find(label); if (el) fire(el, value); }
-      for (const label of spec.click ?? []) {
-        [...document.querySelectorAll('main button')].find((b) => (b.getAttribute('aria-label') || b.textContent.trim()) === label)?.click();
-        await wait(150);
-      }
       await wait(500);
       const art = [...document.querySelectorAll('main svg[viewBox="0 0 800 800"]')].sort((a, b) => b.outerHTML.length - a.outerHTML.length)[0];
       return art?.outerHTML ?? '';
