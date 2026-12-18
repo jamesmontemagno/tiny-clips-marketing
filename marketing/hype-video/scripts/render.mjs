@@ -16,6 +16,8 @@ import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { startServer } from './static-server.mjs';
 import { prepareStudioFrames } from './studio-media.mjs';
+import { prepareShaderFrames } from './shader-frames.mjs';
+import { findBrowser } from './browser.mjs';
 import { audioFile, creative, outDir, pagePath, release25 } from './cut.mjs';
 
 const args = process.argv.slice(2);
@@ -33,25 +35,6 @@ const fps = Number(opt('fps', draft ? 30 : 60));
 const workers = Number(opt('workers', Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
 const outputName = release25 ? 'tiny-clips-2.5-promo' : 'tiny-clips-hype';
 const outFile = opt('out', join(outDir, `${outputName}${draft ? '-draft' : ''}.mp4`));
-
-function findBrowser() {
-  const candidates = [
-    process.env.BROWSER_PATH,
-    ...(process.env.LOCALAPPDATA ? [join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe')] : []),
-    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/microsoft-edge',
-  ].filter(Boolean);
-  const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error('No Chromium-based browser found. Set BROWSER_PATH to Edge or Chrome.');
-  return found;
-}
 
 function run(cmd, cmdArgs) {
   return new Promise((done, fail) => {
@@ -102,8 +85,8 @@ async function openComposition(url) {
       page,
       seek: (t) => page.evaluate(async (time) => {
         window.__seek(time);
-        const recording = document.getElementById('studio-recording');
-        if (recording) await recording.decode();
+        const frames = [...document.querySelectorAll('#studio-recording, img[data-frame-pattern]')];
+        await Promise.all(frames.map((img) => img.decode().catch(() => {})));
       }, t),
       capture: async () => {
         const { data } = await cdp.send('Page.captureScreenshot', frameFormat);
@@ -117,7 +100,8 @@ async function openComposition(url) {
   }
 }
 
-if (!release25) await prepareStudioFrames();
+if (release25) await prepareShaderFrames();
+else await prepareStudioFrames();
 const { server, port } = await startServer();
 const url = `http://127.0.0.1:${port}${pagePath}?render`;
 try {

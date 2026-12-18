@@ -388,6 +388,14 @@
   const recordingStart = recordingScene ? Number(recordingScene.dataset.bar) * BAR : 0;
   const recordingEnd = recordingScene ? recordingStart + Number(recordingScene.dataset.bars) * BAR : 0;
   let recordingFrame = 0;
+  // <img data-frame-pattern="…/frame-{n}.jpg" data-fps data-count> plays a pre-rendered frame sequence.
+  const frameStrips = [...document.querySelectorAll('img[data-frame-pattern]')].map((img) => ({
+    img,
+    pattern: img.dataset.framePattern,
+    fps: Number(img.dataset.fps),
+    count: Number(img.dataset.frameCount),
+    index: 0,
+  }));
   function seek(t) {
     const clamped = Math.max(0, Math.min(DURATION - 1e-4, t));
     const ms = clamped * 1000;
@@ -395,6 +403,13 @@
     for (const c of counters) {
       const p = Math.max(0, Math.min(1, (clamped - c.t0) / c.len));
       c.el.textContent = c.format(c.from + (c.to - c.from) * c.ease(p));
+    }
+    for (const strip of frameStrips) {
+      const index = Math.min(strip.count - 1, Math.floor(clamped * strip.fps));
+      if (index !== strip.index) {
+        strip.img.src = strip.pattern.replace('{n}', String(index).padStart(4, '0'));
+        strip.index = index;
+      }
     }
     const frame = Math.round(clamped * 60);
     grain.style.backgroundPosition = `${(frame * 89) % 256}px ${(frame * 151) % 256}px`;
@@ -409,6 +424,7 @@
   }
 
   async function init() {
+    if (window.__prepare) await window.__prepare;
     await document.fonts.ready;
     await Promise.all([...document.images].map(async (img) => {
       try {
