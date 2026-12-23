@@ -1,91 +1,82 @@
 ---
 name: hype-video
-description: Produce the Tiny Clips hype video for a new release — ask about the campaign angle, energy, motion, music, and visual theme, then update the "What's new" tiles, render the 45-second 1080p MP4, and draft a social post. Use when asked to hype, promote, announce, or make a video or tweet about new Tiny Clips features or a release.
-argument-hint: "[what to hype] (e.g., 'the 1.9 release', 'scrolling capture and OCR', 'latest Windows features')"
+description: Make or update a Tiny Clips launch film, short promo, feature recap, or release post. Use for macOS or Windows campaigns, especially cinematic releases like the 3.0 Lift video. Verify product claims, animate and score the workflow, review the cut, and deliver a checked MP4 and cover.
+argument-hint: "[release, platforms, format] e.g. 'a launch like Lift for both platforms' or 'a 15-second Windows promo'"
 user-invocable: true
 ---
 
 # Hype Video
 
-Re-cut the Tiny Clips hype video around a new set of features and draft the post that ships with it.
-
-The video is code, not footage. This repository holds the reusable release project in
-`marketing/hype-video/` and self-contained campaign snapshots such as `marketing/studio-launch/`.
-Each project is an HTML/CSS composition rendered frame by frame in headless Edge or Chrome, with a
-soundtrack synthesized in Node. For a new release, work in `marketing/hype-video/`; do not
-overwrite a campaign snapshot when starting another cut.
-
-## When to use
-
-- A release has shipped, or is about to, and the user wants a video for it.
-- The user asks to hype, promote, or announce specific features.
-- The user wants a tweet or post about what is new in Tiny Clips.
+Work in `marketing/hype-video/` in the standalone **tiny-clips-marketing** repository.
+Start with the [production guide](../../../marketing/hype-video/README.md) and the
+[approved 3.0 film](../../../marketing/hype-video/tiny-clips-3.0-launch.mp4?raw=true).
+Keep the app checkout read-only and the [Studio 2.0 snapshot](../../../marketing/studio-launch/README.md) intact.
 
 ## Procedure
 
-### 1. Confirm the creative brief
+### 1. Choose the format before touching source
 
-Before editing or rendering, confirm the creative direction. Read the user's request first and
-skip any choice they already specified. For every missing choice, use `ask_user` and ask **one
-question at a time**, waiting for the answer before asking the next. The defaults below are
-recommendations, not consent: ask about a setting even if `src/creative.js` currently has its
-default.
+| Request | Starting point | Scripts from `marketing/hype-video/` |
+| --- | --- | --- |
+| A major launch, a cinematic spot, “like Lift” | 60 s, original story in Canvas/WebGL 2, custom score. Create a new versioned cut, not a new set of tiles. | `launch:*` rebuilds **3.0**. |
+| A short announcement | 15 s, three actions and a download card. Use 2.5 as an HTML/CSS reference. | `release:*` rebuilds **2.5**. |
+| A quick feature recap | 45 s, Studio-first template with 3–6 What's New tiles. | Unprefixed `review`, `preview`, `render`. |
+| An approved video or a post only | Link the approved file, or verify claims and draft the post. | No render or source edits. |
 
-Ask in this order:
+Confirm version, platform(s), shipped vs. pre-release, audience, runtime and destination. Use
+`ask_user` for missing decisions, one at a time; don't re-ask choices the brief already makes.
+For a new story, settle on the main action, visual subject, energy and sound. For the 45-second
+template, confirm the campaign, hype, motion, music and palette as described below. Don't apply
+template switches to a custom film.
 
-1. **Campaign angle** — “What should this cut lead with?”
-   - `All-in-one (Recommended)` → `all-in-one`: core Tiny Clips capture toolkit.
-   - `New release / what's new` → `new-release`: the newest shipped features.
-   - `Creator workflow` → `creator`: capture, make, and share.
-   - `Developer workflow` → `developer`: record, explain, and ship.
-2. **Hype level** — “How energetic should the overall spot feel?”
-   - `Upbeat (Recommended)` → `upbeat`: balanced, close to the original.
-   - `Polished and restrained` → `polished`: a calmer, more refined soundtrack.
-   - `Full-send / maximum excitement` → `full-send`: bigger drums, fills, and musical lift.
-3. **Motion intensity** — “How bold should the movement and transitions be?”
-   - `Punchy (Recommended)` → `punchy`: crisp, energetic movement.
-   - `Subtle` → `subtle`: softer travel, smaller impacts, and gentler flashes.
-   - `High-impact` → `high-impact`: faster-feeling movement, larger hits, and stronger flashes.
-4. **Music style** — “Which locally synthesized soundtrack direction should it use?”
-   - `Electronic (Recommended)` → `electronic`: the original bright, beat-driven arrangement.
-   - `Cinematic` → `cinematic`: sustained, orchestral-feeling pads and half-time drums.
-   - `Funk` → `funk`: syncopated bass, clipped chords, and a looser groove.
-   - `Lo-fi` → `lofi`: softened drums, warm keys, and subtle vinyl texture.
-   - `Silent` → `silent`: no soundtrack.
-5. **Visual theme** — “Which color palette should lead the look?”
-   - `Neon (Recommended)` → `neon`: the original blue-violet palette.
-   - `Sunset` → `sunset`: warm orange, coral, and pink.
-   - `Ice` → `ice`: cool cyan, blue, and violet.
+### 2. Verify what the audience will see
 
-After the brief is clear, update the matching values in `marketing/hype-video/src/creative.js`.
-Keep the existing 16:9, 1920×1080, 45-second format unless the user asks to change it.
+Check the requested release in the [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md)
+and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md).
+Use the release tag or branch, not whatever happens to be checked out. Use *Added* and *Changed*,
+not *Unreleased*, unless the user requests that upcoming release. Verify even user-named features.
 
-### 2. Choose what to hype
+- Match the actual app labels, defaults and shortcuts. Mark platform, recording type, opt-in,
+  OS and paid-tier limitations when relevant. Never promote an unshipped feature as available.
+- For a cross-platform story, show both native entry points, not one window with two OS badges. Check a current
+  walkthrough or the SwiftUI and WinUI controls. When footage is stale, use deliberate motion
+  illustrations and describe them as illustrations, not screen captures.
+- Use the product's own icon, colors and authorized art. Never record personal screen content
+  for a mock demo. Remove private pixels and sound from approved source footage before adding
+  it to the repository; a CSS cover or a crop in the final movie isn't redaction.
 
-Read the newest released sections of the Tiny Clips app changelogs:
+### 3. Build a custom launch like Lift
 
-- [macOS `CHANGELOG.md`](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md)
-- [Windows `CHANGELOG.md`](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md)
+Follow the [shot map and implementation recipe](../../../marketing/hype-video/README.md#make-a-launch-film).
+Choose **one visible result** and show the gestures that produce it. In Lift the What's New
+balloon becomes the marked frame, magnified screenshot, looping GIF, styled Studio preview
+and exported files. Reuse the idea of a continuous subject, not necessarily the balloon.
 
-If a Tiny Clips app checkout is available locally, use its changelog files; otherwise fetch the
-current contents from those links. Use the newest released `Added` and `Changed` sections, not
-`Unreleased`, unless the user asks to tease unreleased work.
+1. Sketch the opening hook, native entry points, action/result pairs and a held `tinyclips.app`
+   end card. Write a short headline for each change. Tell the story with the audio muted.
+2. Start a named cut alongside 3.0. Wire its HTML, config, output directory, preview score
+   and npm scripts without changing the old routes. Reuse the timestamp-driven compositor;
+   don't attach camera movement or effects to wall-clock timers.
+3. Use a common beat grid. At 128 BPM, 32 four-beat bars run for 60 s. Match the focal point,
+   scale and source time across cuts; animate detail into view instead of shrinking entire
+   windows. Keep letters legible and let controls settle before the next gesture.
+4. Score the **actions**, not just the changes of scene. For example, the switch at beat 72.5
+   starts the night transition, confetti and a panned tap. Move the picture and sound cues
+   together. Reserve a quieter passage and bring back the opening motif on the end card.
 
-Pick 3 to 6 features. Six fills the grid best.
+For a short CSS cut, see [animated fffuel visuals](#animated-fffuel-visuals). Skip the template
+section unless you are updating that format.
 
-- Take them from the **Added** and **Changed** sections. Bug fixes are not hype.
-- Prefer features that shipped on both platforms. When every tile is cross-platform, set
-  `platforms` to `macOS + Windows`. If one platform only, say so in `platforms`, or name the
-  platform in that tile's blurb.
-- Leave out anything under **Unreleased** unless the user asks to tease it.
-- Lead with the most visual feature; the first tile is on screen longest.
+### 4. For the 45-second template only
 
-If the user named the features, use those and skip the selection. If it is unclear which platform
-or release they mean, ask.
+Confirm the [profile controls](../../../marketing/hype-video/README.md#template-controls)
+in order: campaign angle, hype level, motion intensity, music style, visual theme. For a
+lively recap suggest `all-in-one`, `upbeat`, `punchy`, `electronic`, `neon`. These are
+suggestions, not permission to change the defaults in `src/creative.js`.
 
-### 3. Edit `src/content.js`
-
-Replace the tiles. The file's header comment lists every field; the short version:
+In `src/content.js`, pick 3–6 tiles; six fills the grid. Lead with the most visual change.
+Set `whatsNew.platforms` to `macOS + Windows` for shared features or name the platform in the
+blurb when only one supports it.
 
 | Field | Rule |
 | --- | --- |
@@ -105,95 +96,86 @@ Replace the tiles. The file's header comment lists every field; the short versio
 | `list` | Menus, recents, history | `{ type: 'list' }` |
 | `panel` | Library, inspector, details views | `{ type: 'panel', tags: ['demo', 'bug', 'ui'] }` |
 
-Also update `whatsNew.heading` and `whatsNew.pill` if the video is for a named release (for
-example pill `New in 1.9`), and `breakdown.title`, the big line that introduces the section.
+Update `whatsNew.heading`, `whatsNew.pill` and the title, badge and **Studio Preview** prompts
+in `src/index.html`. The current template has no breakdown scene: changing `breakdown.title`
+won't replace the old 2.0 messaging.
 
 Copy rules:
 
 - Only claim what the changelog says. Use a number (`ratio`, a `stat` value, a percentage) only
   when the changelog or a measurement backs it; `compare` bars are read as a real size difference.
-- Shortcuts must match the current defaults in `README.md` and `windows/README.md`.
+- Check shortcuts in the **app** repository's Mac and Windows READMEs at the target release.
 - Plain words, no exclamation marks; the motion carries the energy.
 
-### 4. Check it
+### 5. Review and render the selected cut
+
+Use Node 22.12+, Chrome or Edge and FFmpeg/ffprobe. Run `npm ci` in `marketing/hype-video/`
+on first setup. For Lift, use this sequence; for a new cut substitute its **own** commands:
 
 ```bash
-cd marketing/hype-video
-npm install        # first time only
-npm run review
+npm run launch:review
+npm run launch:preview
 ```
 
-`review` writes contact sheets to `out/review/sheet-*.png`: one frame per scene and one as each
-tile lands. Open them and look at every tile. The command fails with a list of problems when a
-title wraps, a blurb runs past two lines, a visual is clipped by its tile, the heading collides
-with the platform label, or a visual type or accent is unknown. Fix `content.js` and run it again
-until it passes and the sheets look right.
-
-`npm run preview` regenerates the selected soundtrack, then opens the composition in a browser
-with a scrubber for checking motion and timing. For `silent`, it removes any old WAV and previews
-without audio.
-
-### 5. Render
+Open the printed URL, scrub backward and forward, then stop the server. Open the sheets in
+`out/release-30/review/`. Test the fastest move with `--still` or a short `--from` / `--to`
+render with its own `--out`. The HTML template catches tile layout errors; the Canvas film
+requires visual checks at full size and thumbnail size. Fix and repeat before mastering.
 
 ```bash
-npm run render     # out/tiny-clips-hype.mp4, about three minutes
+npm run launch:render -- --4k --gpu
+npm run launch:share
 ```
 
-Confirm the result: 45.0 s, 1920×1080, 60 fps, H.264 video; expect AAC audio for music-enabled
-profiles and no audio stream for `silent`.
+Use `--4k` without `--gpu` for PNG/FFmpeg encoding if hardware AVC is unavailable. Both paths
+require WebGL 2. `launch:share` makes a 1080p60 copy and cover from the full 4K master. For
+1080p60 only, `npm run launch:render` works without a master; skip `launch:share`.
 
-```bash
-ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of default=nw=1 out/tiny-clips-hype.mp4
-```
-
-Tell the user the full path of the MP4. `out/` is not tracked by git, so the file stays local
-until they upload it.
+Follow the [export checks](../../../marketing/hype-video/README.md#verify-the-actual-exports):
+probe both streams, decode the whole file, compare poses around cuts, and test seeking and
+playback. Verify frame count and timing (3,600 frames for Lift), actual bitrate, post-encode
+loudness/peak, size limit and final URL. Expect stereo AAC unless the cut is intentionally silent.
+Give the user links to the film, share copy and cover, noting which screens were illustrated.
 
 ### 6. Draft the post
 
-Write the post in the reply; do not publish it anywhere.
+If the brief includes social copy, draft it in the reply; do not publish it anywhere.
 
 - At most 280 characters, counting a link as 23. Leave the video to attach itself.
 - First line says what Tiny Clips is or what just shipped. Then two to four of the hyped
   features, each a few words, in the same order as the video. End with `tinyclips.app`.
-- Mention that it runs on macOS and Windows, and that it is free and open source if there is room.
+- Name the platforms in scope. Only make availability, pricing or licensing claims that match the release and distribution channel.
 - One or two emoji at most, and no more than two hashtags.
 - Offer one alternative with a different angle (for example, feature list versus one-line pitch).
 
-### 7. Commit
+### 7. Archive only approved deliverables
 
-Commit source changes only, normally `marketing/hype-video/src/content.js`. Include
-`marketing/hype-video/src/creative.js` only when the user asked to change the reusable defaults.
-Never commit `marketing/hype-video/out/` or `node_modules/`; both are ignored. Do not push or open
-a pull request unless asked.
+Keep source and licensed assets in the marketing repo. Only when asked to archive an approved
+film, copy the final 1080p60 MP4 and compact cover **out of** `out/`, link them in the README
+and verify the copy matches the approved file. Never stage `out/`, 4K masters, source recordings
+with private content, WAVs, shader caches, contact sheets or `node_modules/`. Do not commit,
+push, open a PR or publish media unless requested.
 
-## Changing more than the tiles
+## Learnings
 
-- **Core feature scenes, intro, outro**: `marketing/hype-video/src/index.html`. Each scene is a
-  `<section class="scene" data-bar="…" data-bars="…">` on a 128 BPM grid (one bar is 1.875 s).
-  Keep scene boundaries on bars so the cuts stay on the beat.
-- **A new tile visual**: add a builder to `VISUALS` in `src/player.js`, its styles next to the
-  other `.v-*` rules in `src/styles.css`, and a line in the `content.js` header and in the table
-  above.
-- **App screenshots**: the video reads `docs/windows-art/editor.png`, `docs/windows-art/tray.png`,
-  `docs/windows-art/video-editor.png`, and `docs/tinyclips.png`. Replace those files to refresh
-  them. Do not use screenshots that show personal data.
-- **Music**: `scripts/audio.mjs`; style and hype profiles are selected in `src/creative.js`.
-  `silent` removes a stale generated WAV and the renderer will not mux one. If the tempo or length
-  changes, change `BPM` and `BARS` in both `audio.mjs` and `player.js`.
-- **Other cuts**: `npm run draft` for a fast 30 fps pass, `node scripts/render.mjs --no-audio` for
-  picture only, `--from` and `--to` (seconds) for a section.
+- The local server has no byte-range support. For a custom film, load the WAV into a blob and
+  seek from the audio clock; test a backward seek. A visible scrubber alone isn't evidence it works.
+- A larger bitrate *setting* can make a worse master. Some Windows encoders overflow when
+  bitrate × frame rate exceeds 2^32. Probe the result and compare a busy transition to a
+  software-encoded reference before rendering a whole film.
+- Canvas text spacing is not interchangeable with CSS. On a small screen, check neighboring
+  characters, the cursor over its label and the headline against the brightest frame. Don't
+  mistake a settled contact sheet for a check of the transition.
 
 ## Animated fffuel visuals
 
-Use this when the user wants the video "flashy", "way more animated", or built from fffuel art
-(the user-level `fffuel` skill only covers finding and exporting stills). fffuel's live previews
-move, but every export is a single image, so motion has to be added here. The 15-second Tiny Clips
-2.5 cut (`src/release-25.*`, `npm run release:review|preview|render`) is the working example.
+This is an **alternative** for a CSS promo, not a prerequisite for Lift. The
+[2.5 cut](../../../marketing/hype-video/README.md#tiny-clips-25-release-promo) is the working
+example. Use `npm run release:review`, `npm run release:preview` and `npm run release:render`.
 
 1. **Moving background.** Pick a WebGL shader tool (for example `pppsychedelic`, which gives hard
    red, green, blue, magenta and yellow bands on black). `scripts/shader-frames.mjs` steps it on a
-   virtual clock in headless Edge and saves JPEG frames to `out/<cut>/shader/`; `player.js` plays
+   virtual clock in headless Chromium and saves JPEGs to `out/release-25/shader/`; `player.js` plays
    them through `<img data-frame-pattern data-fps data-frame-count>`. Recolor with an SVG
    `feColorMatrix` to match the theme (neon: R→violet, G→cyan, B→blue). Change `SHADER` (slug,
    speed, seconds) to vary the look. Captures need network once; frames stay in ignored `out/`
@@ -202,20 +184,15 @@ move, but every export is a single image, so motion has to be added here. The 15
    driving the tool page; `cccoil`, `rrrepeat` and `tttwinkle` work well). Inline them
    with `src/release-25-art.js` (`data-art`, `data-parts`) rather than using `<img>`: that lets CSS
    animate each ring, hexagon or ray using its index (`--i`) and the part count (`--n`).
-3. **Choreograph.** Combine a per-scene camera push, wipe cuts on the bar line, kinetic type
-   (`data-split`), counters (`data-count`) and a beat-synced halo. Every motion must be a CSS
-   animation: the renderer seeks `document.getAnimations()`, so SMIL and JS timers do not work.
-4. **Check.** Run the review, then render `--still t1,t2,…` mid-motion. Keep full-screen flashes
+3. **Choreograph.** The HTML player seeks `document.getAnimations()` on a 128 BPM grid. Use
+   CSS animations for the camera, wipes and kinetic type (`data-split`), not SMIL or timers.
+   To add a template tile, extend `VISUALS` in `src/player.js`, the `.v-*` rules and the
+   `content.js` examples.
+4. **Check.** Run the review, then try `node scripts/render.mjs --release-25 --still "2,6,10"`. Keep full-screen flashes
    short and soft, check text contrast over the shader, and confirm the file is 1080p60 with the
    expected duration.
 
 Name pitfalls: `styles.css` matches `[class*="a-"]`, so do not put `a-` inside new class names;
 and do not name a `data-` attribute `data-count` on elements the counter code does not own.
 
-`marketing/hype-video/README.md` has the storyboard and the full command list.
-`marketing/studio-launch/README.md` documents the preserved Studio 2.0 campaign snapshot.
-
-## Requirements
-
-Node 22.12 or later, `ffmpeg` on the `PATH`, and Microsoft Edge or Google Chrome. Set `BROWSER_PATH`
-to use a different Chromium-based browser.
+Keep the shader cache isolated from other cuts. The 3.0 compositor needs no fffuel downloads.

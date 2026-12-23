@@ -1,4 +1,4 @@
-// Reusable creative brief. The hype-video skill asks the user to choose these for each new cut.
+// Creative brief for the 45-second template. Named releases have their own config.
 // Studio 2.0 release cut: polished, subtle, lo-fi, and ice.
 window.HYPE_CREATIVE = {
   campaign: 'new-release',

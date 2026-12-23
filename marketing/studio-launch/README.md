@@ -1,7 +1,9 @@
 # Tiny Clips Studio launch video
 
-An additive, independent snapshot of the Tiny Clips 2.0 Studio launch cut. It lives in
-`marketing/studio-launch/`; the existing `marketing/hype-video/` project remains unchanged.
+This is the archived Tiny Clips 2.0 Studio Preview campaign. For a **new** promo, use the
+[launch-film production guide](../hype-video/README.md#make-a-launch-film) or the
+[Hype Video skill](../../.github/skills/hype-video/SKILL.md). Keep this snapshot and its
+release-specific copy intact.
 
 A 45-second, 1920×1080, 60 fps promo for Tiny Clips. The Studio 2.0 cut combines an animated
 HTML/CSS composition with user-supplied Studio footage, rendered frame by frame in a headless
@@ -10,33 +12,21 @@ The selected creative profile uses subtle motion and an ice (cyan/blue/violet) p
 
 ## Finished video
 
-[Watch or download the approved Studio launch video](./tiny-clips-studio-launch.mp4).
+[Watch or download the approved Studio launch video](./tiny-clips-studio-launch.mp4?raw=true).
 The checked-in MP4 is 45 seconds, 1920×1080 at 60 fps, with H.264 video and AAC audio
 (about 30 MiB). No 720p downscale is needed.
 
 Rendering still writes to ignored `out/`. Replace the checked-in MP4 only when approving a new
 final cut; contact sheets, extracted frames, audio intermediates, and drafts stay untracked.
 
-## Hype a new release
-
-Edit `src/content.js` — it holds the “What’s new” tiles and the line that introduces them — then:
-
-```bash
-npm run review     # contact sheets in out/review/, and a check that every tile's text fits
-npm run render     # out/tiny-clips-studio-launch.mp4
-```
-
-The `hype-video` skill (`../../.github/skills/hype-video/SKILL.md`) walks through the whole flow,
-including a short creative brief, choosing features from the changelogs, and drafting the post.
-
-## Render it
+## Rebuild the snapshot
 
 Requires Node 22.12+, `ffmpeg` on your `PATH`, and Microsoft Edge or Google Chrome installed (set
 `BROWSER_PATH` to point at a different Chromium-based browser).
 
 ```bash
 cd marketing/studio-launch
-npm install
+npm ci
 npm run render     # out/tiny-clips-studio-launch.mp4  (60 fps, about three minutes)
 npm run draft      # out/tiny-clips-studio-launch-draft.mp4  (30 fps, under a minute)
 npm run review     # one frame per scene as contact sheets -> out/review/
@@ -47,7 +37,7 @@ npm run preview    # live preview with a scrubber and the selected soundtrack
 
 ```bash
 node scripts/render.mjs --still 5,12.5,43     # PNG stills at those seconds -> out/stills/
-node scripts/render.mjs --from 15 --to 21     # render part of the timeline
+node scripts/render.mjs --from 15 --to 21 --out out/sample.mp4
 node scripts/render.mjs --no-audio            # picture only, for adding your own music
 ```
 
@@ -62,7 +52,7 @@ Everything is cut to a 128 BPM grid: one bar is 1.875 s and the piece is 24 bars
 | 6–8 | 0:11.25 | Actual Windows Studio controls/timeline with a privacy-safe, illustrative animated canvas |
 | 8–10 | 0:15 | Zoom, cut, speed, MP4 export, editable projects, and enabling Studio Preview |
 | 10–13 | 0:18.75 | A rendered Studio video recap and Preview call to action |
-| 13–15 | 0:24.375 | Screenshot, video, GIF; microphone and system audio; menu bar and tray |
+| 13–15 | 0:24.375 | Screenshot, video, GIF; microphone and system audio |
 | 15–17 | 0:28.125 | Screenshot editor: arrows, steps, redaction, stickers, text, backgrounds |
 | 17–21 | 0:31.875 | Six recent cross-platform features from `src/content.js` |
 | 21–24 | 0:39.375 | Tiny Clips · Available on macOS and Windows · tinyclips.app |
@@ -86,7 +76,7 @@ label below them.
 2026-10-15 Studio recording. The original preview area is **removed from the encoded asset**,
 not just hidden in CSS, so nested conversation and project text cannot leak into the video.
 The real inspector, controls, cursor, and timeline remain. The composition replaces the
-removed preview with a clean animated illustration, labeled as such.
+removed preview with an animated illustration, not a live project.
 
 `scripts/studio-media.mjs` extracts 225 JPEG frames into ignored `out/studio-frames/` before
 review, rendering, or preview. Rendering waits for each selected frame to decode, so seeking
@@ -98,26 +88,10 @@ To replace the footage, use an approved 7.5-second, 30 fps clip, remove private 
 putting it in `assets/`, and adjust the illustrative canvas bounds in `src/styles.css` if the
 editor's geometry changes. Do not commit the unredacted original.
 
-## Editing it
+## Source map
 
-- `src/content.js` holds the release-specific copy: the “What’s new” tiles (3 to 6), their
-  visuals,   and an optional breakdown line. The Studio-first storyboard also lives in `src/index.html`.
-- `src/creative.js` holds the selected campaign angle, hype level, motion intensity, music style,
-  and visual palette. The `hype-video` skill asks about any choices not specified in the request.
-  Supported values are:
-
-  | Setting | Values |
-  | --- | --- |
-  | `campaign` | `all-in-one`, `new-release`, `creator`, `developer` |
-  | `hypeLevel` | `polished`, `upbeat`, `full-send` |
-  | `motionIntensity` | `subtle`, `punchy`, `high-impact` |
-  | `musicStyle` | `electronic`, `cinematic`, `funk`, `lofi`, `silent` |
-  | `visualTheme` | `neon`, `sunset`, `ice` |
-
-  Defaults preserve the original video. All music is synthesized locally; `silent` removes any
-  previously generated soundtrack and renders without muxing audio. `npm run preview` regenerates
-  the selected soundtrack first, so it cannot accidentally use one from an earlier profile. The
-  timeline stays at 128 BPM, 24 bars, and 45 seconds for every profile.
+- `src/content.js` holds the What's New tiles. `src/creative.js` sets the profile for this cut.
+  The [45-second template](../hype-video/README.md#45-second-template) explains the profile controls.
 - `src/index.html` holds the scenes. A scene is a `<section class="scene" data-bar="8" data-bars="1">`;
   elements inside are timed with `data-at` in beats from the start of their scene (`data-at="1.5"`)
   or in seconds (`data-at="0.3s"`).
@@ -129,5 +103,5 @@ editor's geometry changes. Do not commit the unredacted original.
 - `scripts/audio.mjs` is the soundtrack; the arrangement section maps instruments to bars. If you
   change the tempo or length, change `BPM` and `BARS` in both `audio.mjs` and `player.js`.
 
-The real app screenshots come from `docs/` (`docs/windows-art/editor.png`, `tray.png`,
-`video-editor.png`, and `docs/tinyclips.png`); replace those files to refresh them here too.
+The footage and graphic elements used by this cut are local to this project; it does not load
+screenshots from the app repository.

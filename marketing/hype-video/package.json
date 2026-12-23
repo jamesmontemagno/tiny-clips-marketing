@@ -2,7 +2,7 @@
   "name": "tiny-clips-hype-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Code-rendered hype video for Tiny Clips (HTML/CSS motion graphics + synthesized soundtrack).",
+  "description": "Tiny Clips release films with HTML/CSS or Canvas/WebGL motion graphics and locally synthesized scores.",
   "type": "module",
   "scripts": {
     "audio": "node scripts/audio.mjs",
@@ -13,7 +13,11 @@
     "render": "node scripts/audio.mjs && node scripts/render.mjs",
     "release:preview": "node scripts/audio.mjs --release-25 && node scripts/serve.mjs --release-25",
     "release:review": "node scripts/render.mjs --release-25 --review",
-    "release:render": "node scripts/audio.mjs --release-25 && node scripts/render.mjs --release-25"
+    "release:render": "node scripts/audio.mjs --release-25 && node scripts/render.mjs --release-25",
+    "launch:preview": "node scripts/audio.mjs --release-30 && node scripts/serve.mjs --release-30",
+    "launch:review": "node scripts/render.mjs --release-30 --review",
+    "launch:render": "node scripts/audio.mjs --release-30 && node scripts/render.mjs --release-30",
+    "launch:share": "node scripts/share.mjs --release-30"
   },
   "devDependencies": {
     "puppeteer-core": "^25.14.0"
