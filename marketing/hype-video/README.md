@@ -143,7 +143,7 @@ target. On the production Windows machine an 80 Mb/s request yielded only about 
 
 Files under `out/release-30/`:
 
-- `tiny-clips-3.0-launch-4k.mp4` — high-quality master. Keep it local.
+- `tiny-clips-3.0-launch-4k.mp4` — 4K60 master. The [archived master and cover](masters/3.0/) use Git LFS.
 - `share/tiny-clips-3.0-launch.mp4` — [launch:share](scripts/share.mjs) checks the full master,
   downsamples with Lanczos, encodes H.264 at CRF 18 with fast start, and copies the stereo AAC.
 - `share/tiny-clips-3.0-cover.jpg` — 1440 × 810 end card from the master at 58.9 s. For a lossless
@@ -166,9 +166,10 @@ ffmpeg -hide_banner -nostats -xerror -i out/release-30/share/tiny-clips-3.0-laun
   the share copy was 45.9 MB. These are references, not guarantees across browsers and encoders.
   Check the destination's size limit and make sure the music survives mono playback.
 
-Keep all renders in ignored `out/` until approved. To archive an approved cut, copy **only** the
-share MP4 and compact cover beside this README and link them from the [repository README](../../README.md).
-Never force-add `out/`, a 4K master, raw recordings or `node_modules/`.
+Keep renders in ignored `out/` until approved. Copy the share MP4 and compact cover beside
+this README. For an approved full-resolution archive, copy the master and lossless cover to
+the [versioned LFS folder](masters/3.0/). See the [download instructions](../../README.md#full-resolution-30-media).
+Never force-add `out/`, raw recordings or `node_modules/`.
 
 ## Tiny Clips 2.5 release promo
 

@@ -9,6 +9,23 @@
 Follow one balloon from a screen recording to an annotated frame, a GIF and a Studio edit.
 The app controls are animated illustrations; the score and sound effects are synthesized locally.
 
+## Full-resolution 3.0 media
+
+- Lift: [4K60 master](./marketing/hype-video/masters/3.0/tiny-clips-3.0-launch-4k.mp4?raw=true) and [4K cover](./marketing/hype-video/masters/3.0/tiny-clips-3.0-cover.png).
+- [Mac App Store files](./marketing/hype-video/masters/3.0/mac/) and [Microsoft Store files](./marketing/hype-video/masters/3.0/windows/): native 1080p30 videos, screenshot sets and companion artwork. These are pre-release captures; read the [submission checklist](./marketing/hype-video/store/README.md#before-submitting).
+
+The MP4s and PNGs in [this archive](./marketing/hype-video/masters/3.0/) use [Git LFS](https://git-lfs.com/) (727 MB).
+If your checkout contains small text pointers instead of media, run the following from the repository root:
+
+```bash
+git lfs install --local
+git lfs pull --include="marketing/hype-video/masters/3.0/**"
+```
+
+For a smaller checkout, set `GIT_LFS_SKIP_SMUDGE=1` in your environment when cloning. To fetch
+just one store's files, replace `3.0/**` above with `3.0/mac/**` or `3.0/windows/**`. The rendering
+scripts and compact review copies do not require the archive.
+
 ## Make a promo
 
 | Start here | Use it for |
@@ -46,6 +63,6 @@ Check the [macOS](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGE
 for the release being promoted. A launch brief is not proof that a feature has shipped.
 
 The approved 1080p60 cuts of Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
-are checked in beside their sources. The store campaign includes only small review copies in Git,
-not upload files. Keep masters, drafts, WAVs, native takes, working contact sheets and dependencies
-out of Git. Only archive media when explicitly approved.
+are checked in beside their sources. Archive full-size deliverables in a versioned Git LFS
+folder only with explicit approval. Keep duplicate ZIPs, drafts, WAVs, demo inputs, native takes,
+working contact sheets and dependencies out of Git.

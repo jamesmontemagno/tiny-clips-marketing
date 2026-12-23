@@ -33,8 +33,8 @@ template switches to a custom film.
 **For store listings**, use the store workflow instead of the illustrated-film instructions
 below. Confirm the release, OS, current media requirements and permission to use a hosted
 runner. Stage only synthetic content. A pre-release capture isn't proof of the released Store
-package. Review on mute, verify each encoding, and keep full-size files local. Only archive
-compact review media on request. Never publish to the stores as part of making the assets.
+package. Review on mute and verify each encoding. Follow the archive policy in step 7.
+Never publish to the stores as part of making the assets.
 
 ### 2. Verify what the audience will see
 
@@ -157,11 +157,13 @@ If the brief includes social copy, draft it in the reply; do not publish it anyw
 
 ### 7. Archive only approved deliverables
 
-Keep source and licensed assets in the marketing repo. Only when asked to archive an approved
-film, copy the final 1080p60 MP4 and compact cover **out of** `out/`, link them in the README
-and verify the copy matches the approved file. Never stage `out/`, 4K masters, source recordings
-with private content, WAVs, shader caches, contact sheets or `node_modules/`. Do not commit,
-push, open a PR or publish media unless requested.
+Keep renders in ignored `out/` until approved. Copy the share film, cover and compact store
+previews beside their sources. For a full-size archive, confirm Git LFS storage and bandwidth
+use first. Scope LFS to MP4s and PNGs in the versioned folder as in the
+[3.0 archive](../../../README.md#full-resolution-30-media). Check each staged pointer's SHA-256
+and size against the original. Link the finished files and preserve any pre-release caveats.
+Never stage `out/`, duplicate ZIPs, raw takes, WAVs, shader caches, scratch frames or
+`node_modules/`. Do not commit, push, open a PR or publish media unless requested.
 
 ## Learnings
 

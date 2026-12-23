@@ -1,13 +1,13 @@
 # Tiny Clips 3.0 store media
 
-These are **review copies**. The stores get different full-resolution files, not the 720p
-movies or JPEG galleries linked here. Each 25-second cut shows one platform's actual editors
-with the original Alpine demo and a shorter arrangement of the [Lift score](../scripts/score-30.mjs).
+Each 25-second cut shows one platform's actual editors with the original Alpine demo and a
+shorter arrangement of the [Lift score](../scripts/score-30.mjs). The 720p movies and JPEG
+galleries are for review only. Use [Git LFS](../../../README.md#full-resolution-30-media) for the full-size files.
 
-| Listing | Watch | Browse |
-| --- | --- | --- |
-| Mac App Store | [App preview](previews/mac.mp4?raw=true) | [8 screenshots](previews/mac.jpg) |
-| Microsoft Store | [Trailer](previews/windows.mp4?raw=true) | [10 screenshots](previews/windows.jpg) |
+| Listing | Watch (720p) | Browse | Full-size archive |
+| --- | --- | --- | --- |
+| Mac App Store | [App preview](previews/mac.mp4?raw=true) | [8 screenshots](previews/mac.jpg) | [1080p30 video, poster and PNGs](../masters/3.0/mac/) |
+| Microsoft Store | [Trailer](previews/windows.mp4?raw=true) | [10 screenshots](previews/windows.jpg) | [1080p30 video, artwork, PNGs and captions](../masters/3.0/windows/) |
 
 ## Before submitting
 
@@ -119,6 +119,6 @@ The renderer checks PNG dimensions, format and size, and probes both MP4 streams
 [full decode and playback checks](../README.md#verify-the-actual-exports) with the store files and
 **these** targets, not the 60 fps launch settings. Check the smallest gallery size before sign-off.
 
-Only copy the two compact MP4s and gallery JPEGs from `out/store/previews/` to [previews/](previews/)
-when requested. Keep original takes, full-size packs and scratch frames out of Git. Neither the
-workflow nor the local scripts submit to either store.
+Renders do not overwrite the archive. When approved, copy the compact MP4s and gallery JPEGs
+to [previews/](previews/) and the unpacked platform folders to [masters/3.0/](../masters/3.0/).
+Keep ZIPs, source takes and scratch frames local. Neither the workflow nor the scripts submit to a store.
