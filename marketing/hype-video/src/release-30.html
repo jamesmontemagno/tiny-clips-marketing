@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Clips 3.0 | Lift</title>
+  <link rel="icon" href="../assets/release-30/icon.png">
+  <style>
+    @font-face {
+      font-family: DM;
+      font-weight: 100 1000;
+      src: url('../assets/release-30/DMSans.ttf');
+    }
+    html { background: #090c19; color: white; color-scheme: dark; font: 18px system-ui; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; height: 100vh; }
+    canvas { width: min(100vw, calc((100vh - 80px) * 16 / 9)); aspect-ratio: 16 / 9; }
+    audio { width: min(90vw, 960px); margin-top: 14px; }
+    .render canvas { width: 100vw; }
+  </style>
+</head>
+<body>
+  <canvas aria-label="Tiny Clips 3.0 launch film for macOS and Windows"></canvas>
+  <script src="release-30.js"></script>
+  <script type="module" src="release-30/film.js"></script>
+</body>
+</html>

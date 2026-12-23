@@ -1,10 +1,14 @@
-// Synthesizes the original soundtrack for the hype video: 128 BPM, 24 bars = 45.0 s, F minor.
-// Everything is generated from oscillators and noise here, so there is nothing to license.
+// Synthesizes the selected cut locally. Lift has its own arrangement and uses the same instruments and mixer.
 import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
-import { audioFile as OUT_PATH, creative, release25 } from './cut.mjs';
+import { dirname, join } from 'node:path';
+import { audioFile, creative, release25, release30 } from './cut.mjs';
+import { projectDir } from './static-server.mjs';
+import { lift, storeTempo } from './score-30.mjs';
 
-const CREATIVE = creative ?? {};
+const store = process.argv.includes('--store');
+if (store && !release30) throw new Error('The store score requires --release-30.');
+const OUT_PATH = store ? join(projectDir, 'out', 'store', 'score.wav') : audioFile;
+const CREATIVE = store ? { ...creative, ...storeTempo } : (creative ?? {});
 const MUSIC_STYLE = CREATIVE.musicStyle ?? 'electronic';
 const HYPE_LEVEL = CREATIVE.hypeLevel ?? 'upbeat';
 const HYPE_PROFILES = {
@@ -21,7 +25,7 @@ if (!HYPE_PROFILES[HYPE_LEVEL]) {
 const HYPE = HYPE_PROFILES[HYPE_LEVEL];
 
 const SR = 44100;
-const BPM = 128;
+const BPM = CREATIVE.bpm ?? 128;
 const BEAT = 60 / BPM;
 const BAR = BEAT * 4;
 const S16 = BEAT / 4;
@@ -288,8 +292,16 @@ const isOutro = (b) => b >= (release25 ? BARS - 1 : 21);
 const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
 const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
+const scoreBar = release30 ? lift({
+  store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
+  kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact,
+}) : null;
 
 for (let b = 0; b < BARS; b++) {
+  if (scoreBar) {
+    scoreBar(b);
+    continue;
+  }
   const chord = CHORDS[b % 4];
   const t = at(b);
   const last = b === BARS - 1;
@@ -443,16 +455,18 @@ if (MUSIC_STYLE === 'lofi') {
   }
 }
 
-riser(at(0), at(2), 0.5 * HYPE.fills);
-snareRoll(at(1, 2), at(2), 0.1 * HYPE.fills, 0.5 * HYPE.fills);
-riser(at(16), at(17), 0.75 * HYPE.fills);
-snareRoll(at(16), at(17), 0.12 * HYPE.fills, 0.6 * HYPE.fills);
-for (const b of SECTION_STARTS) crash(at(b), (b === 2 || b === 17 || b === 21 ? 1.3 : 0.8) * HYPE.fills);
-impact(at(2), 0.9 * HYPE.fills);
-impact(at(17), HYPE.fills);
-impact(at(21), HYPE.fills);
-impact(at(23), 1.15 * HYPE.fills);
-kick(at(23), HYPE.drums); kickTimes.push(at(23));
+if (!scoreBar) {
+  riser(at(0), at(2), 0.5 * HYPE.fills);
+  snareRoll(at(1, 2), at(2), 0.1 * HYPE.fills, 0.5 * HYPE.fills);
+  riser(at(16), at(17), 0.75 * HYPE.fills);
+  snareRoll(at(16), at(17), 0.12 * HYPE.fills, 0.6 * HYPE.fills);
+  for (const b of SECTION_STARTS) crash(at(b), (b === 2 || b === 17 || b === 21 ? 1.3 : 0.8) * HYPE.fills);
+  impact(at(2), 0.9 * HYPE.fills);
+  impact(at(17), HYPE.fills);
+  impact(at(21), HYPE.fills);
+  impact(at(23), 1.15 * HYPE.fills);
+  kick(at(23), HYPE.drums); kickTimes.push(at(23));
+}
 
 // ---- Mixdown ---------------------------------------------------------------------------------
 
@@ -535,7 +549,7 @@ if (process.argv.includes('--stats')) {
 }
 
 // Bus balance, then a gentle tanh limiter driven just hard enough to round off the kick peaks.
-const GAIN = { drums: 0.72, music: 1.9 * HYPE.music, fx: 0.9, delayed: 3.2, wet: 1.0 };
+const GAIN = { drums: 0.72, music: 1.9 * HYPE.music, fx: 0.9, delayed: 3.2, wet: release30 ? 0.52 : 1.0 };
 const dry = bus();
 let dryPeak = 0;
 for (let ch = 0; ch < 2; ch++) {
@@ -546,7 +560,7 @@ for (let ch = 0; ch < 2; ch++) {
     dryPeak = Math.max(dryPeak, Math.abs(v));
   }
 }
-const DRIVE = 1.15 / dryPeak;
+const DRIVE = (release30 ? 0.95 : 1.15) / dryPeak;
 const mix = bus();
 let peak = 0;
 for (let ch = 0; ch < 2; ch++) {

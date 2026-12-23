@@ -1,0 +1,12 @@
+Trailer title: Tiny Clips: Screenshots, video and GIFs
+
+01-tray-capture-menu.png: Start a screenshot, video, Studio recording or GIF from the system tray.
+02-region-picker.png: Choose a region, screen, window or scrolling capture.
+03-screenshot-editor.png: Magnify a detail, draw an arrow and number each step.
+04-video-recording.png: Mark a moment as you record, then return to it in the editor.
+05-video-trimmer.png: Set In and Out on the waveform. Keep a copy or continue in Studio.
+06-clips-library.png: Find a capture, add tags and copy or share it.
+07-settings.png: Choose how screenshots are captured, saved and copied.
+08-studio-backgrounds.png: Frame a recording with an image from the Studio background gallery.
+09-gif-editor.png: Choose a GIF size limit and preview the fitted copy.
+10-studio-zoom.png: Zoom into the action and highlight a click in a Studio recording.

@@ -1,0 +1,36 @@
+name: Capture Mac Store preview
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: macos-26
+    timeout-minutes: 18
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: marketing/hype-video
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Stage synthetic demo media
+        run: |
+          if ! command -v ffmpeg; then HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg; fi
+          npm ci
+          npm run store:demo
+      - name: Capture TinyClipsMAS windows
+        run: npm run store:capture
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac-store-windows
+          path: |
+            marketing/hype-video/out/store/native/mac/*.png
+            marketing/hype-video/out/store/native/mac/*.mp4
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
