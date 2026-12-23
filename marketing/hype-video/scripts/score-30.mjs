@@ -52,7 +52,12 @@ const tune = {
   Bm: [69, 71, 74, 78, 76],
 };
 
+// Re-orchestrate the opening, two lifts and the resolved chord for a 25-second preview.
+const shortBars = [0, 4, 5, 6, 7, 8, 14, 15, 16, 17, 29, 30];
+export const storeTempo = { bars: shortBars.length, bpm: 115.2 };
+
 export function lift({
+  store,
   SR,
   BEAT,
   add,
@@ -198,11 +203,20 @@ export function lift({
     for (const beat of [16, 32, 48, 64, 96]) crash(beat * BEAT, 0.68);
     for (const beat of [16, 56, 64, 96]) snareRoll((beat - 1.5) * BEAT, (beat - 0.3) * BEAT, 0.12, 0.5);
   }
-  soundDesign();
+  if (store) {
+    for (const beat of [11, 20, 26, 32, 43]) rush(beat, 0.52, 0.34, 1);
+    for (const beat of [0, 12, 26, 32, 44]) impact(beat * BEAT, 0.39);
+    for (const beat of [1, 6, 28, 30, 38]) tap(beat, beat < 11 ? -0.16 : 0.28, 0.66);
+    [76, 80, 83, 88].forEach((note, i) => mallet(38 + i * 0.13, note, 0.09, 0.36 - i * 0.2, 0.16, fx));
+    snareRoll(30.75 * BEAT, 31.75 * BEAT, 0.14, 0.46);
+  } else {
+    soundDesign();
+  }
 
-  return (bar) => {
+  return (index) => {
+    const bar = store ? shortBars[index] : index;
     if (bar === 31) return;
-    const b = bar * 4;
+    const b = index * 4;
     const chord = progression[bar],
       [root, ...notes] = harmony[chord];
     const main = (bar >= 4 && bar < 14) || (bar >= 16 && bar < 20) || (bar >= 24 && bar <= 28);

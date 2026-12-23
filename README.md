@@ -14,6 +14,7 @@ The app controls are animated illustrations; the score and sound effects are syn
 | Start here | Use it for |
 | --- | --- |
 | [Launch-film production guide](./marketing/hype-video/README.md#make-a-launch-film) | Build a new story like Lift: choose the workflow, animate it, score the gestures, then master in 4K60 and make a share copy. |
+| [Mac App Store and Microsoft Store](./marketing/hype-video/store/README.md) | Review the [Mac](./marketing/hype-video/store/previews/mac.mp4?raw=true) or [Windows](./marketing/hype-video/store/previews/windows.mp4?raw=true) 25-second cut. Capture native UI, make screenshots and encode for each store. |
 | [45-second template](./marketing/hype-video/README.md#45-second-template) | Refresh a Studio-first overview with 3–6 What's New tiles. |
 | [15-second 2.5 promo](./marketing/hype-video/README.md#tiny-clips-25-release-promo) | Study a short, illustrated release spot with a moving shader backdrop. |
 | [Studio 2.0 snapshot](./marketing/studio-launch/README.md) | Watch or rebuild the archived cut with real, sanitized editor footage. |
@@ -45,5 +46,6 @@ Check the [macOS](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGE
 for the release being promoted. A launch brief is not proof that a feature has shipped.
 
 The approved 1080p60 cuts of Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
-are checked in beside their sources. Keep 4K masters, drafts, WAVs, extracted frames, contact sheets
-and dependencies out of Git. Only add or replace a finished film and cover when explicitly approved.
+are checked in beside their sources. The store campaign includes only small review copies in Git,
+not upload files. Keep masters, drafts, WAVs, native takes, working contact sheets and dependencies
+out of Git. Only archive media when explicitly approved.

@@ -1,10 +1,14 @@
 // Synthesizes the selected cut locally. Lift has its own arrangement and uses the same instruments and mixer.
 import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
-import { audioFile as OUT_PATH, creative, release25, release30 } from './cut.mjs';
-import { lift } from './score-30.mjs';
+import { dirname, join } from 'node:path';
+import { audioFile, creative, release25, release30 } from './cut.mjs';
+import { projectDir } from './static-server.mjs';
+import { lift, storeTempo } from './score-30.mjs';
 
-const CREATIVE = creative ?? {};
+const store = process.argv.includes('--store');
+if (store && !release30) throw new Error('The store score requires --release-30.');
+const OUT_PATH = store ? join(projectDir, 'out', 'store', 'score.wav') : audioFile;
+const CREATIVE = store ? { ...creative, ...storeTempo } : (creative ?? {});
 const MUSIC_STYLE = CREATIVE.musicStyle ?? 'electronic';
 const HYPE_LEVEL = CREATIVE.hypeLevel ?? 'upbeat';
 const HYPE_PROFILES = {
@@ -289,7 +293,7 @@ const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
 const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
 const scoreBar = release30 ? lift({
-  SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
+  store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
   kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact,
 }) : null;
 

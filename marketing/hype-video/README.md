@@ -7,6 +7,7 @@
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
 | [Lift](#make-a-launch-film) · 60 s | Custom Canvas/WebGL 2 story, illustrated app controls, original score | `npm run launch:review` / `npm run launch:render` |
+| [3.0 store previews and screenshots](store/README.md) · 25 s | Actual Mac or Windows editor footage, synthetic Alpine content, shorter score | `npm run store:render -- mac --review` / `npm run store:render -- mac` (or `windows`) |
 | [2.5 promo](#tiny-clips-25-release-promo) · 15 s | Three illustrated features over a moving fffuel backdrop | `npm run release:review` / `npm run release:render` |
 | [Studio-first template](#45-second-template) · 45 s | HTML/CSS, sanitized footage and editable What's New tiles | `npm run review` / `npm run render` |
 

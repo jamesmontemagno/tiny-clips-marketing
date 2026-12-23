@@ -1,6 +1,6 @@
 ---
 name: hype-video
-description: Make or update a Tiny Clips launch film, short promo, feature recap, or release post. Use for macOS or Windows campaigns, especially cinematic releases like the 3.0 Lift video. Verify product claims, animate and score the workflow, review the cut, and deliver a checked MP4 and cover.
+description: Make or update a Tiny Clips launch film, store preview or screenshot set, short promo, feature recap, or release post. Use for macOS or Windows campaigns like Lift. Verify product claims, choose illustrations or native footage for the destination, score the workflow, and check the deliverables.
 argument-hint: "[release, platforms, format] e.g. 'a launch like Lift for both platforms' or 'a 15-second Windows promo'"
 user-invocable: true
 ---
@@ -19,6 +19,7 @@ Keep the app checkout read-only and the [Studio 2.0 snapshot](../../../marketing
 | Request | Starting point | Scripts from `marketing/hype-video/` |
 | --- | --- | --- |
 | A major launch, a cinematic spot, “like Lift” | 60 s, original story in Canvas/WebGL 2, custom score. Create a new versioned cut, not a new set of tiles. | `launch:*` rebuilds **3.0**. |
+| A Mac App Store preview or Microsoft Store trailer / screenshots | Native footage of the respective app, separate 25 s cuts. **Do not** recut the illustrated launch film. | Follow the [store workflow](../../../marketing/hype-video/store/README.md) using `store:*`. |
 | A short announcement | 15 s, three actions and a download card. Use 2.5 as an HTML/CSS reference. | `release:*` rebuilds **2.5**. |
 | A quick feature recap | 45 s, Studio-first template with 3–6 What's New tiles. | Unprefixed `review`, `preview`, `render`. |
 | An approved video or a post only | Link the approved file, or verify claims and draft the post. | No render or source edits. |
@@ -28,6 +29,12 @@ Confirm version, platform(s), shipped vs. pre-release, audience, runtime and des
 For a new story, settle on the main action, visual subject, energy and sound. For the 45-second
 template, confirm the campaign, hype, motion, music and palette as described below. Don't apply
 template switches to a custom film.
+
+**For store listings**, use the store workflow instead of the illustrated-film instructions
+below. Confirm the release, OS, current media requirements and permission to use a hosted
+runner. Stage only synthetic content. A pre-release capture isn't proof of the released Store
+package. Review on mute, verify each encoding, and keep full-size files local. Only archive
+compact review media on request. Never publish to the stores as part of making the assets.
 
 ### 2. Verify what the audience will see
 
