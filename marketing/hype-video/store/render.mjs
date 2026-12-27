@@ -10,9 +10,11 @@ const platform = process.argv[2];
 if (!Object.hasOwn(shots, platform)) throw new Error('Choose mac or windows: npm run store:render -- mac');
 const mac = platform === 'mac';
 const review = process.argv.includes('--review');
+const artwork = process.argv.includes('--artwork');
+if (artwork && (mac || review)) throw new Error('Use --artwork with windows only, without --review');
 const out = join(projectDir, 'out', 'store');
 const native = join(out, 'native', platform);
-const pack = join(out, 'packs', platform);
+const pack = join(out, 'packs', artwork ? 'windows-artwork' : platform);
 const previews = join(out, 'previews');
 const filename = mac ? 'app-preview.mp4' : 'trailer.mp4';
 const video = join(pack, filename);
@@ -167,7 +169,7 @@ let browser;
 try {
   // ScreenCaptureKit holds still frames and WGC can drop frames. Sample playback time, not packet index.
   const lengths = {};
-  for (const key of ['editor', 'trim', 'loop', 'studio']) {
+  for (const key of artwork ? [] : ['editor', 'trim', 'loop', 'studio']) {
     const take = join(native, `${key}.mp4`);
     const streams = probe(take);
     if (streams.length !== 1 || streams[0].codec_type !== 'video' || !(Number(streams[0].duration) >= 4)) {
@@ -199,15 +201,15 @@ try {
     basename(scratch),
     lengths
   );
-  async function draw(kind, key, file) {
-    const data = await page.evaluate((fn, n) => window.store[fn](n), kind, key);
+  async function draw(kind, key, file, ...args) {
+    const data = await page.evaluate((fn, n, extra) => window.store[fn](n, ...extra), kind, key, args);
     writeFileSync(file, Buffer.from(data, 'base64'));
   }
 
   const notes = ['Trailer title: Tiny Clips: Screenshots, video and GIFs', ''];
   for (const [i, key] of keys.entries()) {
     const source = join(scratch, `shot-${i}.png`);
-    await draw('shot', key, source);
+    await draw('shot', key, source, artwork);
     if (review) continue;
     const [name, description] = captions[key];
     const filename = `${String(i + 1).padStart(2, '0')}-${name}.png`;
@@ -219,8 +221,10 @@ try {
       png(source, join(folder, filename), width, height);
     }
   }
-  sheet(join(scratch, 'shot-%d.png'), join(previews, `${platform}.jpg`), 560, 350, 2, keys.length / 2);
-  if (!mac) {
+  sheet(join(scratch, 'shot-%d.png'), join(previews, `${artwork ? 'windows-artwork' : platform}.jpg`), 560, 350, 2, keys.length / 2);
+  if (artwork) {
+    console.log(`Captioned gallery artwork: ${pack}`);
+  } else if (!mac) {
     const hero = join(scratch, 'hero.png');
     await draw('hero', 0, hero);
     if (review) png(hero, join(previews, 'hero-review.png'), 960, 540);
@@ -229,19 +233,19 @@ try {
       writeFileSync(join(pack, 'listing.txt'), notes.join('\n') + '\n');
     }
   }
-  if (review) {
+  if (!artwork && review) {
     for (const [i, f] of [0, 60, 150, 222, 380, 450, 603, 638, 741].entries()) {
       await draw('frame', f, join(scratch, `pose-${i}.png`));
     }
     sheet(join(scratch, 'pose-%d.png'), join(previews, `${platform}-poses.jpg`), 512, 288, 3, 3);
     console.log(`Contact sheets: ${previews}`);
-  } else {
+  } else if (!artwork) {
     for (let f = 0; f < 750; f++) {
       if (f % 150 === 0) console.log(`${platform} frame ${f}/750`);
       await draw('frame', f, join(scratch, `${f}.png`));
     }
     encode(join(scratch, '%d.png'));
-    png(video, join(pack, mac ? 'poster-5s.png' : 'thumbnail.png'), 1920, 1080, 5);
+    png(video, join(pack, mac ? 'poster-5s.png' : 'thumbnail.png'), 1920, 1080, mac ? 5 : 18.5);
     ffmpeg(
       '-i',
       video,
