@@ -1,5 +1,5 @@
-// What the video says about the latest releases. To hype new features, edit this file and
-// re-render. This cut leads with Studio; the download outro stays the same.
+// What's New tiles for the 45-second template. The opening and preview copy live in index.html.
+// The 2.5 and 3.0 cuts do not use these tiles.
 //
 // tiles: 3 to 6 entries, shown in order, one landing every few beats.
 //   title   one line, about 22 characters or fewer

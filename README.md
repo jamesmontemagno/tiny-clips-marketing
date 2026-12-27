@@ -1,24 +1,68 @@
 # Tiny Clips Marketing
 
-This public repository contains the source, assets, and production skill for Tiny Clips launch videos.
-It is standalone; the Tiny Clips app repository does not include it as a submodule.
+## Tiny Clips 3.0: Lift
 
-## Projects
+[![Tiny Clips 3.0 for macOS and Windows, above a night sky and hot-air balloons. Open the launch film.](./marketing/hype-video/tiny-clips-3.0-cover.jpg)](./marketing/hype-video/tiny-clips-3.0-launch.mp4?raw=true)
 
-- [`marketing/hype-video/`](./marketing/hype-video/) is the reusable release-video project.
-- [`marketing/studio-launch/`](./marketing/studio-launch/) is the self-contained Studio 2.0 campaign snapshot.
-- [`.github/skills/hype-video/`](./.github/skills/hype-video/) contains the reusable Hype Video skill.
+**[Watch or download Lift](./marketing/hype-video/tiny-clips-3.0-launch.mp4?raw=true)** · 60 seconds · 1080p60 · 46 MB
 
-Open a project folder and follow its README to install dependencies, review the cut, and render.
-Requires Node.js 22.12 or later, FFmpeg, and Google Chrome or Microsoft Edge.
+Follow one balloon from a screen recording to an annotated frame, a GIF and a Studio edit.
+The app controls are animated illustrations; the score and sound effects are synthesized locally.
 
-Generated output and dependencies are ignored by Git. The approved
-[Studio launch video](./marketing/studio-launch/tiny-clips-studio-launch.mp4) is checked in at
-1080p, 60 fps. Other renders stay local and should be shared through the appropriate release or
-media channel rather than committed to source history.
+## Full-resolution 3.0 media
 
-## App changelogs
+- Lift: [4K60 master](./marketing/hype-video/masters/3.0/tiny-clips-3.0-launch-4k.mp4?raw=true) and [4K cover](./marketing/hype-video/masters/3.0/tiny-clips-3.0-cover.png).
+- [Mac App Store files](./marketing/hype-video/masters/3.0/mac/) and [Microsoft Store files](./marketing/hype-video/masters/3.0/windows/): native 1080p30 videos, screenshot sets and companion artwork. These are pre-release captures; read the [submission checklist](./marketing/hype-video/store/README.md#before-submitting).
 
-The latest shipped app features are documented in the
-[macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md) and the
-[Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md).
+The MP4s and PNGs in [this archive](./marketing/hype-video/masters/3.0/) use [Git LFS](https://git-lfs.com/) (727 MB).
+If your checkout contains small text pointers instead of media, run the following from the repository root:
+
+```bash
+git lfs install --local
+git lfs pull --include="marketing/hype-video/masters/3.0/**"
+```
+
+For a smaller checkout, set `GIT_LFS_SKIP_SMUDGE=1` in your environment when cloning. To fetch
+just one store's files, replace `3.0/**` above with `3.0/mac/**` or `3.0/windows/**`. The rendering
+scripts and compact review copies do not require the archive.
+
+## Make a promo
+
+| Start here | Use it for |
+| --- | --- |
+| [Launch-film production guide](./marketing/hype-video/README.md#make-a-launch-film) | Build a new story like Lift: choose the workflow, animate it, score the gestures, then master in 4K60 and make a share copy. |
+| [Mac App Store and Microsoft Store](./marketing/hype-video/store/README.md) | Review the [Mac](./marketing/hype-video/store/previews/mac.mp4?raw=true) or [Windows](./marketing/hype-video/store/previews/windows.mp4?raw=true) 25-second cut. Capture native UI, make screenshots and encode for each store. |
+| [45-second template](./marketing/hype-video/README.md#45-second-template) | Refresh a Studio-first overview with 3–6 What's New tiles. |
+| [15-second 2.5 promo](./marketing/hype-video/README.md#tiny-clips-25-release-promo) | Study a short, illustrated release spot with a moving shader backdrop. |
+| [Studio 2.0 snapshot](./marketing/studio-launch/README.md) | Watch or rebuild the archived cut with real, sanitized editor footage. |
+
+The [Hype Video skill](./.github/skills/hype-video/SKILL.md) guides agents through the same choices.
+For example:
+
+> Make a 60-second launch film like Lift for [version] on macOS and Windows. Follow one
+> example from capture to export. Use the release's own artwork, score the gestures and
+> deliver a 4K master, a 1080p share copy and a cover. Keep earlier campaigns intact.
+
+This is a standalone repository. No app checkout or recording permissions are needed to render Lift.
+To preview it, use Node.js 22.12+, FFmpeg/ffprobe and Chrome or Edge with WebGL 2:
+
+```bash
+cd marketing/hype-video
+npm ci
+npm run launch:review
+npm run launch:preview
+```
+
+Open the printed preview URL. To export instead, follow the
+[mastering and verification steps](./marketing/hype-video/README.md#render-and-check-lift).
+
+## Release and media policy
+
+Check the [macOS](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md) and
+[Windows](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md) changelogs
+for the release being promoted. A launch brief is not proof that a feature has shipped.
+
+The approved 1080p60 cuts of Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
+are checked in beside their sources. Archive full-size deliverables in a versioned Git LFS
+folder only with explicit approval. Keep duplicate ZIPs, drafts, WAVs, demo inputs, native takes,
+working contact sheets and dependencies out of Git.

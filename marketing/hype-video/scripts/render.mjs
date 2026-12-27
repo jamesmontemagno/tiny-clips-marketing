@@ -3,8 +3,9 @@
 //   node scripts/render.mjs                    full render -> out/tiny-clips-hype.mp4
 //   node scripts/render.mjs --review           one frame per scene as contact sheets -> out/review/
 //   node scripts/render.mjs --still 5,12.5     PNG stills at the given seconds -> out/stills/
-//   node scripts/render.mjs --from 15 --to 20  partial render (no audio offset handling needed)
+//   node scripts/render.mjs --from 15 --to 20 --out out/sample.mp4
 //
+// Cuts:    --release-25  or  --release-30 [--4k [--gpu]]
 // Options: --fps 60  --workers <n>  --out <file>  --no-audio
 //          --draft   quick look: 30 fps, JPEG frame capture, faster encode
 // Set BROWSER_PATH to use a specific Chromium-based browser.
@@ -18,7 +19,8 @@ import { startServer } from './static-server.mjs';
 import { prepareStudioFrames } from './studio-media.mjs';
 import { prepareShaderFrames } from './shader-frames.mjs';
 import { findBrowser } from './browser.mjs';
-import { audioFile, creative, outDir, pagePath, release25 } from './cut.mjs';
+import { encodeSecond } from './encode-4k.mjs';
+import { audioFile, creative, outDir, outputName, pagePath, release25, release30 } from './cut.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -27,14 +29,17 @@ const opt = (name, fallback) => {
   return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback;
 };
 
-const WIDTH = 1920;
-const HEIGHT = 1080;
+const uhd = flag('4k');
+if (uhd && !release30) throw new Error('--4k requires --release-30. Use npm run launch:render -- --4k.');
+const WIDTH = uhd ? 3840 : 1920;
+const HEIGHT = uhd ? 2160 : 1080;
 const musicStyle = creative?.musicStyle ?? 'electronic';
 const draft = flag('draft');
 const fps = Number(opt('fps', draft ? 30 : 60));
-const workers = Number(opt('workers', Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
-const outputName = release25 ? 'tiny-clips-2.5-promo' : 'tiny-clips-hype';
-const outFile = opt('out', join(outDir, `${outputName}${draft ? '-draft' : ''}.mp4`));
+const hardware = flag('gpu');
+if (hardware && (!uhd || fps !== 60 || draft)) throw new Error('--gpu requires --release-30 --4k at 60 fps.');
+const workers = Number(opt('workers', hardware ? 1 : release30 ? 2 : Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
+const outFile = opt('out', join(outDir, `${outputName}${uhd ? '-4k' : ''}${draft ? '-draft' : ''}.mp4`));
 
 function run(cmd, cmdArgs) {
   return new Promise((done, fail) => {
@@ -101,7 +106,10 @@ async function openComposition(url) {
 }
 
 if (release25) await prepareShaderFrames();
-else await prepareStudioFrames();
+else if (!release30) await prepareStudioFrames();
+else if (!flag('still') && !flag('review') && !flag('no-audio') && !existsSync(audioFile)) {
+  throw new Error('Missing 3.0 score. Run npm run launch:render, or explicitly request --no-audio.');
+}
 const { server, port } = await startServer();
 const url = `http://127.0.0.1:${port}${pagePath}?render`;
 try {
@@ -173,21 +181,36 @@ try {
       const a = first + Math.floor((total * w) / count);
       const b = first + Math.floor((total * (w + 1)) / count);
       const file = join(chunkDir, `chunk-${String(w).padStart(2, '0')}.mp4`);
-      const ffmpeg = spawn('ffmpeg', [
-        '-hide_banner', '-loglevel', 'error', '-y',
+      const encode = hardware ? [
+        '-probesize', '15M', '-f', 'h264', '-r', '60', '-i', '-', '-c:v', 'copy',
+        '-bsf:v', 'h264_metadata=tick_rate=120:level=5.2,setts=ts=N/(60*TB):duration=1/(60*TB)',
+        '-video_track_timescale', '60000',
+      ] : [
         '-f', 'image2pipe', '-c:v', draft ? 'mjpeg' : 'png', '-framerate', String(fps), '-i', '-',
         '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p',
-        '-c:v', 'libx264', '-preset', draft ? 'veryfast' : 'medium', '-crf', draft ? '21' : '18', '-g', String(fps), '-bf', '2',
+        '-c:v', 'libx264', '-preset', draft ? 'veryfast' : uhd ? 'fast' : 'medium',
+        '-crf', draft ? '21' : release30 ? '16' : '18', '-g', String(fps), '-bf', '2',
+        ...(release30 ? ['-threads', String(Math.max(2, Math.floor(cpus().length / count)))] : []),
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-        '-r', String(fps), file,
-      ], { stdio: ['pipe', 'inherit', 'inherit'] });
+        '-r', String(fps),
+      ];
+      const ffmpeg = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...encode, file],
+        { stdio: ['pipe', 'inherit', 'inherit'] });
       const exited = once(ffmpeg, 'exit');
       const comp = await openComposition(url);
       try {
-        for (let f = a; f < b; f++) {
-          await comp.seek(f / fps);
-          if (!ffmpeg.stdin.write(await comp.capture())) await once(ffmpeg.stdin, 'drain');
-          done++;
+        for (let f = a; f < b;) {
+          const frames = hardware ? Math.min(60, b - f) : 1;
+          let bytes;
+          if (hardware) {
+            bytes = Buffer.from(await comp.page.evaluate(encodeSecond, f, frames), 'base64');
+          } else {
+            await comp.seek(f / fps);
+            bytes = await comp.capture();
+          }
+          if (!ffmpeg.stdin.write(bytes)) await once(ffmpeg.stdin, 'drain');
+          f += frames;
+          done += frames;
         }
       } finally {
         ffmpeg.stdin.end();
