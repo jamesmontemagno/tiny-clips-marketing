@@ -102,6 +102,12 @@ short headlines and simple cuts instead of Lift's illustrated controls, branded 
 
 ## Local delivery
 
+For the captioned Windows gallery, run `node store/render.mjs windows --artwork`
+from `marketing/hype-video/` after staging native captures. This renders the same
+three sizes under `out/store/packs/windows-artwork/` without changing the text-free
+Partner Center pack or re-encoding the trailer. The [archived captioned PNGs](../masters/3.0/windows/artwork/)
+are for the Tiny Clips repository and other promotional uses, not Partner Center.
+
 Outputs go to `out/store/packs/<platform>/`. Upload **one** screenshot resolution per gallery,
 not every variant. The 16:10 PNGs are opaque RGB. The canvas is rendered at 2880 × 1800;
 individual window captures retain their source detail, not necessarily Retina resolution.

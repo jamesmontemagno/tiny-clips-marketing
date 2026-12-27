@@ -35,6 +35,12 @@ export const captions = {
   precision: ['precision-tools', 'Sample colors and copy screen measurements.'],
 };
 const headlines = {
+  tray: 'Capture from the system tray.',
+  record: 'Mark moments as you record.',
+  trim: 'Trim on the waveform.',
+  library: 'Find and share your clips.',
+  settings: 'Make capture work your way.',
+  loop: 'Make GIFs that fit.',
   editor: 'Mark up your screenshots.',
   studio: 'Frame your video in Studio.',
   picker: 'Capture a region, window or page.',
@@ -125,7 +131,7 @@ export async function prepare(platform, cache, lengths) {
     if (narrow) glow(ctx, w * 0.1, h * 0.5, w * 0.35, h * 0.67, '#060921db');
   }
 
-  function shot(key) {
+  function shot(key, artwork = false) {
     const card = surface(2880, 1800),
       ctx = card.getContext('2d', { alpha: false });
     ctx.scale(2, 2);
@@ -133,21 +139,29 @@ export async function prepare(platform, cache, lengths) {
     const day = ['editor', 'loop', 'precision', 'record', 'picker'].includes(key);
     wallpaper(ctx, 1440, 900, shots[platform].indexOf(key), day, mac && !wide(key));
     const accent = day ? sunrise : night;
-    if (mac && wide(key)) headline(ctx, headlines[key], 720, 85, 70, ['#fff', '#fff', ...accent], 1320);
+    if ((artwork && key !== 'tray') || (mac && wide(key))) {
+      headline(ctx, headlines[key], 720, 85, 70, ['#fff', '#fff', ...accent], 1320);
+    }
     if (key === 'tray') {
       alpine.view(ctx, 0, 0, 1440, 900, 3.3, 1, 0, false);
       rect(ctx, 0, 0, 1440, 900, 0, gradient(ctx, 0, 0, 1440, 0, '#090b3708', '#09193f28', '#07091fd2'));
+      if (artwork) {
+        rect(ctx, 0, 0, 1440, 220, 0, gradient(ctx, 0, 0, 0, 220, '#070923e8', '#07092300'));
+        headline(ctx, headlines[key], 720, 85, 70, ['#fff', '#fff', ...accent], 1320);
+      }
       pane(ctx, images.tray, 995, 430, 660, 431, 19);
     } else if (key === 'picker') {
-      const top = mac ? 192 : 114;
-      const w = mac ? 1160 : 1264;
+      const top = mac || artwork ? 192 : 114;
+      const w = mac || artwork ? 1160 : 1264;
       pane(ctx, dawn, 720, top + (w * 9) / 32, w, 740, 23);
       pane(ctx, images.picker, 720, top, mac ? 987 : 1080, 104, 14);
     } else if (key === 'record') {
-      const w = 1152;
-      pane(ctx, mark, 720, 503, w, 648, 1);
-      rect(ctx, (1440 - w) / 2 - 2, 177, w + 4, 652, 2, null, '#ff2d2d', 4);
-      pane(ctx, images.record, 720, 98, 904, 106, 14);
+      const w = artwork ? 1088 : 1152;
+      const top = artwork ? 235 : 179;
+      const h = (w * 9) / 16;
+      pane(ctx, mark, 720, top + h / 2, w, h, 1);
+      rect(ctx, (1440 - w) / 2 - 2, top - 2, w + 4, h + 4, 2, null, '#ff2d2d', 4);
+      pane(ctx, images.record, 720, artwork ? 168 : 98, 904, 106, 14);
     } else if (key === 'precision') {
       pane(ctx, dawn, 675, 490, 1176, 663, 20);
       pane(ctx, images.measure, 1053, 490, 500, 600, 17);
@@ -162,7 +176,7 @@ export async function prepare(platform, cache, lengths) {
       headline(ctx, titles[0], 55, 345, 60, ['#fff', '#fff'], 340, 'left');
       headline(ctx, titles[1], 55, 408, 60, accent, 340, 'left');
       detail.forEach((s, i) => text(ctx, s, 57, 509 + i * 31, 23, '#e3eeff', 495, 'left'));
-    } else if (mac) {
+    } else if (mac || artwork) {
       pane(ctx, images[key], 720, 503, 1220, 684, 20);
     } else {
       pane(ctx, images[key], 720, 450, 1304, 808, 9);
