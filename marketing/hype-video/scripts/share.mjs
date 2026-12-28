@@ -1,14 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { creative, outDir, outputName, release30 } from './cut.mjs';
+import { cinematic, creative, drop, outDir, outputName } from './cut.mjs';
 
-if (!release30) throw new Error('Use npm run launch:share to package the 3.0 master.');
+if (!cinematic) throw new Error('Use npm run launch:share or drop:share to package a 4K master.');
 const master = join(outDir, `${outputName}-4k.mp4`);
 const duration = creative.bars * 4 * 60 / creative.bpm;
 const share = join(outDir, 'share');
 const movie = join(share, `${outputName}.mp4`);
-const cover = join(share, 'tiny-clips-3.0-cover.jpg');
+const cover = join(share, drop ? `${outputName}-cover.jpg` : 'tiny-clips-3.0-cover.jpg');
+const title = drop ? 'Tiny Clips | DROP' : 'Tiny Clips 3.0 | Lift';
 
 function check(file, width) {
   const { streams } = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-of', 'json', '-show_streams', file]));
@@ -33,7 +34,7 @@ ffmpeg([
   '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-level:v', '4.2', '-refs', '4',
   '-g', '120', '-maxrate', '25M', '-bufsize', '45M', '-x264-params', 'aq-mode=3', '-pix_fmt', 'yuv420p',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-  '-video_track_timescale', '60000', '-c:a', 'copy', '-metadata', 'title=Tiny Clips 3.0 | Lift',
+  '-video_track_timescale', '60000', '-c:a', 'copy', '-metadata', `title=${title}`,
   '-movflags', '+faststart', movie,
 ]);
 check(movie, 1920);

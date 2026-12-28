@@ -197,25 +197,30 @@ void main() {
   pixel = vec4(c + (grain-.5)*.009, 1.);
 }`;
 
+export function linkProgram(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, code] of [
+    [gl.VERTEX_SHADER, vs],
+    [gl.FRAGMENT_SHADER, fs],
+  ]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, code);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(p, shader);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
 export function makeStage(canvas) {
   const { width, height } = canvas;
   const gl = canvas.getContext('webgl2', { alpha: false, depth: false, antialias: false, preserveDrawingBuffer: true });
   if (!gl) throw new Error('This cut requires WebGL 2.');
 
   function program(vs, fs) {
-    const p = gl.createProgram();
-    for (const [type, code] of [
-      [gl.VERTEX_SHADER, vs],
-      [gl.FRAGMENT_SHADER, fs],
-    ]) {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, code);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-      gl.attachShader(p, shader);
-    }
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const p = linkProgram(gl, vs, fs);
     const locations = {};
     return (uniforms) => {
       gl.useProgram(p);

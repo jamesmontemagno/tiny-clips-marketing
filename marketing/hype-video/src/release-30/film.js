@@ -1,3 +1,4 @@
+import { preview } from '../film-preview.js';
 import { makeStage } from './light.js';
 import {
   disc,
@@ -157,31 +158,6 @@ async function assets() {
   return images;
 }
 
-async function preview(seek) {
-  // The local static server does not serve byte ranges. A blob makes the entire score seekable.
-  const wav = await fetch('../out/release-30/hype-beat.wav');
-  if (!wav.ok) throw new Error(`Missing 3.0 score (${wav.status}). Run npm run launch:preview.`);
-  const player = new Audio(URL.createObjectURL(await wav.blob()));
-  player.controls = true;
-  player.setAttribute('aria-label', 'Play or scrub the Tiny Clips launch film');
-  player.addEventListener('error', () => document.body.append(`Audio playback failed: ${player.error.message}`));
-  document.body.append(player);
-  function tick() {
-    seek(player.currentTime);
-    if (!player.paused) requestAnimationFrame(tick);
-  }
-  player.addEventListener('play', tick);
-  player.addEventListener('seeked', () => seek(player.currentTime));
-  window.addEventListener('keydown', (event) => {
-    if (event.target === player) return;
-    if (event.code === 'Space') player.paused ? player.play() : player.pause();
-    else if (event.code === 'ArrowRight') player.currentTime = Math.min(duration, player.currentTime + beat);
-    else if (event.code === 'ArrowLeft') player.currentTime = Math.max(0, player.currentTime - beat);
-    else return;
-    event.preventDefault();
-  });
-}
-
 const render = new URLSearchParams(location.search).has('render');
 const canvas = document.querySelector('canvas');
 if (render) document.body.classList.add('render');
@@ -207,7 +183,7 @@ window.__problems = [];
 seek(0);
 window.__ready = true;
 if (!render) {
-  await preview(seek).catch((error) => {
+  await preview(seek, beat, duration, 'release-30', 'launch').catch((error) => {
     document.body.append(error.message);
     throw error;
   });

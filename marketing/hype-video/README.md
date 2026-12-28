@@ -6,6 +6,7 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [DROP](#drop-screenshots-and-studio-recordings) · 60 s | Original 3D wave, illustrated Mac screenshot and Windows Studio demo, original score | `npm run drop:review` / `npm run drop:render` |
 | [Lift](#make-a-launch-film) · 60 s | Custom Canvas/WebGL 2 story, illustrated app controls, original score | `npm run launch:review` / `npm run launch:render` |
 | [3.0 store previews and screenshots](store/README.md) · 25 s | Actual Mac or Windows editor footage, synthetic Alpine content, shorter score | `npm run store:render -- mac --review` / `npm run store:render -- mac` (or `windows`) |
 | [2.5 promo](#tiny-clips-25-release-promo) · 15 s | Three illustrated features over a moving fffuel backdrop | `npm run release:review` / `npm run release:render` |
@@ -29,6 +30,31 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## DROP: screenshots and Studio recordings
+
+**[Watch or download DROP](./tiny-clips-drop.mp4?raw=true)** (1080p60, 60.6 MB) ·
+[Cover](./tiny-clips-drop-cover.jpg)
+
+This separate, evergreen 60-second film follows a fictional synth pad from a Mac region screenshot
+into a new Windows Studio recording. The controls and mic waveform are animated illustrations,
+not screen captures or a measured audio comparison. The 3D wave is the content being recorded,
+not an app effect. The product references are the shipped [Mac](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md)
+and [Windows](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/CHANGELOG.md) releases.
+
+```bash
+npm run drop:review
+npm run drop:preview
+npm run drop:render -- --4k --gpu
+npm run drop:share
+```
+
+[DROP's cues](src/drop.js) drive both [the film](src/drop/film.js) and [the original score](scripts/score-drop.mjs):
+144 BPM, 36 bars, 25 frames per beat. Stop the preview with Ctrl+C. To check the fly-through,
+run `node scripts/render.mjs --drop --4k --still "0.84,1.48,2.4"`. Omit `--gpu` for software AVC.
+Follow [the export checks](#verify-the-actual-exports) with the files in `out/drop/`:
+`tiny-clips-drop-4k.mp4`, `share/tiny-clips-drop.mp4` and `share/tiny-clips-drop-cover.jpg`.
+No app, live input, network assets or raw takes are needed after setup.
 
 ## Make a launch film
 

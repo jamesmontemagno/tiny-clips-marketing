@@ -18,6 +18,10 @@
     "launch:review": "node scripts/render.mjs --release-30 --review",
     "launch:render": "node scripts/audio.mjs --release-30 && node scripts/render.mjs --release-30",
     "launch:share": "node scripts/share.mjs --release-30",
+    "drop:preview": "node scripts/audio.mjs --drop && node scripts/serve.mjs --drop",
+    "drop:review": "node scripts/render.mjs --drop --review",
+    "drop:render": "node scripts/audio.mjs --drop && node scripts/render.mjs --drop",
+    "drop:share": "node scripts/share.mjs --drop",
     "store:demo": "node scripts/audio.mjs --release-30 && node store/fixtures.mjs",
     "store:capture": "node store/capture.mjs",
     "store:render": "node scripts/audio.mjs --release-30 --store && node store/render.mjs"
