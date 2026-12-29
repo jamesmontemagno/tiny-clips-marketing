@@ -6,6 +6,7 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [POP OFF](#pop-off-the-screenshot-editor) · 45 s | Three illustrated screenshot edits, 3D paper city and printing press | `npm run pop-off:review` / `npm run pop-off:render` |
 | [DROP](#drop-screenshots-and-studio-recordings) · 60 s | Original 3D wave, illustrated Mac screenshot and Windows Studio demo, original score | `npm run drop:review` / `npm run drop:render` |
 | [Lift](#make-a-launch-film) · 60 s | Custom Canvas/WebGL 2 story, illustrated app controls, original score | `npm run launch:review` / `npm run launch:render` |
 | [3.0 store previews and screenshots](store/README.md) · 25 s | Actual Mac or Windows editor footage, synthetic Alpine content, shorter score | `npm run store:render -- mac --review` / `npm run store:render -- mac` (or `windows`) |
@@ -30,6 +31,41 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## POP OFF: the screenshot editor
+
+**[Watch or download POP OFF](./tiny-clips-pop-off.mp4?raw=true)** (1080p60, 46.9 MB) ·
+[Cover](./tiny-clips-pop-off-cover.jpg)
+
+One 45-second film, **not** the Studio-first template. A floor plan for a fictional comics
+convention becomes three separate edits: directions to Booth 42, public signing information
+and an invitation. The Mac and Windows editor controls are animated illustrations. The city,
+ink character and printing press are original artwork, not editor features or a batch export.
+
+```bash
+npm run pop-off:review
+npm run pop-off:preview
+npm run pop-off:render -- --4k --gpu
+npm run pop-off:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` for software encoding. The [cue grid](src/pop-off.js)
+drives the [film](src/pop-off/film.js) and [original score](scripts/score-pop-off.mjs): 30 bars
+at 160 BPM, 90 frames per bar. [Map geometry](src/pop-off/map.js) supplies the printed image,
+editable gestures, textures for the 3D buildings and final prints. Bangers ships locally with its
+[SIL Open Font License](assets/pop-off/OFL.txt) alongside the existing DM Sans and Tiny Clips icon.
+
+The [Mac](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md) and
+[Windows](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/CHANGELOG.md)
+editors pause canvas expansion while a crop is applied. Keep the crop in the first print only.
+The crew address is synthetic: review and apply the suggestion before showing the redaction.
+The invitation uses that redacted, uncropped image and a pre-saved custom style for new marks.
+
+Check the stamp hits, the canvas edge and the first sheet on the drum with
+`node scripts/render.mjs --pop-off --4k --still "8.25,9,31.9,32.75,36.2"`.
+Follow [the export checks](#verify-the-actual-exports), expecting **2,700 frames, 45 s**.
+Outputs in `out/pop-off/`: `tiny-clips-pop-off-4k.mp4`, `share/tiny-clips-pop-off.mp4` and
+`share/tiny-clips-pop-off-cover.jpg` (44 s). No other cut is required to render first.
 
 ## DROP: screenshots and Studio recordings
 

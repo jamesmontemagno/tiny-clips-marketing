@@ -5,7 +5,7 @@
 //   node scripts/render.mjs --still 5,12.5     PNG stills at the given seconds -> out/stills/
 //   node scripts/render.mjs --from 15 --to 20 --out out/sample.mp4
 //
-// Cuts:    --release-25  or  (--release-30 | --drop) [--4k [--gpu]]
+// Cuts:    --release-25  or  (--release-30 | --drop | --pop-off) [--4k [--gpu]]
 // Options: --fps 60  --workers <n>  --out <file>  --no-audio
 //          --draft   quick look: 30 fps, JPEG frame capture, faster encode
 // Set BROWSER_PATH to use a specific Chromium-based browser.
@@ -20,7 +20,7 @@ import { prepareStudioFrames } from './studio-media.mjs';
 import { prepareShaderFrames } from './shader-frames.mjs';
 import { findBrowser } from './browser.mjs';
 import { encodeSecond } from './encode-4k.mjs';
-import { audioFile, cinematic, creative, drop, outDir, outputName, pagePath, release25 } from './cut.mjs';
+import { audioFile, cinematic, creative, film, outDir, outputName, pagePath, release25 } from './cut.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -30,7 +30,7 @@ const opt = (name, fallback) => {
 };
 
 const uhd = flag('4k');
-if (uhd && !cinematic) throw new Error('--4k requires --release-30 or --drop.');
+if (uhd && !cinematic) throw new Error('--4k requires --release-30, --drop or --pop-off.');
 const WIDTH = uhd ? 3840 : 1920;
 const HEIGHT = uhd ? 2160 : 1080;
 const musicStyle = creative?.musicStyle ?? 'electronic';
@@ -108,7 +108,7 @@ async function openComposition(url) {
 if (release25) await prepareShaderFrames();
 else if (!cinematic) await prepareStudioFrames();
 else if (!flag('still') && !flag('review') && !flag('no-audio') && !existsSync(audioFile)) {
-  throw new Error(`Missing score. Run npm run ${drop ? 'drop' : 'launch'}:render, or explicitly request --no-audio.`);
+  throw new Error(`Missing score. Run npm run ${film.command}:render, or explicitly request --no-audio.`);
 }
 const { server, port } = await startServer();
 const url = `http://127.0.0.1:${port}${pagePath}?render`;

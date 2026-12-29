@@ -1,8 +1,9 @@
-// Synthesizes the selected cut locally. Lift has its own arrangement and uses the same instruments and mixer.
+// Synthesize the selected cut locally. Cinematic cuts share instruments and a mixer, not arrangements.
 import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { audioFile, creative, drop, release25, release30 } from './cut.mjs';
+import { audioFile, creative, drop, popOff, release25, release30 } from './cut.mjs';
 import { scoreDrop } from './score-drop.mjs';
+import { scorePopOff } from './score-pop-off.mjs';
 import { projectDir } from './static-server.mjs';
 import { lift, storeTempo } from './score-30.mjs';
 
@@ -293,7 +294,7 @@ const isOutro = (b) => b >= (release25 ? BARS - 1 : 21);
 const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
 const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
-const arrangement = drop ? scoreDrop : release30 ? lift : null;
+const arrangement = popOff ? scorePopOff : drop ? scoreDrop : release30 ? lift : null;
 const scoreBar = arrangement?.({
   store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
   kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact, riser, cues: CREATIVE.cues,
@@ -551,7 +552,7 @@ if (process.argv.includes('--stats')) {
 }
 
 // Bus balance, then a gentle tanh limiter driven just hard enough to round off the kick peaks.
-const GAIN = { drums: 0.72, music: drop ? 2.4 : 1.9 * HYPE.music, fx: 0.9, delayed: 3.2, wet: release30 ? 0.52 : 1.0 };
+const GAIN = { drums: 0.72, music: drop || popOff ? 2.4 : 1.9 * HYPE.music, fx: 0.9, delayed: 3.2, wet: release30 ? 0.52 : 1.0 };
 const dry = bus();
 let dryPeak = 0;
 for (let ch = 0; ch < 2; ch++) {
@@ -562,7 +563,7 @@ for (let ch = 0; ch < 2; ch++) {
     dryPeak = Math.max(dryPeak, Math.abs(v));
   }
 }
-const DRIVE = (drop ? 1.55 : release30 ? 0.95 : 1.15) / dryPeak;
+const DRIVE = (drop || popOff ? 1.55 : release30 ? 0.95 : 1.15) / dryPeak;
 const mix = bus();
 let peak = 0;
 for (let ch = 0; ch < 2; ch++) {
@@ -576,8 +577,8 @@ for (let ch = 0; ch < 2; ch++) {
   }
 }
 
-// -1.5 dBFS leaves true-peak headroom for the AAC encode.
-const norm = 0.84 / peak;
+// Leave a little more AAC headroom for the sharp transients in the print-press score.
+const norm = (popOff ? 0.808 : 0.84) / peak;
 const pcm = Buffer.alloc(44 + N * 4);
 pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + N * 4, 4); pcm.write('WAVEfmt ', 8);
 pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);

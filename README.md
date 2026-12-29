@@ -9,6 +9,16 @@
 Freeze a wave in a region screenshot, magnify the pad that triggered it, then replay the click
 in a Studio recording. The app controls are illustrated; the 144 BPM score is original.
 
+## Tiny Clips: POP OFF
+
+[![Tiny Clips screenshot editor for macOS and Windows, framed by a comic-book map of Booth 42. Open POP OFF.](./marketing/hype-video/tiny-clips-pop-off-cover.jpg)](./marketing/hype-video/tiny-clips-pop-off.mp4?raw=true)
+
+**[Watch or download POP OFF](./marketing/hype-video/tiny-clips-pop-off.mp4?raw=true)** · 45 seconds · 1080p60 · 46.9 MB
+
+One convention map becomes three prints: a marked route, a signing time with the crew email
+redacted, and an invitation that extends past the edge. The screenshot editor controls are
+illustrated; the 160 BPM score is original.
+
 ## Tiny Clips 3.0: Lift
 
 [![Tiny Clips 3.0 for macOS and Windows, above a night sky and hot-air balloons. Open the launch film.](./marketing/hype-video/tiny-clips-3.0-cover.jpg)](./marketing/hype-video/tiny-clips-3.0-launch.mp4?raw=true)
@@ -39,6 +49,7 @@ scripts and compact review copies do not require the archive.
 
 | Start here | Use it for |
 | --- | --- |
+| [POP OFF](./marketing/hype-video/README.md#pop-off-the-screenshot-editor) | Preview or render a 45-second comic-book film about the Mac and Windows screenshot editors. |
 | [DROP](./marketing/hype-video/README.md#drop-screenshots-and-studio-recordings) | Preview or render a 60-second illustrated Mac screenshot and Windows Studio story set to an original 144 BPM score. |
 | [Launch-film production guide](./marketing/hype-video/README.md#make-a-launch-film) | Build a new story like Lift: choose the workflow, animate it, score the gestures, then master in 4K60 and make a share copy. |
 | [Mac App Store and Microsoft Store](./marketing/hype-video/store/README.md) | Review the [Mac](./marketing/hype-video/store/previews/mac.mp4?raw=true) or [Windows](./marketing/hype-video/store/previews/windows.mp4?raw=true) 25-second cut. Capture native UI, make screenshots and encode for each store. |
@@ -72,7 +83,7 @@ Check the [macOS](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGE
 [Windows](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md) changelogs
 for the release being promoted. A launch brief is not proof that a feature has shipped.
 
-The approved 1080p60 cuts of DROP, Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
+The approved 1080p60 cuts of DROP, POP OFF, Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
 are checked in beside their sources. Archive full-size deliverables in a versioned Git LFS
 folder only with explicit approval. Keep duplicate ZIPs, drafts, WAVs, demo inputs, native takes,
 working contact sheets and dependencies out of Git.

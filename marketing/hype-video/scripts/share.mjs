@@ -1,15 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { cinematic, creative, drop, outDir, outputName } from './cut.mjs';
+import { creative, film, outDir, outputName, release30 } from './cut.mjs';
 
-if (!cinematic) throw new Error('Use npm run launch:share or drop:share to package a 4K master.');
+if (!film) throw new Error('Select a cinematic cut to package a full 4K master.');
 const master = join(outDir, `${outputName}-4k.mp4`);
 const duration = creative.bars * 4 * 60 / creative.bpm;
 const share = join(outDir, 'share');
 const movie = join(share, `${outputName}.mp4`);
-const cover = join(share, drop ? `${outputName}-cover.jpg` : 'tiny-clips-3.0-cover.jpg');
-const title = drop ? 'Tiny Clips | DROP' : 'Tiny Clips 3.0 | Lift';
+const cover = join(share, release30 ? 'tiny-clips-3.0-cover.jpg' : `${outputName}-cover.jpg`);
+const { title, coverTime } = film;
 
 function check(file, width) {
   const { streams } = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-of', 'json', '-show_streams', file]));
@@ -39,7 +39,7 @@ ffmpeg([
 ]);
 check(movie, 1920);
 ffmpeg([
-  '-ss', '58.9', '-i', master, '-frames:v', '1',
+  '-ss', String(coverTime), '-i', master, '-frames:v', '1',
   '-vf', 'scale=1440:810:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc',
   '-pix_fmt', 'yuvj444p', '-q:v', '2', '-update', '1', cover,
 ]);

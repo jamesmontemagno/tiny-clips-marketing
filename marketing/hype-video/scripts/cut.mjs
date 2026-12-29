@@ -3,15 +3,23 @@ import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { compositionPath, projectDir } from './static-server.mjs';
 
-export const release25 = process.argv.includes('--release-25');
-export const release30 = process.argv.includes('--release-30');
-export const drop = process.argv.includes('--drop');
-if ([release25, release30, drop].filter(Boolean).length > 1) throw new Error('Select only one release cut.');
-export const cinematic = release30 || drop;
-const release = drop ? 'drop' : release30 ? 'release-30' : release25 ? 'release-25' : '';
+const films = {
+  'release-30': { title: 'Tiny Clips 3.0 | Lift', coverTime: 58.9, command: 'launch' },
+  drop: { title: 'Tiny Clips | DROP', coverTime: 58.9, command: 'drop' },
+  'pop-off': { title: 'Tiny Clips | POP OFF', coverTime: 44, command: 'pop-off' },
+};
+const cuts = ['release-25', ...Object.keys(films)].filter(name => process.argv.includes(`--${name}`));
+if (cuts.length > 1) throw new Error('Select only one release cut.');
+const release = cuts[0] ?? '';
+export const release25 = release === 'release-25';
+export const release30 = release === 'release-30';
+export const drop = release === 'drop';
+export const popOff = release === 'pop-off';
+export const film = films[release];
+export const cinematic = Boolean(film);
 export const pagePath = compositionPath.replace('index.html', `${release || 'index'}.html`);
 export const outDir = join(projectDir, 'out', release);
-export const outputName = drop ? 'tiny-clips-drop' : release30 ? 'tiny-clips-3.0-launch' : release25 ? 'tiny-clips-2.5-promo' : 'tiny-clips-hype';
+export const outputName = `tiny-clips-${release30 ? '3.0-launch' : release25 ? '2.5-promo' : release || 'hype'}`;
 export const audioFile = join(outDir, 'hype-beat.wav');
 
 const config = new URL(`../src/${release || 'creative'}.js`, import.meta.url);

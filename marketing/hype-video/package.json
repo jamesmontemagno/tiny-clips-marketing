@@ -22,6 +22,10 @@
     "drop:review": "node scripts/render.mjs --drop --review",
     "drop:render": "node scripts/audio.mjs --drop && node scripts/render.mjs --drop",
     "drop:share": "node scripts/share.mjs --drop",
+    "pop-off:preview": "node scripts/audio.mjs --pop-off && node scripts/serve.mjs --pop-off",
+    "pop-off:review": "node scripts/render.mjs --pop-off --review",
+    "pop-off:render": "node scripts/audio.mjs --pop-off && node scripts/render.mjs --pop-off",
+    "pop-off:share": "node scripts/share.mjs --pop-off",
     "store:demo": "node scripts/audio.mjs --release-30 && node store/fixtures.mjs",
     "store:capture": "node store/capture.mjs",
     "store:render": "node scripts/audio.mjs --release-30 --store && node store/render.mjs"
