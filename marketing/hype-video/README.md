@@ -6,6 +6,7 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [Inside the Icon](#inside-the-icon) · 75 s | 3D clockwork, a styled and pinned Mac screenshot and three Windows recording paths | `npm run inside-icon:review` / `npm run inside-icon:render` |
 | [POP OFF](#pop-off-the-screenshot-editor) · 45 s | Three illustrated screenshot edits, 3D paper city and printing press | `npm run pop-off:review` / `npm run pop-off:render` |
 | [DROP](#drop-screenshots-and-studio-recordings) · 60 s | Original 3D wave, illustrated Mac screenshot and Windows Studio demo, original score | `npm run drop:review` / `npm run drop:render` |
 | [Lift](#make-a-launch-film) · 60 s | Custom Canvas/WebGL 2 story, illustrated app controls, original score | `npm run launch:review` / `npm run launch:render` |
@@ -31,6 +32,45 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## Inside the Icon
+
+**[Watch or download Inside the Icon](./tiny-clips-inside-icon.mp4?raw=true)** (1080p60, 47 MB) ·
+[Cover](./tiny-clips-inside-icon-cover.jpg)
+
+**Tiny Clips. The only screenshot and screen recording app you need.** One fictional design
+screen ties a [Mac region screenshot](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/README.md)
+to a new [Windows Studio recording](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/README.md).
+The app controls and webcam are animated illustrations. The watchmaker, mechanism and
+hummingbird are original film artwork, not app effects or footage of a person.
+
+```bash
+npm run inside-icon:review
+npm run inside-icon:preview
+npm run inside-icon:render -- --4k --gpu
+npm run inside-icon:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` to use software encoding. The [120 BPM grid](src/inside-icon.js)
+sets the action cues for the [film](src/inside-icon/film.js) and [original score](scripts/score-inside-icon.mjs).
+DM Serif Display Italic ships with its [SIL license](assets/inside-icon/OFL.txt). No online assets are needed.
+
+The grid includes a two-beat pickup at the end of the three-way selector (150 beats total).
+Compare `node scripts/render.mjs --inside-icon --still "8.5,9.5,11.4,19.9,23.4,27,29,31,40.5,44.5,55.6,73"`.
+
+- Screen, Window and Region outlines illustrate capture scope; only Region is selected. Sapphire
+  is an example saved [screenshot style](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md), not a preset. It applies the silk background and frame **before** the
+  lens, arrow and callout. More > Pin to Screen leaves the still over the working design window.
+- Direct GIF, ordinary Video and Studio are alternative recordings, not conversions. Only the
+  Studio recording with webcam enabled has a movable camera layer. The playhead stays at 0.78 s
+  as that layer moves off the key. The demo imports a subtitle for review, exports an MP4, then
+  previews a separate silent GIF from a one-second Highlight after the caption. Both bird and
+  watchmaker loop. These are depicted results, not additional deliverables.
+
+Follow [the export checks](#verify-the-actual-exports) for 4,500 frames and 75 s. Outputs in
+`out/inside-icon/`: `tiny-clips-inside-icon-4k.mp4`, `share/tiny-clips-inside-icon.mp4` and
+`share/tiny-clips-inside-icon-cover.jpg` (73 s). This cut uses its own share quality setting
+in [cut.mjs](scripts/cut.mjs) to stay below GitHub's large-file warning threshold.
 
 ## POP OFF: the screenshot editor
 

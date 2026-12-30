@@ -1,5 +1,14 @@
 # Tiny Clips Marketing
 
+## Tiny Clips: Inside the Icon
+
+[![Tiny Clips for macOS and Windows, with a clockwork hummingbird perched on the icon. Open Inside the Icon.](./marketing/hype-video/tiny-clips-inside-icon-cover.jpg)](./marketing/hype-video/tiny-clips-inside-icon.mp4?raw=true)
+
+**[Watch or download Inside the Icon](./marketing/hype-video/tiny-clips-inside-icon.mp4?raw=true)** · 75 seconds · 1080p60 · 47 MB
+
+A pinned screenshot points to a hummingbird's winding key. A Studio recording shows what
+happens when you turn it. The controls and webcam are illustrated; the 120 BPM score is original.
+
 ## Tiny Clips: DROP
 
 [![Tiny Clips for macOS and Windows, framed by a wave of chrome keys. Open DROP.](./marketing/hype-video/tiny-clips-drop-cover.jpg)](./marketing/hype-video/tiny-clips-drop.mp4?raw=true)
@@ -49,6 +58,7 @@ scripts and compact review copies do not require the archive.
 
 | Start here | Use it for |
 | --- | --- |
+| [Inside the Icon](./marketing/hype-video/README.md#inside-the-icon) | Preview or render a 75-second brand film: style and pin a screenshot, then choose GIF, Video or Studio to record the action. |
 | [POP OFF](./marketing/hype-video/README.md#pop-off-the-screenshot-editor) | Preview or render a 45-second comic-book film about the Mac and Windows screenshot editors. |
 | [DROP](./marketing/hype-video/README.md#drop-screenshots-and-studio-recordings) | Preview or render a 60-second illustrated Mac screenshot and Windows Studio story set to an original 144 BPM score. |
 | [Launch-film production guide](./marketing/hype-video/README.md#make-a-launch-film) | Build a new story like Lift: choose the workflow, animate it, score the gestures, then master in 4K60 and make a share copy. |
@@ -83,7 +93,7 @@ Check the [macOS](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGE
 [Windows](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md) changelogs
 for the release being promoted. A launch brief is not proof that a feature has shipped.
 
-The approved 1080p60 cuts of DROP, POP OFF, Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
+The approved 1080p60 cuts of Inside the Icon, DROP, POP OFF, Lift and [Studio 2.0](./marketing/studio-launch/tiny-clips-studio-launch.mp4?raw=true)
 are checked in beside their sources. Archive full-size deliverables in a versioned Git LFS
 folder only with explicit approval. Keep duplicate ZIPs, drafts, WAVs, demo inputs, native takes,
 working contact sheets and dependencies out of Git.

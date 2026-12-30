@@ -1,7 +1,8 @@
 // Synthesize the selected cut locally. Cinematic cuts share instruments and a mixer, not arrangements.
 import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { audioFile, creative, drop, popOff, release25, release30 } from './cut.mjs';
+import { audioFile, creative, drop, film, popOff, release25, release30 } from './cut.mjs';
+import { scoreIcon } from './score-inside-icon.mjs';
 import { scoreDrop } from './score-drop.mjs';
 import { scorePopOff } from './score-pop-off.mjs';
 import { projectDir } from './static-server.mjs';
@@ -294,8 +295,8 @@ const isOutro = (b) => b >= (release25 ? BARS - 1 : 21);
 const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
 const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
-const arrangement = popOff ? scorePopOff : drop ? scoreDrop : release30 ? lift : null;
-const scoreBar = arrangement?.({
+const arrangements = { launch: lift, drop: scoreDrop, 'pop-off': scorePopOff, 'inside-icon': scoreIcon };
+const scoreBar = film && arrangements[film.command]({
   store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
   kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact, riser, cues: CREATIVE.cues,
 });
@@ -563,7 +564,7 @@ for (let ch = 0; ch < 2; ch++) {
     dryPeak = Math.max(dryPeak, Math.abs(v));
   }
 }
-const DRIVE = (drop || popOff ? 1.55 : release30 ? 0.95 : 1.15) / dryPeak;
+const DRIVE = (release30 ? 0.95 : film ? 1.55 : 1.15) / dryPeak;
 const mix = bus();
 let peak = 0;
 for (let ch = 0; ch < 2; ch++) {
@@ -577,8 +578,8 @@ for (let ch = 0; ch < 2; ch++) {
   }
 }
 
-// Leave a little more AAC headroom for the sharp transients in the print-press score.
-const norm = (popOff ? 0.808 : 0.84) / peak;
+// Leave extra AAC headroom for sharp mechanical transients.
+const norm = (popOff || film?.command === 'inside-icon' ? 0.808 : 0.84) / peak;
 const pcm = Buffer.alloc(44 + N * 4);
 pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + N * 4, 4); pcm.write('WAVEfmt ', 8);
 pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);

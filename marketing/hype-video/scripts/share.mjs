@@ -31,7 +31,7 @@ check(master, 3840);
 mkdirSync(share, { recursive: true });
 ffmpeg([
   '-i', master, '-map', '0:v:0', '-map', '0:a:0', '-vf', 'scale=1920:1080:flags=lanczos+accurate_rnd,setsar=1',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-level:v', '4.2', '-refs', '4',
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', String(film.shareCrf ?? 18), '-profile:v', 'high', '-level:v', '4.2', '-refs', '4',
   '-g', '120', '-maxrate', '25M', '-bufsize', '45M', '-x264-params', 'aq-mode=3', '-pix_fmt', 'yuv420p',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
   '-video_track_timescale', '60000', '-c:a', 'copy', '-metadata', `title=${title}`,

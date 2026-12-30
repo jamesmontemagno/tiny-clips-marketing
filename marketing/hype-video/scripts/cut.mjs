@@ -7,6 +7,7 @@ const films = {
   'release-30': { title: 'Tiny Clips 3.0 | Lift', coverTime: 58.9, command: 'launch' },
   drop: { title: 'Tiny Clips | DROP', coverTime: 58.9, command: 'drop' },
   'pop-off': { title: 'Tiny Clips | POP OFF', coverTime: 44, command: 'pop-off' },
+  'inside-icon': { title: 'Tiny Clips | Inside the Icon', coverTime: 73, command: 'inside-icon', shareCrf: 21.5 },
 };
 const cuts = ['release-25', ...Object.keys(films)].filter(name => process.argv.includes(`--${name}`));
 if (cuts.length > 1) throw new Error('Select only one release cut.');

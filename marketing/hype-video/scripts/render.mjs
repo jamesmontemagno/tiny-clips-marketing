@@ -5,7 +5,7 @@
 //   node scripts/render.mjs --still 5,12.5     PNG stills at the given seconds -> out/stills/
 //   node scripts/render.mjs --from 15 --to 20 --out out/sample.mp4
 //
-// Cuts:    --release-25  or  (--release-30 | --drop | --pop-off) [--4k [--gpu]]
+// Cuts:    --release-25  or  (--release-30 | --drop | --pop-off | --inside-icon) [--4k [--gpu]]
 // Options: --fps 60  --workers <n>  --out <file>  --no-audio
 //          --draft   quick look: 30 fps, JPEG frame capture, faster encode
 // Set BROWSER_PATH to use a specific Chromium-based browser.
@@ -30,7 +30,7 @@ const opt = (name, fallback) => {
 };
 
 const uhd = flag('4k');
-if (uhd && !cinematic) throw new Error('--4k requires --release-30, --drop or --pop-off.');
+if (uhd && !cinematic) throw new Error('--4k requires a cinematic cut.');
 const WIDTH = uhd ? 3840 : 1920;
 const HEIGHT = uhd ? 2160 : 1080;
 const musicStyle = creative?.musicStyle ?? 'electronic';

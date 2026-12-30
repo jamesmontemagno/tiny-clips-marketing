@@ -26,6 +26,10 @@
     "pop-off:review": "node scripts/render.mjs --pop-off --review",
     "pop-off:render": "node scripts/audio.mjs --pop-off && node scripts/render.mjs --pop-off",
     "pop-off:share": "node scripts/share.mjs --pop-off",
+    "inside-icon:preview": "node scripts/audio.mjs --inside-icon && node scripts/serve.mjs --inside-icon",
+    "inside-icon:review": "node scripts/render.mjs --inside-icon --review",
+    "inside-icon:render": "node scripts/audio.mjs --inside-icon && node scripts/render.mjs --inside-icon",
+    "inside-icon:share": "node scripts/share.mjs --inside-icon",
     "store:demo": "node scripts/audio.mjs --release-30 && node store/fixtures.mjs",
     "store:capture": "node store/capture.mjs",
     "store:render": "node scripts/audio.mjs --release-30 --store && node store/render.mjs"
