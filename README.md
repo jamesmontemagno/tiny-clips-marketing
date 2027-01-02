@@ -1,5 +1,20 @@
 # Tiny Clips Marketing
 
+## Mobile beta and web editor
+
+Click either cover to watch or download a 20-second, 1080p60 MP4. Both spots animate
+real editor screens with illustrated gestures and original music.
+
+| Blue Hour · iPhone, iPad and Android beta | Shortcut · browser editor |
+| --- | --- |
+| [![Watch Blue Hour: a magnified boarding pass and framed lighthouse photo on two phones](./marketing/hype-video/tiny-clips-mobile-beta-cover.jpg)](./marketing/hype-video/tiny-clips-mobile-beta.mp4?raw=true) | [![Watch Shortcut: a pasted photo, magnifier and arrow beside a Return key](./marketing/hype-video/tiny-clips-web-editor-cover.jpg)](./marketing/hype-video/tiny-clips-web-editor.mp4?raw=true) |
+| 13.2 MB · [4K60 master](./marketing/hype-video/masters/photo-editors-v1/tiny-clips-mobile-beta-4k.mp4?raw=true) · [4K cover](./marketing/hype-video/masters/photo-editors-v1/tiny-clips-mobile-beta-cover.png) | 18.4 MB · [4K60 master](./marketing/hype-video/masters/photo-editors-v1/tiny-clips-web-editor-4k.mp4?raw=true) · [4K cover](./marketing/hype-video/masters/photo-editors-v1/tiny-clips-web-editor-cover.png) |
+
+**Hold Blue Hour until `tinyclips.app/mobile` is published and the TestFlight and Google Play
+invitations are available.** Shortcut points to [tinyclips.app/web](https://tinyclips.app/web).
+The [production guide](./marketing/hype-video/README.md#photo-editors-blue-hour-and-shortcut)
+covers the source screens, render commands and how to fetch just these masters with Git LFS.
+
 ## Tiny Clips 3.1 launch proofs
 
 **For review, not promotion.** The two language spots say “Now in 9 languages,” but

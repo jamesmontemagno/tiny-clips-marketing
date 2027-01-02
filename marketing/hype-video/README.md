@@ -6,6 +6,8 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [Blue Hour](#photo-editors-blue-hour-and-shortcut) · 20 s | Mobile beta. Follow four edits from a boarding pass to a postcard. | `npm run mobile-beta:review` / `npm run mobile-beta:render` |
+| [Shortcut](#photo-editors-blue-hour-and-shortcut) · 20 s | Browser only. Paste, mark up, save a local draft and download a PNG. | `npm run web-editor:review` / `npm run web-editor:render` |
 | [3.1: Multiball](#tiny-clips-31-multiball) · 24 s | Original 3D pinball table, screenshot and Studio edits. **Hold for release.** | `npm run multiball:review` / `npm run multiball:render` |
 | [Nine Clicks](#around-the-world-in-nine-clicks) · 45 s | 3D city flights, three localized editors and a skywritten 9. **Hold for release.** | `npm run nine-clicks:review` / `npm run nine-clicks:render` |
 | [The Hello Show](#the-hello-show-launch-day-cut-hold-for-release) · 45 s | Nine 3D singers introduce interface languages and capture tools. **Hold for release.** | `npm run hello-show:review` / `npm run hello-show:render` |
@@ -35,6 +37,60 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## Photo editors: Blue Hour and Shortcut
+
+[Watch Blue Hour](./tiny-clips-mobile-beta.mp4?raw=true) · [Watch Shortcut](./tiny-clips-web-editor.mp4?raw=true)
+
+Both 16:9 spots run for 20 seconds. They use real editor states, illustrated gestures and
+transitions, and [two original scores](scripts/score-photo.mjs) with no dialogue.
+
+- **Blue Hour** ([cues](src/mobile-beta.js), [shots](src/photo/mobile.js), 144 BPM, 12 bars):
+  an iPhone magnifies gate B2; an Android phone hides the guest and code; an iPad numbers
+  a route; a lighthouse photo becomes a postcard. The ticket invites people to the beta at
+  `tinyclips.app/mobile`. Before posting, check that the page and both testing invitations
+  are live. These are TestFlight and Google Play testing links, not public store releases.
+- **Shortcut** ([cues](src/web-editor.js), [shots](src/photo/web.js), 132 BPM, 11 bars):
+  a Command/Ctrl+V chord becomes a browser window. A lens enlarges the lighthouse, an arrow
+  bends, the backdrop changes and the user confirms **Save draft** before downloading the
+  PNG. The Return key points to `tinyclips.app/web`. Drafts are local to that browser profile;
+  they keep the original pixels. The download is a separate, flattened image.
+
+The [plates](assets/photo/) contain no personal media. The fictional trip and generated
+lighthouse are from the [Tiny Clips store kit](https://github.com/jamesmontemagno/tiny-clips/tree/506b3442b915e23f6ad44c94d3b9f08d6b49f7d9/mobile/store).
+The four device screens are cropped from the native editor captures, without system bars or
+store headlines. The browser plates use the [site's editor revision](https://github.com/jamesmontemagno/tiny-clips/tree/25ea79ef6cfd1319326dd41f177f39d78a0f606d/mobile/web),
+1320 × 760 CSS pixels at 2× in dark mode, a synthetic image paste and a real 1220 × 1006
+PNG download. The keys, browser chrome and travel graphics are illustrations. The official
+icon, DM Sans and DM Serif Display Italic come from the local Multiball, Lift and Inside the
+Icon assets. Rendering does not open an app, read the clipboard or contact either store.
+
+```bash
+npm run mobile-beta:review
+npm run web-editor:review
+npm run mobile-beta:render -- --4k --gpu
+npm run mobile-beta:share
+npm run web-editor:render -- --4k --gpu
+npm run web-editor:share
+```
+
+Use `npm run mobile-beta:preview` or `npm run web-editor:preview` to scrub with audio. Omit
+`--gpu` for software encoding. For each `<cut>` the master is `out/<cut>/tiny-clips-<cut>-4k.mp4`;
+`out/<cut>/share/` contains the 1080p60 MP4 and a JPEG cover from 18.75 s. Use
+`node scripts/render.mjs --mobile-beta --4k --still 18.75` (or `--web-editor`) to render
+the lossless cover. [Probe and decode](#verify-the-actual-exports) both sizes: expect 1,200
+frames, 60/1 fps and 48 kHz stereo AAC. The first share copies measured −13.9 and −13.7 LUFS
+respectively. Check the URL on mute at phone size and make sure the audio has headroom after
+encoding. The mobile page uses a lighter 720p60 encode from the master with the same audio.
+
+The [share films and JPEG covers](../../README.md#mobile-beta-and-web-editor) are ordinary Git
+files. Only the [4K60 MP4s and 4K PNG covers](masters/photo-editors-v1/) require Git LFS
+(294 MB for all four). If your checkout has pointers instead, run from the repository root:
+
+```bash
+git lfs install --local
+git lfs pull --include="marketing/hype-video/masters/photo-editors-v1/**"
+```
 
 ## Tiny Clips 3.1: Multiball
 
