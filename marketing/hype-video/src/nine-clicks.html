@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tiny Clips | Around the World in Nine Clicks (launch-day cut)</title>
+  <link rel="icon" href="../assets/release-30/icon.png">
+  <style>
+    @font-face { font-family: DM; font-weight: 100 1000; src: url('../assets/release-30/DMSans.ttf'); }
+    @font-face { font-family: JP; font-weight: 800; src: url('../assets/nine-clicks/JP.ttf'); }
+    @font-face { font-family: SC; font-weight: 800; src: url('../assets/hello-show/SC.ttf'); }
+    @font-face { font-family: KR; font-weight: 800; src: url('../assets/hello-show/KR.ttf'); }
+    html { background: #090d2b; color: white; color-scheme: dark; font: 18px system-ui; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; height: 100vh; }
+    canvas { width: min(100vw, calc((100vh - 122px) * 16 / 9)); aspect-ratio: 16 / 9; }
+    audio { width: min(90vw, 960px); margin-top: 14px; }
+    .render canvas { width: 100vw; }
+    .render aside { display: none; }
+  </style>
+</head>
+<body>
+  <aside>Launch-day cut. Hold until the Mac and Windows language releases are verified.</aside>
+  <canvas aria-label="Tiny Clips: a paper plane visits nine cities and becomes a screenshot, a screen recording and a GIF."></canvas>
+  <script src="nine-clicks.js"></script>
+  <script type="module" src="nine-clicks/film.js"></script>
+</body>
+</html>

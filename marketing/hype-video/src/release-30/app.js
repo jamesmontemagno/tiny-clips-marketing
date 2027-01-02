@@ -69,7 +69,7 @@ function menuBar(c) {
   disc(c, 847, 55, 4, white);
 }
 
-function macMenu(c, b) {
+export function macMenu(c, b, screenshot = false) {
   const pop = out(b, 9.2, 10.6),
     hover = ease(b, 12.05, 12.55);
   menuBar(c);
@@ -86,7 +86,7 @@ function macMenu(c, b) {
     const icons = ['camera', 'ocr', 'video', 'layers', 'image', 'studio'];
     for (let i = 0; i < labels.length; ++i) {
       const y = 59 + 80 * i + (i === 5 ? 30 : 0);
-      if (i === 2)
+      if (i === (screenshot ? 0 : 2))
         group(c, 0, 0, 1, 0, hover, () => {
           rect(c, 15, y - 40, 597, 80, 13, macBlue);
           glow(c, 430, y, 177, 56, '#63caff37');
@@ -100,13 +100,14 @@ function macMenu(c, b) {
     line(c, 31, 434, 593, 434, '#ffffff39');
   });
   const go = ease(b, 10.45, 13.25);
-  const x = mix(258, 616, go) + Math.sin(go * Math.PI) * 75,
-    y = mix(50, 356, go);
+  const x = mix(258, screenshot ? 578 : 616, go) + Math.sin(go * Math.PI) * 75,
+    y = mix(50, screenshot ? 179 : 356, go);
   ripple(c, x, y, b, 14.7);
   cursor(c, x, y, 71, true, pulse(b, 9.2, 0.16) + pulse(b, 14.7, 0.16));
 }
 
-function tray(c, b, images) {
+export function tray(c, b, images, studio = false) {
+  const selected = studio ? 2 : 1;
   const pop = out(b, 9.65, 11.15),
     hover = ease(b, 12.5, 13.25);
   rect(c, 0, 966, 960, 114, 0, '#faffffe0');
@@ -129,8 +130,8 @@ function tray(c, b, images) {
     const labels = ['Screenshot', 'Video', 'Studio', 'GIF'];
     for (let i = 0; i < 4; ++i) {
       const x = 120 + 178 * i;
-      if (i === 1) group(c, 0, 0, 1, 0, hover, () => rect(c, x - 88, 125, 176, 168, 11, '#c3d9f5', '#859eda7a', 2));
-      symbol(c, icons[i], x, 178, 56, i === 1 && hover > 0.8 ? '#0558af' : ink, 1.4);
+      if (i === selected) group(c, 0, 0, 1, 0, hover, () => rect(c, x - 88, 125, 176, 168, 11, '#c3d9f5', '#859eda7a', 2));
+      symbol(c, icons[i], x, 178, 56, i === selected && hover > 0.8 ? '#0558af' : ink, 1.4);
       text(c, labels[i], x, 250, 27, ink, 475);
     }
     for (let i = 0; i < 2; ++i) {
@@ -145,7 +146,7 @@ function tray(c, b, images) {
     tools.forEach((icon, i) => symbol(c, icon, 100 + i * 88, 491, 37, ink, 1.55));
   });
   const go = ease(b, 10.8, 13.7);
-  const x = mix(721, 449, go) - Math.sin(go * Math.PI) * 56,
+  const x = mix(721, studio ? 631 : 449, go) - Math.sin(go * Math.PI) * 56,
     y = mix(1017, 580, go);
   ripple(c, x, y, b, 14.7, '#2d82df');
   cursor(c, x, y, 71, false, pulse(b, 9.65, 0.16) + pulse(b, 14.7, 0.16));

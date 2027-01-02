@@ -92,7 +92,7 @@ function arrow(c, p) {
   path(c, d, null, '#fff7eb', 47);
   path(c, d, null, '#fb275c', 28);
 }
-function lensEdge(c, x, y, r) {
+export function lensEdge(c, x, y, r) {
   const chrome = gradient(c, x - r, y - r, x + r, y + r, white, '#c3e4fe', '#fffdf0', '#435db6', white, '#a9c7ff');
   disc(c, x, y, r, null, '#02052066', 19);
   disc(c, x, y, r, null, chrome, 12);

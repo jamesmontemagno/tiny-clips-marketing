@@ -6,6 +6,12 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [3.1: Multiball](#tiny-clips-31-multiball) · 24 s | Original 3D pinball table, screenshot and Studio edits. **Hold for release.** | `npm run multiball:review` / `npm run multiball:render` |
+| [Nine Clicks](#around-the-world-in-nine-clicks) · 45 s | 3D city flights, three localized editors and a skywritten 9. **Hold for release.** | `npm run nine-clicks:review` / `npm run nine-clicks:render` |
+| [The Hello Show](#the-hello-show-launch-day-cut-hold-for-release) · 45 s | Nine 3D singers introduce interface languages and capture tools. **Hold for release.** | `npm run hello-show:review` / `npm run hello-show:render` |
+| [Inside the Icon](#inside-the-icon) · 75 s | 3D clockwork, a styled and pinned Mac screenshot and three Windows recording paths | `npm run inside-icon:review` / `npm run inside-icon:render` |
+| [POP OFF](#pop-off-the-screenshot-editor) · 45 s | Three illustrated screenshot edits, 3D paper city and printing press | `npm run pop-off:review` / `npm run pop-off:render` |
+| [DROP](#drop-screenshots-and-studio-recordings) · 60 s | Original 3D wave, illustrated Mac screenshot and Windows Studio demo, original score | `npm run drop:review` / `npm run drop:render` |
 | [Lift](#make-a-launch-film) · 60 s | Custom Canvas/WebGL 2 story, illustrated app controls, original score | `npm run launch:review` / `npm run launch:render` |
 | [3.0 store previews and screenshots](store/README.md) · 25 s | Actual Mac or Windows editor footage, synthetic Alpine content, shorter score | `npm run store:render -- mac --review` / `npm run store:render -- mac` (or `windows`) |
 | [2.5 promo](#tiny-clips-25-release-promo) · 15 s | Three illustrated features over a moving fffuel backdrop | `npm run release:review` / `npm run release:render` |
@@ -29,6 +35,210 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## Tiny Clips 3.1: Multiball
+
+**[Watch the Multiball proof](./tiny-clips-3.1-multiball.mp4?raw=true)** (1080p60, 25.5 MB) ·
+[Cover](./tiny-clips-3.1-multiball-cover.jpg)
+
+**Hold the film and cover for release verification.** The [Mac 3.1 notes](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/CHANGELOG.md)
+list Spotlight, screenshot images, Studio music and the nine-language **preview** with English
+fallbacks. The [Windows notes at that revision](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/windows/CHANGELOG.md)
+still list these changes as unreleased. Confirm the illustrated controls, tint, timing and
+compositing in the released editors and verify the separate Agent release before promotion.
+
+```bash
+npm run multiball:review
+npm run multiball:preview
+npm run multiball:render -- --4k --gpu
+npm run multiball:share
+```
+
+Stop preview with Ctrl+C; omit `--gpu` to use software AVC. The [ball paths](src/release-31.js)
+drive [the machine](src/release-31/table.js) and [the original arcade score](scripts/score-31.mjs)
+at 150 BPM, 24 frames per beat. The [official icon](https://github.com/jamesmontemagno/tiny-clips/blob/a482767edb5c9f2c6488df965c66e78b5206ef16/shared/branding/app-icon-3d.png),
+DM Sans and [Noto subsets](assets/hello-show/) are local. The machine and clipboard image are
+original demo content. The Mac editor and Windows Studio are animated illustrations.
+
+- Four lamps show the [MCP essentials toolsets](https://github.com/jamesmontemagno/tiny-clips/blob/a482767edb5c9f2c6488df965c66e78b5206ef16/agent/README.md).
+  Core stays on. Toolsets filter the tools listed, not the agent's permissions.
+- Check the still at 9.2 s, the unchanged ellipse opening against 60% black outside it, and the
+  bright, rotated clipboard image. In Studio the fixed rectangle dims the surroundings only during
+  its timeline interval. Spotlight does not track objects or redact private information.
+- The user chooses Audio > Add > Music… and imports a sample file. The Music row covers the whole
+  video. The drop at 18.4 s, lights and multiball belong to the ad and the demo, not app effects.
+
+[Verify the exports](#verify-the-actual-exports) for **24 s and 1,440 frames**. Outputs in
+`out/release-31/`: `tiny-clips-3.1-multiball-4k.mp4`, `share/tiny-clips-3.1-multiball.mp4`
+and `share/tiny-clips-3.1-multiball-cover.jpg` (23.3 s).
+
+## Around the World in Nine Clicks
+
+**[Watch the Nine Clicks proof](./tiny-clips-nine-clicks.mp4?raw=true)** (1080p60, 40.3 MB) ·
+[Cover](./tiny-clips-nine-clicks-cover.jpg)
+
+**Hold the film and cover for release.** Both say “Now in 9 languages.” Apply the same
+[release checks as The Hello Show](#the-hello-show-launch-day-cut-hold-for-release) and confirm
+these localized controls in the released builds: [Mac screenshot and editor](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/mac/TinyClips/AppStrings.xcstrings)
+(Brazilian Portuguese), [Windows Studio](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/windows/src/TinyClips.App/Strings/it/Resources.resw)
+(Italian) and [Windows GIF editor](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/windows/src/TinyClips.App/Strings/ja/Resources.resw)
+(Japanese). These are separate illustrated workflows, not live footage or translation of the
+captured content. The miniature skylines and the 9-shaped orbit are stylized, not a literal route.
+
+```bash
+npm run nine-clicks:review
+npm run nine-clicks:preview
+npm run nine-clicks:render -- --4k --gpu
+npm run nine-clicks:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` for software AVC. The [itinerary](src/nine-clicks.js)
+sets the starts, pitches and finale cues for the [flight](src/nine-clicks/film.js) and [score](scripts/score-nine-clicks.mjs).
+At 144 BPM each beat is 25 frames. Compare Rio's last pose and the magnified still, Venice before
+and after adding a zoom, and the repeated Tokyo roll (75 frames per loop). Check all bilingual
+labels, the 9 and the URL at phone size. [Verify the files](#verify-the-actual-exports) for 45 s
+and 2,700 frames. Outputs in `out/nine-clicks/`: `tiny-clips-nine-clicks-4k.mp4`,
+`share/tiny-clips-nine-clicks.mp4` and `share/tiny-clips-nine-clicks-cover.jpg` (42.25 s).
+
+Offline assets: [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson)
+([public domain](https://www.naturalearthdata.com/about/terms-of-use/)), DM Sans, The Hello Show's
+Noto Sans SC and KR subsets, and a [Noto Sans JP subset](assets/nine-clicks/OFL.txt) with the GIF labels.
+
+## The Hello Show (launch-day cut, hold for release)
+
+**[Watch The Hello Show proof](./tiny-clips-hello-show.mp4?raw=true)** (1080p60, 33.3 MB) ·
+[Cover](./tiny-clips-hello-show-cover.jpg)
+
+**For review, not promotion.** The on-screen line is “Now in 9 languages.” The
+[Mac 3.1 notes](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/CHANGELOG.md)
+call this a **language preview** with English fallbacks. Confirm both public desktop builds,
+check the General language picker and restart behavior, and qualify the claim on the MP4 and
+cover if translations remain in preview. The player's warning is not burned into the assets.
+
+```bash
+npm run hello-show:review
+npm run hello-show:preview
+npm run hello-show:render -- --4k --gpu
+npm run hello-show:share
+```
+
+Stop the local preview with Ctrl+C. Omit `--gpu` for software AVC. Nine original toy singers
+spell out greetings on screen, not in speech. The [cast and note grid](src/hello-show.js)
+drive the [mouths](src/hello-show/toys.js) and [synthesized choir](scripts/score-hello-show.mjs).
+Three solos become the subject of a marked screenshot, a zoomed Studio recording and a looping
+GIF. These are illustrations, not footage or automatic translation of recordings. The simplified
+settings shots show Japanese on Mac and Korean on Windows **after** quitting and reopening.
+System is not a tenth language. Portuguese here means Brazilian Portuguese.
+
+[Local Noto Sans subsets](assets/hello-show/) at weight 800 from Google Fonts
+([JP](https://fonts.google.com/specimen/Noto+Sans+JP), [SC](https://fonts.google.com/specimen/Noto+Sans+SC),
+[KR](https://fonts.google.com/specimen/Noto+Sans+KR)) share a [SIL license](assets/hello-show/OFL.txt).
+They cover only the text used here. Update the subsets and check the glyphs if changing copy.
+The Latin lettering uses the existing DM Sans. No network or live screen/audio input at render time.
+
+[Verify the exports](#verify-the-actual-exports) for 45 s and 2,700 frames. Check that the
+screenshot stays still at 11–14 s, the Studio view zooms at 21.5 s, the GIF repeats at 30–32 s,
+and each greeting, language name and the URL reads on mute. Outputs in `out/hello-show/`:
+`tiny-clips-hello-show-4k.mp4`, `share/tiny-clips-hello-show.mp4`, `share/tiny-clips-hello-show-cover.jpg`.
+
+## Inside the Icon
+
+**[Watch or download Inside the Icon](./tiny-clips-inside-icon.mp4?raw=true)** (1080p60, 47 MB) ·
+[Cover](./tiny-clips-inside-icon-cover.jpg)
+
+**Tiny Clips. The only screenshot and screen recording app you need.** One fictional design
+screen ties a [Mac region screenshot](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/README.md)
+to a new [Windows Studio recording](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/README.md).
+The app controls and webcam are animated illustrations. The watchmaker, mechanism and
+hummingbird are original film artwork, not app effects or footage of a person.
+
+```bash
+npm run inside-icon:review
+npm run inside-icon:preview
+npm run inside-icon:render -- --4k --gpu
+npm run inside-icon:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` to use software encoding. The [120 BPM grid](src/inside-icon.js)
+sets the action cues for the [film](src/inside-icon/film.js) and [original score](scripts/score-inside-icon.mjs).
+DM Serif Display Italic ships with its [SIL license](assets/inside-icon/OFL.txt). No online assets are needed.
+
+The grid includes a two-beat pickup at the end of the three-way selector (150 beats total).
+Compare `node scripts/render.mjs --inside-icon --still "8.5,9.5,11.4,19.9,23.4,27,29,31,40.5,44.5,55.6,73"`.
+
+- Screen, Window and Region outlines illustrate capture scope; only Region is selected. Sapphire
+  is an example saved [screenshot style](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md), not a preset. It applies the silk background and frame **before** the
+  lens, arrow and callout. More > Pin to Screen leaves the still over the working design window.
+- Direct GIF, ordinary Video and Studio are alternative recordings, not conversions. Only the
+  Studio recording with webcam enabled has a movable camera layer. The playhead stays at 0.78 s
+  as that layer moves off the key. The demo imports a subtitle for review, exports an MP4, then
+  previews a separate silent GIF from a one-second Highlight after the caption. Both bird and
+  watchmaker loop. These are depicted results, not additional deliverables.
+
+Follow [the export checks](#verify-the-actual-exports) for 4,500 frames and 75 s. Outputs in
+`out/inside-icon/`: `tiny-clips-inside-icon-4k.mp4`, `share/tiny-clips-inside-icon.mp4` and
+`share/tiny-clips-inside-icon-cover.jpg` (73 s). This cut uses its own share quality setting
+in [cut.mjs](scripts/cut.mjs) to stay below GitHub's large-file warning threshold.
+
+## POP OFF: the screenshot editor
+
+**[Watch or download POP OFF](./tiny-clips-pop-off.mp4?raw=true)** (1080p60, 46.9 MB) ·
+[Cover](./tiny-clips-pop-off-cover.jpg)
+
+One 45-second film, **not** the Studio-first template. A floor plan for a fictional comics
+convention becomes three separate edits: directions to Booth 42, public signing information
+and an invitation. The Mac and Windows editor controls are animated illustrations. The city,
+ink character and printing press are original artwork, not editor features or a batch export.
+
+```bash
+npm run pop-off:review
+npm run pop-off:preview
+npm run pop-off:render -- --4k --gpu
+npm run pop-off:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` for software encoding. The [cue grid](src/pop-off.js)
+drives the [film](src/pop-off/film.js) and [original score](scripts/score-pop-off.mjs): 30 bars
+at 160 BPM, 90 frames per bar. [Map geometry](src/pop-off/map.js) supplies the printed image,
+editable gestures, textures for the 3D buildings and final prints. Bangers ships locally with its
+[SIL Open Font License](assets/pop-off/OFL.txt) alongside the existing DM Sans and Tiny Clips icon.
+
+The [Mac](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md) and
+[Windows](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/CHANGELOG.md)
+editors pause canvas expansion while a crop is applied. Keep the crop in the first print only.
+The crew address is synthetic: review and apply the suggestion before showing the redaction.
+The invitation uses that redacted, uncropped image and a pre-saved custom style for new marks.
+
+Check the stamp hits, the canvas edge and the first sheet on the drum with
+`node scripts/render.mjs --pop-off --4k --still "8.25,9,31.9,32.75,36.2"`.
+Follow [the export checks](#verify-the-actual-exports), expecting **2,700 frames, 45 s**.
+Outputs in `out/pop-off/`: `tiny-clips-pop-off-4k.mp4`, `share/tiny-clips-pop-off.mp4` and
+`share/tiny-clips-pop-off-cover.jpg` (44 s). No other cut is required to render first.
+
+## DROP: screenshots and Studio recordings
+
+**[Watch or download DROP](./tiny-clips-drop.mp4?raw=true)** (1080p60, 60.6 MB) ·
+[Cover](./tiny-clips-drop-cover.jpg)
+
+This separate, evergreen 60-second film follows a fictional synth pad from a Mac region screenshot
+into a new Windows Studio recording. The controls and mic waveform are animated illustrations,
+not screen captures or a measured audio comparison. The 3D wave is the content being recorded,
+not an app effect. The product references are the shipped [Mac](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0.0-mac/CHANGELOG.md)
+and [Windows](https://github.com/jamesmontemagno/tiny-clips/blob/v3.0.0-windows/windows/CHANGELOG.md) releases.
+
+```bash
+npm run drop:review
+npm run drop:preview
+npm run drop:render -- --4k --gpu
+npm run drop:share
+```
+
+[DROP's cues](src/drop.js) drive both [the film](src/drop/film.js) and [the original score](scripts/score-drop.mjs):
+144 BPM, 36 bars, 25 frames per beat. Stop the preview with Ctrl+C. To check the fly-through,
+run `node scripts/render.mjs --drop --4k --still "0.84,1.48,2.4"`. Omit `--gpu` for software AVC.
+Follow [the export checks](#verify-the-actual-exports) with the files in `out/drop/`:
+`tiny-clips-drop-4k.mp4`, `share/tiny-clips-drop.mp4` and `share/tiny-clips-drop-cover.jpg`.
+No app, live input, network assets or raw takes are needed after setup.
 
 ## Make a launch film
 

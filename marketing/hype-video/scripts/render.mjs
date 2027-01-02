@@ -5,7 +5,7 @@
 //   node scripts/render.mjs --still 5,12.5     PNG stills at the given seconds -> out/stills/
 //   node scripts/render.mjs --from 15 --to 20 --out out/sample.mp4
 //
-// Cuts:    --release-25  or  --release-30 [--4k [--gpu]]
+// Cuts:    --release-25 or a cinematic cut registered in cut.mjs [--4k [--gpu]]
 // Options: --fps 60  --workers <n>  --out <file>  --no-audio
 //          --draft   quick look: 30 fps, JPEG frame capture, faster encode
 // Set BROWSER_PATH to use a specific Chromium-based browser.
@@ -20,7 +20,7 @@ import { prepareStudioFrames } from './studio-media.mjs';
 import { prepareShaderFrames } from './shader-frames.mjs';
 import { findBrowser } from './browser.mjs';
 import { encodeSecond } from './encode-4k.mjs';
-import { audioFile, creative, outDir, outputName, pagePath, release25, release30 } from './cut.mjs';
+import { audioFile, cinematic, creative, film, outDir, outputName, pagePath, release25 } from './cut.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -30,15 +30,15 @@ const opt = (name, fallback) => {
 };
 
 const uhd = flag('4k');
-if (uhd && !release30) throw new Error('--4k requires --release-30. Use npm run launch:render -- --4k.');
+if (uhd && !cinematic) throw new Error('--4k requires a cinematic cut.');
 const WIDTH = uhd ? 3840 : 1920;
 const HEIGHT = uhd ? 2160 : 1080;
 const musicStyle = creative?.musicStyle ?? 'electronic';
 const draft = flag('draft');
 const fps = Number(opt('fps', draft ? 30 : 60));
 const hardware = flag('gpu');
-if (hardware && (!uhd || fps !== 60 || draft)) throw new Error('--gpu requires --release-30 --4k at 60 fps.');
-const workers = Number(opt('workers', hardware ? 1 : release30 ? 2 : Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
+if (hardware && (!uhd || fps !== 60 || draft)) throw new Error('--gpu requires --4k at 60 fps.');
+const workers = Number(opt('workers', hardware ? 1 : cinematic ? 2 : Math.max(2, Math.min(6, Math.floor(cpus().length / 2)))));
 const outFile = opt('out', join(outDir, `${outputName}${uhd ? '-4k' : ''}${draft ? '-draft' : ''}.mp4`));
 
 function run(cmd, cmdArgs) {
@@ -106,9 +106,9 @@ async function openComposition(url) {
 }
 
 if (release25) await prepareShaderFrames();
-else if (!release30) await prepareStudioFrames();
+else if (!cinematic) await prepareStudioFrames();
 else if (!flag('still') && !flag('review') && !flag('no-audio') && !existsSync(audioFile)) {
-  throw new Error('Missing 3.0 score. Run npm run launch:render, or explicitly request --no-audio.');
+  throw new Error(`Missing score. Run npm run ${film.command}:render, or explicitly request --no-audio.`);
 }
 const { server, port } = await startServer();
 const url = `http://127.0.0.1:${port}${pagePath}?render`;
@@ -189,8 +189,8 @@ try {
         '-f', 'image2pipe', '-c:v', draft ? 'mjpeg' : 'png', '-framerate', String(fps), '-i', '-',
         '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p',
         '-c:v', 'libx264', '-preset', draft ? 'veryfast' : uhd ? 'fast' : 'medium',
-        '-crf', draft ? '21' : release30 ? '16' : '18', '-g', String(fps), '-bf', '2',
-        ...(release30 ? ['-threads', String(Math.max(2, Math.floor(cpus().length / count)))] : []),
+        '-crf', draft ? '21' : cinematic ? '16' : '18', '-g', String(fps), '-bf', '2',
+        ...(cinematic ? ['-threads', String(Math.max(2, Math.floor(cpus().length / count)))] : []),
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
         '-r', String(fps),
       ];

@@ -1,14 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { creative, outDir, outputName, release30 } from './cut.mjs';
+import { creative, film, outDir, outputName, release30 } from './cut.mjs';
 
-if (!release30) throw new Error('Use npm run launch:share to package the 3.0 master.');
+if (!film) throw new Error('Select a cinematic cut to package a full 4K master.');
 const master = join(outDir, `${outputName}-4k.mp4`);
 const duration = creative.bars * 4 * 60 / creative.bpm;
 const share = join(outDir, 'share');
 const movie = join(share, `${outputName}.mp4`);
-const cover = join(share, 'tiny-clips-3.0-cover.jpg');
+const cover = join(share, release30 ? 'tiny-clips-3.0-cover.jpg' : `${outputName}-cover.jpg`);
+const { title, coverTime } = film;
 
 function check(file, width) {
   const { streams } = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-of', 'json', '-show_streams', file]));
@@ -30,15 +31,15 @@ check(master, 3840);
 mkdirSync(share, { recursive: true });
 ffmpeg([
   '-i', master, '-map', '0:v:0', '-map', '0:a:0', '-vf', 'scale=1920:1080:flags=lanczos+accurate_rnd,setsar=1',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-level:v', '4.2', '-refs', '4',
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', String(film.shareCrf ?? 18), '-profile:v', 'high', '-level:v', '4.2', '-refs', '4',
   '-g', '120', '-maxrate', '25M', '-bufsize', '45M', '-x264-params', 'aq-mode=3', '-pix_fmt', 'yuv420p',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-  '-video_track_timescale', '60000', '-c:a', 'copy', '-metadata', 'title=Tiny Clips 3.0 | Lift',
+  '-video_track_timescale', '60000', '-c:a', 'copy', '-metadata', `title=${title}`,
   '-movflags', '+faststart', movie,
 ]);
 check(movie, 1920);
 ffmpeg([
-  '-ss', '58.9', '-i', master, '-frames:v', '1',
+  '-ss', String(coverTime), '-i', master, '-frames:v', '1',
   '-vf', 'scale=1440:810:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc',
   '-pix_fmt', 'yuvj444p', '-q:v', '2', '-update', '1', cover,
 ]);
