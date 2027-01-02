@@ -3,6 +3,7 @@ import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { audioFile, creative, drop, film, popOff, release25, release30 } from './cut.mjs';
 import { multiball } from './score-31.mjs';
+import { blueHour, shortcut } from './score-photo.mjs';
 import { scoreNine } from './score-nine-clicks.mjs';
 import { scoreHello } from './score-hello-show.mjs';
 import { scoreIcon } from './score-inside-icon.mjs';
@@ -300,7 +301,7 @@ const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
 const arrangements = {
   launch: lift, multiball, drop: scoreDrop, 'pop-off': scorePopOff, 'inside-icon': scoreIcon,
-  'hello-show': scoreHello, 'nine-clicks': scoreNine,
+  'hello-show': scoreHello, 'nine-clicks': scoreNine, 'mobile-beta': blueHour, 'web-editor': shortcut,
 };
 const scoreBar = film && arrangements[film.command]({
   store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
@@ -586,7 +587,7 @@ for (let ch = 0; ch < 2; ch++) {
 }
 
 // Leave extra AAC headroom for sharp mechanical transients.
-const norm = (popOff || film?.command === 'inside-icon' ? 0.808 : 0.84) / peak;
+const norm = (popOff || film?.command === 'inside-icon' || film?.command === 'web-editor' ? 0.808 : 0.84) / peak;
 const pcm = Buffer.alloc(44 + N * 4);
 pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + N * 4, 4); pcm.write('WAVEfmt ', 8);
 pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);
