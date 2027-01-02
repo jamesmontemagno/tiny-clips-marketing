@@ -2,6 +2,9 @@
 import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { audioFile, creative, drop, film, popOff, release25, release30 } from './cut.mjs';
+import { multiball } from './score-31.mjs';
+import { scoreNine } from './score-nine-clicks.mjs';
+import { scoreHello } from './score-hello-show.mjs';
 import { scoreIcon } from './score-inside-icon.mjs';
 import { scoreDrop } from './score-drop.mjs';
 import { scorePopOff } from './score-pop-off.mjs';
@@ -295,10 +298,14 @@ const isOutro = (b) => b >= (release25 ? BARS - 1 : 21);
 const isMain = (b) => !isIntro(b) && !isBreak(b) && !isOutro(b);
 const SECTION_STARTS = release25 ? [1, 3, 5, 7] : [2, 6, 8, 11, 13, 17, 21];
 const kickTimes = [];
-const arrangements = { launch: lift, drop: scoreDrop, 'pop-off': scorePopOff, 'inside-icon': scoreIcon };
+const arrangements = {
+  launch: lift, multiball, drop: scoreDrop, 'pop-off': scorePopOff, 'inside-icon': scoreIcon,
+  'hello-show': scoreHello, 'nine-clicks': scoreNine,
+};
 const scoreBar = film && arrangements[film.command]({
   store, SR, BEAT, add, rnd, svf, mtof, drums, music, fx, reverbSend, delaySend,
-  kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact, riser, cues: CREATIVE.cues,
+  kickTimes, kick, clap, hat, snareRoll, bassNote, synthNote, crash, impact, riser,
+  cues: CREATIVE.cues, song: CREATIVE.song,
 });
 
 for (let b = 0; b < BARS; b++) {
@@ -564,7 +571,7 @@ for (let ch = 0; ch < 2; ch++) {
     dryPeak = Math.max(dryPeak, Math.abs(v));
   }
 }
-const DRIVE = (release30 ? 0.95 : film ? 1.55 : 1.15) / dryPeak;
+const DRIVE = (CREATIVE.limiterDrive ?? (release30 ? 0.95 : film ? 1.55 : 1.15)) / dryPeak;
 const mix = bus();
 let peak = 0;
 for (let ch = 0; ch < 2; ch++) {

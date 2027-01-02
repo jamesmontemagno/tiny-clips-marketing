@@ -1,5 +1,20 @@
 # Tiny Clips Marketing
 
+## Tiny Clips 3.1 launch proofs
+
+**For review, not promotion.** The two language spots say “Now in 9 languages,” but
+[Mac 3.1](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/CHANGELOG.md)
+labels language support a preview. Verify Windows 3.1 and the separate Agent release, and
+check the [launch wording](./marketing/hype-video/README.md#the-hello-show-launch-day-cut-hold-for-release)
+against both desktop builds before sharing. The app controls are illustrated.
+
+Click a cover to watch or download its 1080p60 proof.
+
+| Multiball | The Hello Show | Around the World in Nine Clicks |
+| --- | --- | --- |
+| [![Open the 3.1 pinball spot](./marketing/hype-video/tiny-clips-3.1-multiball-cover.jpg)](./marketing/hype-video/tiny-clips-3.1-multiball.mp4?raw=true) | [![Open the nine-singer spot](./marketing/hype-video/tiny-clips-hello-show-cover.jpg)](./marketing/hype-video/tiny-clips-hello-show.mp4?raw=true) | [![Open the nine-city flight](./marketing/hype-video/tiny-clips-nine-clicks-cover.jpg)](./marketing/hype-video/tiny-clips-nine-clicks.mp4?raw=true) |
+| 24 s · 25.5 MB | 45 s · 33.3 MB | 45 s · 40.3 MB |
+
 ## Tiny Clips: Inside the Icon
 
 [![Tiny Clips for macOS and Windows, with a clockwork hummingbird perched on the icon. Open Inside the Icon.](./marketing/hype-video/tiny-clips-inside-icon-cover.jpg)](./marketing/hype-video/tiny-clips-inside-icon.mp4?raw=true)
@@ -58,6 +73,9 @@ scripts and compact review copies do not require the archive.
 
 | Start here | Use it for |
 | --- | --- |
+| [3.1: Multiball](./marketing/hype-video/README.md#tiny-clips-31-multiball) | Preview a 24-second pinball launch spot for macOS and Windows. Hold for the 3.1 and Agent releases. |
+| [Around the World in Nine Clicks](./marketing/hype-video/README.md#around-the-world-in-nine-clicks) | Follow a paper plane through nine cities and three localized capture tools. Hold the launch-day assets until both releases are verified. |
+| [The Hello Show](./marketing/hype-video/README.md#the-hello-show-launch-day-cut-hold-for-release) | Preview the 45-second interface language announcement. Hold the launch-day assets until both platform releases are verified. |
 | [Inside the Icon](./marketing/hype-video/README.md#inside-the-icon) | Preview or render a 75-second brand film: style and pin a screenshot, then choose GIF, Video or Studio to record the action. |
 | [POP OFF](./marketing/hype-video/README.md#pop-off-the-screenshot-editor) | Preview or render a 45-second comic-book film about the Mac and Windows screenshot editors. |
 | [DROP](./marketing/hype-video/README.md#drop-screenshots-and-studio-recordings) | Preview or render a 60-second illustrated Mac screenshot and Windows Studio story set to an original 144 BPM score. |

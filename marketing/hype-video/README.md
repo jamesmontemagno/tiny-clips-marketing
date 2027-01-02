@@ -6,6 +6,9 @@
 
 | Cut | How it's made | Review / render |
 | --- | --- | --- |
+| [3.1: Multiball](#tiny-clips-31-multiball) · 24 s | Original 3D pinball table, screenshot and Studio edits. **Hold for release.** | `npm run multiball:review` / `npm run multiball:render` |
+| [Nine Clicks](#around-the-world-in-nine-clicks) · 45 s | 3D city flights, three localized editors and a skywritten 9. **Hold for release.** | `npm run nine-clicks:review` / `npm run nine-clicks:render` |
+| [The Hello Show](#the-hello-show-launch-day-cut-hold-for-release) · 45 s | Nine 3D singers introduce interface languages and capture tools. **Hold for release.** | `npm run hello-show:review` / `npm run hello-show:render` |
 | [Inside the Icon](#inside-the-icon) · 75 s | 3D clockwork, a styled and pinned Mac screenshot and three Windows recording paths | `npm run inside-icon:review` / `npm run inside-icon:render` |
 | [POP OFF](#pop-off-the-screenshot-editor) · 45 s | Three illustrated screenshot edits, 3D paper city and printing press | `npm run pop-off:review` / `npm run pop-off:render` |
 | [DROP](#drop-screenshots-and-studio-recordings) · 60 s | Original 3D wave, illustrated Mac screenshot and Windows Studio demo, original score | `npm run drop:review` / `npm run drop:render` |
@@ -32,6 +35,111 @@ npm ci
 Run the remaining commands here. On Windows PowerShell use `npm.cmd` if the shell consumes
 `--` instead of forwarding render flags. Lift renders offline after setup. Its WebGL 2 stage
 needs a working browser graphics context even when FFmpeg, not the GPU, encodes the video.
+
+## Tiny Clips 3.1: Multiball
+
+**[Watch the Multiball proof](./tiny-clips-3.1-multiball.mp4?raw=true)** (1080p60, 25.5 MB) ·
+[Cover](./tiny-clips-3.1-multiball-cover.jpg)
+
+**Hold the film and cover for release verification.** The [Mac 3.1 notes](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/CHANGELOG.md)
+list Spotlight, screenshot images, Studio music and the nine-language **preview** with English
+fallbacks. The [Windows notes at that revision](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/windows/CHANGELOG.md)
+still list these changes as unreleased. Confirm the illustrated controls, tint, timing and
+compositing in the released editors and verify the separate Agent release before promotion.
+
+```bash
+npm run multiball:review
+npm run multiball:preview
+npm run multiball:render -- --4k --gpu
+npm run multiball:share
+```
+
+Stop preview with Ctrl+C; omit `--gpu` to use software AVC. The [ball paths](src/release-31.js)
+drive [the machine](src/release-31/table.js) and [the original arcade score](scripts/score-31.mjs)
+at 150 BPM, 24 frames per beat. The [official icon](https://github.com/jamesmontemagno/tiny-clips/blob/a482767edb5c9f2c6488df965c66e78b5206ef16/shared/branding/app-icon-3d.png),
+DM Sans and [Noto subsets](assets/hello-show/) are local. The machine and clipboard image are
+original demo content. The Mac editor and Windows Studio are animated illustrations.
+
+- Four lamps show the [MCP essentials toolsets](https://github.com/jamesmontemagno/tiny-clips/blob/a482767edb5c9f2c6488df965c66e78b5206ef16/agent/README.md).
+  Core stays on. Toolsets filter the tools listed, not the agent's permissions.
+- Check the still at 9.2 s, the unchanged ellipse opening against 60% black outside it, and the
+  bright, rotated clipboard image. In Studio the fixed rectangle dims the surroundings only during
+  its timeline interval. Spotlight does not track objects or redact private information.
+- The user chooses Audio > Add > Music… and imports a sample file. The Music row covers the whole
+  video. The drop at 18.4 s, lights and multiball belong to the ad and the demo, not app effects.
+
+[Verify the exports](#verify-the-actual-exports) for **24 s and 1,440 frames**. Outputs in
+`out/release-31/`: `tiny-clips-3.1-multiball-4k.mp4`, `share/tiny-clips-3.1-multiball.mp4`
+and `share/tiny-clips-3.1-multiball-cover.jpg` (23.3 s).
+
+## Around the World in Nine Clicks
+
+**[Watch the Nine Clicks proof](./tiny-clips-nine-clicks.mp4?raw=true)** (1080p60, 40.3 MB) ·
+[Cover](./tiny-clips-nine-clicks-cover.jpg)
+
+**Hold the film and cover for release.** Both say “Now in 9 languages.” Apply the same
+[release checks as The Hello Show](#the-hello-show-launch-day-cut-hold-for-release) and confirm
+these localized controls in the released builds: [Mac screenshot and editor](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/mac/TinyClips/AppStrings.xcstrings)
+(Brazilian Portuguese), [Windows Studio](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/windows/src/TinyClips.App/Strings/it/Resources.resw)
+(Italian) and [Windows GIF editor](https://github.com/jamesmontemagno/tiny-clips/blob/f024407b27e62d83a7e11a0d175edbcc5a4b41a3/windows/src/TinyClips.App/Strings/ja/Resources.resw)
+(Japanese). These are separate illustrated workflows, not live footage or translation of the
+captured content. The miniature skylines and the 9-shaped orbit are stylized, not a literal route.
+
+```bash
+npm run nine-clicks:review
+npm run nine-clicks:preview
+npm run nine-clicks:render -- --4k --gpu
+npm run nine-clicks:share
+```
+
+Stop the preview with Ctrl+C. Omit `--gpu` for software AVC. The [itinerary](src/nine-clicks.js)
+sets the starts, pitches and finale cues for the [flight](src/nine-clicks/film.js) and [score](scripts/score-nine-clicks.mjs).
+At 144 BPM each beat is 25 frames. Compare Rio's last pose and the magnified still, Venice before
+and after adding a zoom, and the repeated Tokyo roll (75 frames per loop). Check all bilingual
+labels, the 9 and the URL at phone size. [Verify the files](#verify-the-actual-exports) for 45 s
+and 2,700 frames. Outputs in `out/nine-clicks/`: `tiny-clips-nine-clicks-4k.mp4`,
+`share/tiny-clips-nine-clicks.mp4` and `share/tiny-clips-nine-clicks-cover.jpg` (42.25 s).
+
+Offline assets: [Natural Earth 1:110m land](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson)
+([public domain](https://www.naturalearthdata.com/about/terms-of-use/)), DM Sans, The Hello Show's
+Noto Sans SC and KR subsets, and a [Noto Sans JP subset](assets/nine-clicks/OFL.txt) with the GIF labels.
+
+## The Hello Show (launch-day cut, hold for release)
+
+**[Watch The Hello Show proof](./tiny-clips-hello-show.mp4?raw=true)** (1080p60, 33.3 MB) ·
+[Cover](./tiny-clips-hello-show-cover.jpg)
+
+**For review, not promotion.** The on-screen line is “Now in 9 languages.” The
+[Mac 3.1 notes](https://github.com/jamesmontemagno/tiny-clips/blob/v3.1.0.0-mac/CHANGELOG.md)
+call this a **language preview** with English fallbacks. Confirm both public desktop builds,
+check the General language picker and restart behavior, and qualify the claim on the MP4 and
+cover if translations remain in preview. The player's warning is not burned into the assets.
+
+```bash
+npm run hello-show:review
+npm run hello-show:preview
+npm run hello-show:render -- --4k --gpu
+npm run hello-show:share
+```
+
+Stop the local preview with Ctrl+C. Omit `--gpu` for software AVC. Nine original toy singers
+spell out greetings on screen, not in speech. The [cast and note grid](src/hello-show.js)
+drive the [mouths](src/hello-show/toys.js) and [synthesized choir](scripts/score-hello-show.mjs).
+Three solos become the subject of a marked screenshot, a zoomed Studio recording and a looping
+GIF. These are illustrations, not footage or automatic translation of recordings. The simplified
+settings shots show Japanese on Mac and Korean on Windows **after** quitting and reopening.
+System is not a tenth language. Portuguese here means Brazilian Portuguese.
+
+[Local Noto Sans subsets](assets/hello-show/) at weight 800 from Google Fonts
+([JP](https://fonts.google.com/specimen/Noto+Sans+JP), [SC](https://fonts.google.com/specimen/Noto+Sans+SC),
+[KR](https://fonts.google.com/specimen/Noto+Sans+KR)) share a [SIL license](assets/hello-show/OFL.txt).
+They cover only the text used here. Update the subsets and check the glyphs if changing copy.
+The Latin lettering uses the existing DM Sans. No network or live screen/audio input at render time.
+
+[Verify the exports](#verify-the-actual-exports) for 45 s and 2,700 frames. Check that the
+screenshot stays still at 11–14 s, the Studio view zooms at 21.5 s, the GIF repeats at 30–32 s,
+and each greeting, language name and the URL reads on mute. Outputs in `out/hello-show/`:
+`tiny-clips-hello-show-4k.mp4`, `share/tiny-clips-hello-show.mp4`, `share/tiny-clips-hello-show-cover.jpg`.
 
 ## Inside the Icon
 
